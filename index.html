@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LocalLift LeadFlow</title>
+<meta name="claude:search" content="Marketing website for LocalLift LeadFlow by LocalLift Automation, a monthly service that answers every cleaning-company inquiry instantly, collects job details, follows up and alerts the owner when a customer is ready to book. Visitors read how it works, try a revenue calculator, see pricing and FAQs, and request a demo. Dark navy landing page with electric blue and lime green, a glowing horizon and a phone mock-up.">
+<meta name="description" content="Every inquiry answered in seconds. LocalLift LeadFlow captures, follows up and tells you who is ready to book, for residential cleaning companies. $149/month.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,700;1,800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta name="theme-color" content="#050914">
+<style>
+:root{color-scheme:dark;
+ --bg:#050914;--deep:#02050c;--card:#0b1426;--card2:#0f1c35;--line:#1c2c4d;
+ --ink:#eef3fb;--soft:#a3b3cc;--blue:#1e9bff;--lime:#62e831;--limeink:#06210a;--silver:#dfe6f0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+a{color:inherit}
+img{max-width:100%;height:auto}
+.band{padding-block:clamp(44px,6vw,92px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Exo 2",Inter,system-ui,sans-serif;font-style:italic;font-weight:800;line-height:1.05;margin:0 0 .5em;color:#fff}
+h1{font-size:clamp(34px,4.6vw,52px)}
+h2{font-size:clamp(30px,3.8vw,46px)}
+h3{font-size:21px;line-height:1.2;font-weight:700}
+p{margin:0 0 1em;max-width:68ch}
+.lead{font-size:clamp(18px,1.6vw,20px);color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:12px;text-decoration:none;border:2px solid var(--lime);background:var(--lime);color:var(--limeink);cursor:pointer;font:700 17px/1 Inter,system-ui,sans-serif;box-shadow:0 0 24px rgba(98,232,49,.35)}
+.btn.ghost{background:transparent;color:#fff;border-color:var(--blue);box-shadow:0 0 20px rgba(30,155,255,.25)}
+.btn:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:rgba(5,9,20,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:68px;flex-wrap:wrap}
+.logo{display:flex;align-items:center}
+.logo img{height:40px;width:auto}
+nav .links{display:flex;gap:20px;margin-left:auto;flex-wrap:wrap;align-items:center}
+nav .links a{text-decoration:none;font-weight:500;color:var(--soft)}
+nav .links a:hover{color:#fff}
+nav .links a.btn{min-height:42px;padding:0 18px;color:var(--limeink)}
+@media(max-width:760px){nav .links a:not(.btn){display:none}}
+
+/* hero with glowing horizon */
+.hero{position:relative;overflow:hidden;background:
+ radial-gradient(120% 60% at 50% 118%,rgba(30,155,255,.0) 58%,rgba(30,155,255,.55) 60.5%,rgba(10,40,90,.9) 62%,#030814 75%),
+ radial-gradient(60% 50% at 80% 30%,rgba(30,155,255,.14),transparent 70%),var(--deep)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:center}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.brand{display:block;width:100%;max-width:620px;margin:0 0 22px -1%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 12%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 12%,#000 86%,transparent);mask-composite:intersect}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 14px}
+.small{font-size:14px;color:var(--soft)}
+.stage{position:relative;display:grid;place-items:center;padding:20px 0 40px}
+.pin{position:absolute;width:18px;height:24px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:3px solid var(--blue);box-shadow:0 0 14px var(--blue)}
+.pin.p1{left:6%;bottom:14%}.pin.p2{right:4%;top:22%}.pin.p3{right:14%;bottom:6%;border-color:var(--lime);box-shadow:0 0 14px var(--lime)}
+.phone{position:relative;width:min(320px,80vw);aspect-ratio:9/17;border-radius:44px;background:linear-gradient(160deg,#3a4150,#0c0f16);padding:11px;box-shadow:0 0 0 2px rgba(30,155,255,.5),0 0 50px rgba(30,155,255,.35)}
+.screen{height:100%;border-radius:34px;background:#060b17;overflow:hidden;display:flex;flex-direction:column}
+.notch{width:38%;height:22px;border-radius:0 0 14px 14px;background:#0c0f16;margin:0 auto}
+.app{padding:14px 13px 0;display:flex;flex-direction:column;gap:10px;font-size:13.5px;line-height:1.35}
+.apphead{display:flex;justify-content:space-between;font-weight:700;font-size:14px}
+.msg{background:var(--card2);border-radius:14px;padding:10px 12px;border:1px solid var(--line)}
+.msg b{display:block;font-size:13px}
+.msg .t{color:var(--soft);font-size:13px}
+.msg.out{background:linear-gradient(135deg,#1373c9,#1e9bff);border-color:transparent;margin-left:18px}
+.msg.out .t{color:#dcefff}
+.msg.hot{background:var(--lime);color:var(--limeink);border-color:transparent;box-shadow:0 0 22px rgba(98,232,49,.45)}
+.msg.hot .t{color:#123d0c}
+.pop{opacity:0;transform:translateY(10px);animation:pop .5s ease forwards}
+.pop:nth-child(2){animation-delay:.4s}.pop:nth-child(3){animation-delay:1.3s}.pop:nth-child(4){animation-delay:2.2s}.pop:nth-child(5){animation-delay:3.1s}.pop:nth-child(6){animation-delay:4s}
+@keyframes pop{to{opacity:1;transform:none}}
+.tag{position:absolute;background:#fff;color:#050914;font-weight:700;font-size:14px;padding:8px 12px;border-radius:10px}
+.tag.a{left:0;top:2%}.tag.b{right:0;bottom:3%;background:var(--lime);color:var(--limeink)}
+@media(max-width:480px){.tag{display:none}}
+
+/* tagline strip */
+.strip{background:var(--card);border-block:1px solid var(--line);padding-block:18px}
+.strip .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 42px;font:800 italic clamp(20px,2.4vw,28px)/1.2 "Exo 2",sans-serif;color:#fff}
+.strip span:last-child{color:var(--lime)}
+
+/* problem band */
+.dark{background:linear-gradient(180deg,#071228,#050914)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:28px}
+@media(max-width:760px){.three{grid-template-columns:minmax(0,1fr)}}
+.three div{border-top:2px solid var(--blue);padding-top:14px}
+.three p{color:var(--soft)}
+
+/* steps */
+.steps{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;counter-reset:s}
+@media(max-width:980px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:2px solid var(--blue);color:#fff;font:800 italic 18px "Exo 2",sans-serif;margin-bottom:12px;box-shadow:0 0 14px rgba(30,155,255,.45)}
+.steps li:last-child{border-color:var(--lime)}
+.steps li:last-child::before{background:var(--lime);border-color:var(--lime);color:var(--limeink);box-shadow:0 0 14px rgba(98,232,49,.5)}
+.steps p{font-size:15.5px;color:var(--soft);margin:0}
+
+/* sheet mock */
+.split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 0 40px rgba(30,155,255,.18)}
+.sheet .bar{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.sheet .bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:700;color:var(--soft)}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.p-ready{background:var(--lime);color:var(--limeink)}.p-wait{background:#3a3214;color:#ffd862}.p-booked{background:var(--blue);color:#fff}.p-new{background:#1c2c4d;color:var(--silver)}
+ul.ticks{padding:0;list-style:none;margin:18px 0 0}
+ul.ticks li{padding-left:30px;position:relative;margin-bottom:10px}
+ul.ticks li::before{content:"";position:absolute;left:0;top:5px;width:18px;height:10px;border-left:3px solid var(--lime);border-bottom:3px solid var(--lime);transform:rotate(-45deg)}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,4vw,40px);margin-top:28px}
+@media(max-width:760px){.calc{grid-template-columns:minmax(0,1fr)}}
+.calc label{display:block;font-weight:700;margin:0 0 4px}
+.calc .row{margin-bottom:20px}
+.calc .val{float:right;font-weight:800;color:var(--blue)}
+input[type=range]{width:100%;accent-color:var(--blue);height:32px}
+.out{display:flex;flex-direction:column;justify-content:center;gap:18px}
+.big{font:800 italic clamp(44px,6vw,68px)/1 "Exo 2",sans-serif;color:var(--lime);text-shadow:0 0 24px rgba(98,232,49,.35)}
+.barrow{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;align-items:center;font-size:14.5px}
+.track{height:28px;background:var(--bg);border-radius:8px;overflow:hidden}
+.fill{height:100%;border-radius:8px;transition:width .3s}
+#b1{background:var(--lime)!important}#b2{background:var(--blue)!important}
+
+/* pricing */
+.price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:28px;align-items:stretch}
+@media(max-width:760px){.price{grid-template-columns:minmax(0,1fr)}}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,36px)}
+.plan p{color:var(--soft)}
+.plan.main{border:2px solid var(--lime);box-shadow:0 0 40px rgba(98,232,49,.18)}
+.amt{font:800 italic clamp(52px,6vw,72px)/1 "Exo 2",sans-serif;color:#fff}
+.amt span{font:500 18px Inter,sans-serif;color:var(--soft)}
+.offer{display:inline-block;background:var(--lime);color:var(--limeink);font-weight:700;padding:6px 12px;border-radius:8px;margin:14px 0 6px;font-size:15px}
+
+/* faq */
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;font-weight:700;font-size:18px;padding:14px 0;min-height:44px}
+details p{color:var(--soft)}
+
+/* cta + footer */
+.cta{text-align:center;background:radial-gradient(90% 120% at 50% 120%,rgba(30,155,255,.45),transparent 60%),radial-gradient(50% 60% at 50% 0,rgba(98,232,49,.12),transparent 70%),var(--deep);border-top:1px solid var(--line)}
+.cta p{margin-left:auto;margin-right:auto}
+.cta .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.cta a.js-mail{color:var(--lime)!important}
+footer{font-size:15px;color:var(--soft);background:var(--deep);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
+footer a{text-decoration:none}
+footer img{height:64px;width:auto;margin-bottom:6px}
+</style>
+</head>
+<body>
+
+<nav>
+ <div class="wrap">
+  <a class="logo" href="#top"><img src="img/logo-nav.png" alt="LocalLift Automation" width="170" height="45"></a>
+  <div class="links">
+   <a href="#how">How it works</a>
+   <a href="#calculator">Calculator</a>
+   <a href="#pricing">Pricing</a>
+   <a href="#faq">FAQ</a>
+   <a class="btn js-demo" href="#contact">Book a demo</a>
+  </div>
+ </div>
+</nav>
+
+<header class="band hero" id="top">
+ <div class="wrap">
+  <div>
+   <img class="brand" src="img/logo-color.jpg" alt="LocalLift Automation: Capture. Follow Up. Grow." width="1245" height="318">
+   <h1>Every cleaning inquiry answered in seconds. Even at 9pm on a Saturday.</h1>
+   <p class="lead">LeadFlow replies to new customers instantly, collects the job details, follows up with the ones who go quiet, and alerts you the moment someone is ready to book. You just show up and quote.</p>
+   <div class="ctas">
+    <a class="btn js-try" href="#contact">Try it as a customer</a>
+    <a class="btn ghost js-demo" href="#contact">Book a 15-minute demo</a>
+   </div>
+   <p class="small">$149/month · first month free · no contract · set up in a day</p>
+  </div>
+  <div class="stage" aria-label="Phone showing LeadFlow handling a new cleaning inquiry">
+   <i class="pin p1"></i><i class="pin p2"></i><i class="pin p3"></i>
+   <div class="phone">
+    <div class="screen">
+     <div class="notch"></div>
+     <div class="app">
+      <div class="apphead"><span>Inbox</span><span>9:14 PM</span></div>
+      <div class="msg pop"><b>New inquiry · Maria G.</b><span class="t">"Need a deep clean before we move out. 3 bed, 2 bath."</span></div>
+      <div class="msg out pop"><b>Auto-reply sent · 4 sec</b><span class="t">Thanks Maria! Tell us about the job in 60 seconds →</span></div>
+      <div class="msg pop"><b>Details received</b><span class="t">Move-out · 3 bd / 2 ba · 1,600 sq ft · Fri the 19th · 1 dog</span></div>
+      <div class="msg hot pop"><b>READY TO BOOK: Maria G.</b><span class="t">Call now: (555) 010-4471</span></div>
+      <div class="msg pop"><b>7:00 AM summary</b><span class="t">3 new leads · 2 being followed up · 1 to call today</span></div>
+     </div>
+    </div>
+   </div>
+   <div class="tag a">You were asleep</div>
+   <div class="tag b">She was answered</div>
+  </div>
+ </div>
+</header>
+
+<div class="strip"><div class="wrap"><span>Capture.</span><span>Follow Up.</span><span>Grow.</span></div></div>
+
+<section class="band dark">
+ <div class="wrap">
+  <h2>Most lost jobs aren't lost to price. They're lost to silence.</h2>
+  <p class="lead">Homeowners send the same request to three or four cleaners and usually book whoever answers first. When you're on a job with gloves on, that isn't you.</p>
+  <div class="three">
+   <div><h3>Replies wait until evening</h3><p>You're cleaning all day. By the time you check messages, they've booked someone else.</p></div>
+   <div><h3>Nobody follows up twice</h3><p>"Send me details" emails go unanswered and the lead quietly disappears.</p></div>
+   <div><h3>Leads live everywhere</h3><p>Website form, Facebook, email, sticky notes. Nothing tells you who is close to booking.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="how">
+ <div class="wrap">
+  <h2>How LeadFlow works</h2>
+  <p class="lead">Five steps, fully automatic. It runs on Google Sheets and your own Gmail, so your customers and your data stay yours.</p>
+  <ol class="steps">
+   <li><h3>Capture</h3><p>Your website, Facebook and Google profile all point to one quote form. Every inquiry lands in your lead sheet.</p></li>
+   <li><h3>Acknowledge</h3><p>The customer gets a friendly reply from your business within seconds, day or night.</p></li>
+   <li><h3>Collect details</h3><p>A one-minute form asks for cleaning type, rooms, square footage, frequency, date, zip and pets.</p></li>
+   <li><h3>Follow up</h3><p>No answer? Polite reminders go out after 1 day and 3 days. If they reply by email, reminders stop.</p></li>
+   <li><h3>Ready to book</h3><p>You get an alert with every job detail and their phone number, plus a morning summary.</p></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap split">
+  <div>
+   <h2>See every lead and where it stands</h2>
+   <p class="lead">One simple sheet. Change a lead to Booked or Lost from your phone. The dashboard counts the rest.</p>
+   <ul class="ticks">
+    <li>Instant alerts for customers who are ready to book</li>
+    <li>A 7am summary of who to call today</li>
+    <li>Booking rate and lead counts, updated automatically</li>
+    <li>A monthly report of what LeadFlow handled for you</li>
+   </ul>
+  </div>
+  <div class="sheet">
+   <div class="bar"><i></i><i></i><i></i></div>
+   <div class="scroll">
+    <table>
+     <thead><tr><th>Name</th><th>Service</th><th>Status</th><th>Received</th></tr></thead>
+     <tbody id="rows"></tbody>
+    </table>
+   </div>
+  </div>
+ </div>
+ <p class="small wrap" style="margin-top:10px">Example data for illustration.</p>
+</section>
+
+<section class="band" id="calculator" style="padding-top:0">
+ <div class="wrap">
+  <h2>What could faster follow-up be worth to you?</h2>
+  <p class="lead">Plug in your own numbers. This is simple math on your inputs, not a promise.</p>
+  <div class="calc">
+   <div>
+    <div class="row"><label for="inq">Inquiries per month <span class="val" id="inqV"></span></label><input type="range" id="inq" min="5" max="200" step="5" value="40"></div>
+    <div class="row"><label for="job">Average first-job value <span class="val" id="jobV"></span></label><input type="range" id="job" min="80" max="600" step="10" value="220"></div>
+    <div class="row"><label for="won">Extra jobs won if every lead is answered fast <span class="val" id="wonV"></span></label><input type="range" id="won" min="1" max="30" step="1" value="10"></div>
+    <p class="small">Starting values are examples. "Extra jobs won" is the share of your inquiries you think you lose today to slow replies or no follow-up.</p>
+   </div>
+   <div class="out" aria-live="polite">
+    <div><div class="big" id="gain"></div><div>extra revenue per month, on your numbers</div></div>
+    <div class="barrow"><span>Extra revenue</span><div class="track"><div class="fill" id="b1" style="background:var(--teal)"></div></div></div>
+    <div class="barrow"><span>LeadFlow cost</span><div class="track"><div class="fill" id="b2" style="background:var(--claret)"></div></div></div>
+    <p id="pays" style="font-weight:700;margin:0"></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="pricing" style="padding-top:0">
+ <div class="wrap">
+  <h2>One plan. Everything included.</h2>
+  <div class="price">
+   <div class="plan main">
+    <h3>LeadFlow</h3>
+    <div class="amt">$149<span> / month</span></div>
+    <div class="offer">First month free</div>
+    <ul class="ticks">
+     <li>We set everything up for you: form, emails, lead sheet, alerts</li>
+     <li>Instant replies and two automatic follow-ups</li>
+     <li>Job-details form branded with your business name</li>
+     <li>Ready-to-book alerts, daily summary, monthly results report</li>
+     <li>Works with your website, Google Business Profile and Facebook</li>
+     <li>No contract. Cancel anytime and keep your lead sheet.</li>
+    </ul>
+    <a class="btn js-demo" href="#contact" style="margin-top:12px">Book a demo</a>
+   </div>
+   <div class="plan">
+    <h3>What you need</h3>
+    <p>A Google account (free Gmail is fine to start) and 30 minutes for a setup call. We handle the rest.</p>
+    <h3 style="margin-top:24px">Coming later</h3>
+    <p>Text-message replies, online booking and AI-written quotes will be optional add-ons. We'll only offer them once current customers ask for them.</p>
+    <h3 style="margin-top:24px">Built for</h3>
+    <p>Residential and move-out cleaning companies with 1 to 30 cleaners. Also a good fit for other local services that quote before they book.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="faq" style="padding-top:0">
+ <div class="wrap">
+  <h2>Questions owners ask</h2>
+  <div id="faqs"></div>
+ </div>
+</section>
+
+<section class="band cta" id="contact">
+ <div class="wrap">
+  <h2>See it work on your own phone</h2>
+  <p class="lead">Fill in the demo form as if you were a customer. You'll get the instant reply and the follow-up, exactly as your customers would. Then book 15 minutes and we'll set it up for your business.</p>
+  <div class="ctas">
+   <a class="btn js-try" href="#contact">Try the customer experience</a>
+   <a class="btn ghost js-demo" href="#contact">Book a 15-minute call</a>
+  </div>
+  <p style="margin-top:22px">Prefer email? <a class="js-mail" href="#contact" style="font-weight:700"></a></p>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <div><img src="img/logo-white.png" alt="LocalLift Automation" width="190" height="72"><br><span id="addr"></span></div>
+  <div><a href="privacy.html">Privacy</a> · <a href="#pricing">Pricing</a> · <a href="#faq">FAQ</a></div>
+  <div>© <span id="yr"></span> LocalLift Automation</div>
+ </div>
+</footer>
+
+<script>
+{
+// ===== Edit these once before you publish your real site =====
+const CONFIG = {
+  tryUrl: '',        // your LeadFlow demo form web app URL
+  bookUrl: '',       // Calendly / Google appointment page
+  email: 'hello@getlocallift.com',
+  address: 'Your mailing address, City, ST 00000'
+};
+// ==============================================================
+
+const set = (sel, url) => document.querySelectorAll(sel).forEach(a => { if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; } });
+set('.js-try', CONFIG.tryUrl);
+set('.js-demo', CONFIG.bookUrl);
+document.querySelectorAll('.js-mail').forEach(a => { a.textContent = CONFIG.email; a.href = 'mailto:' + CONFIG.email; });
+document.getElementById('addr').textContent = CONFIG.address;
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+const rows = [
+  ['Maria G.', 'Move-out clean', 'Ready to book', 'p-ready', '9:14 PM'],
+  ['Devon R.', 'Biweekly', 'Booked', 'p-booked', 'Yesterday'],
+  ['Priya S.', 'Deep clean', 'Awaiting details', 'p-wait', 'Follow-up 1 sent'],
+  ['Tom W.', 'Standard clean', 'New', 'p-new', '2 min ago'],
+  ['Alicia M.', 'Office', 'Booked', 'p-booked', 'Mon']
+];
+document.getElementById('rows').innerHTML = rows.map(r =>
+  `<tr><td>${r[0]}</td><td>${r[1]}</td><td><span class="pill ${r[3]}">${r[2]}</span></td><td>${r[4]}</td></tr>`).join('');
+
+const faqs = [
+  ['Will my customers know it is automated?', 'The emails come from your business name and your Gmail, and are written to sound like you. You can edit every message during setup.'],
+  ['Do I need a website?', 'No. You get a quote-form link you can put on Facebook, Instagram, your Google Business Profile, Yelp, or a text message. If you do have a website, we add a button or embed the form.'],
+  ['What if a customer replies by email instead?', 'LeadFlow notices the reply, stops the automatic follow-ups for that person, and alerts you so you can answer personally.'],
+  ['Who owns my customer data?', 'You do. Everything lives in a Google Sheet in your own Google account. If you cancel, the sheet stays with you.'],
+  ['What about phone calls and texts?', 'Today LeadFlow handles web and email inquiries. Missed-call text-back and SMS follow-up are planned as add-ons.'],
+  ['How long does setup take?', 'About 30 minutes of your time on a call. Most businesses are live the same day.'],
+  ['Is there a contract?', 'No. It is month to month after your free first month. Cancel anytime with one email.']
+];
+document.getElementById('faqs').innerHTML = faqs.map(f => `<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+
+const $ = id => document.getElementById(id);
+const money = n => '$' + Math.round(n).toLocaleString('en-US');
+const calc = () => {
+  const inq = +$('inq').value, job = +$('job').value, won = +$('won').value;
+  const extraJobs = inq * won / 100;
+  const gain = extraJobs * job;
+  $('inqV').textContent = inq;
+  $('jobV').textContent = money(job);
+  $('wonV').textContent = won + '%';
+  $('gain').textContent = money(gain);
+  const max = Math.max(gain, 149);
+  $('b1').style.width = (gain / max * 100) + '%';
+  $('b2').style.width = (149 / max * 100) + '%';
+  $('pays').textContent = gain >= 149
+    ? `About ${extraJobs.toFixed(1)} extra jobs a month. LeadFlow pays for itself ${(gain / 149).toFixed(1)}x over.`
+    : `About ${extraJobs.toFixed(1)} extra jobs a month. At this volume LeadFlow may not pay for itself yet.`;
+};
+['inq', 'job', 'won'].forEach(id => $(id).addEventListener('input', calc));
+calc();
+}
+</script>
+</body>
+</html>
