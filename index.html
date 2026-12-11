@@ -7,7 +7,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LocalLift Automation">
 <meta property="og:title" content="LocalLift Automation">
-<meta property="og:description" content="Every inquiry answered in seconds. Capture, follow up and know who is ready to book. $149/month, first month free.">
+<meta property="og:description" content="Every inquiry answered in seconds. Capture, follow up and know who is ready to book. Plans from $149/month, first month free.">
 <meta property="og:url" content="https://locallift77.github.io/locallift-website/">
 <meta property="og:image" content="https://locallift77.github.io/locallift-website/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <meta name="twitter:title" content="LocalLift Automation">
 <meta name="twitter:image" content="https://locallift77.github.io/locallift-website/img/og-image.jpg">
 <meta name="claude:search" content="Marketing website for LocalLift LeadFlow by LocalLift Automation, a monthly service that answers every cleaning-company inquiry instantly, collects job details, follows up and alerts the owner when a customer is ready to book. Visitors read how it works, try a revenue calculator, see pricing and FAQs, and request a demo. Dark navy landing page with electric blue and lime green, a glowing horizon and a phone mock-up.">
-<meta name="description" content="Every inquiry answered in seconds. LocalLift LeadFlow captures, follows up and tells you who is ready to book, for residential cleaning companies. $149/month.">
+<meta name="description" content="Every inquiry answered in seconds. LocalLift LeadFlow captures, follows up and tells you who is ready to book, for residential cleaning companies. Plans from $149/month.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,700;1,800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="icon" href="img/favicon.png">
@@ -140,7 +140,18 @@ input[type=range]{width:100%;accent-color:var(--blue);height:32px}
 #b1{background:var(--lime)!important}#b2{background:var(--blue)!important}
 
 /* pricing */
-.price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:28px;align-items:stretch}
+.price{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px;align-items:stretch}
+@media(max-width:980px){.price{grid-template-columns:minmax(0,1fr)}}
+.plan{display:flex;flex-direction:column}
+.plan .btn{margin-top:auto;align-self:flex-start}
+.plan ul.ticks{margin-bottom:20px}
+.rec{align-self:flex-start;background:var(--blue);color:#fff;font-weight:700;font-size:13px;padding:5px 10px;border-radius:999px;margin-bottom:12px}
+.amt.amt-sm{font-size:clamp(34px,3.4vw,44px)}
+.plan .offer{align-self:flex-start}
+.needs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:26px}
+@media(max-width:860px){.needs{grid-template-columns:minmax(0,1fr)}}
+.needs p{color:var(--soft);margin:0;font-size:15.5px}
+.needs b{color:#fff}
 @media(max-width:760px){.price{grid-template-columns:minmax(0,1fr)}}
 .plan{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,36px)}
 .plan p{color:var(--soft)}
@@ -190,7 +201,7 @@ footer img{height:64px;width:auto;margin-bottom:6px}
     <a class="btn js-try" href="#contact">Try it as a customer</a>
     <a class="btn ghost js-demo" href="#contact">Book a 15-minute demo</a>
    </div>
-   <p class="small">$149/month · first month free · no contract · set up in a day</p>
+   <p class="small">Plans from $149/month · first month free · no contract · set up in a day</p>
   </div>
   <div class="stage" aria-label="Phone showing LeadFlow handling a new cleaning inquiry">
    <i class="pin p1"></i><i class="pin p2"></i><i class="pin p3"></i>
@@ -280,7 +291,7 @@ footer img{height:64px;width:auto;margin-bottom:6px}
    <div class="out" aria-live="polite">
     <div><div class="big" id="gain"></div><div>extra revenue per month, on your numbers</div></div>
     <div class="barrow"><span>Extra revenue</span><div class="track"><div class="fill" id="b1" style="background:var(--teal)"></div></div></div>
-    <div class="barrow"><span>LeadFlow cost</span><div class="track"><div class="fill" id="b2" style="background:var(--claret)"></div></div></div>
+    <div class="barrow"><span>Starter plan</span><div class="track"><div class="fill" id="b2" style="background:var(--claret)"></div></div></div>
     <p id="pays" style="font-weight:700;margin:0"></p>
    </div>
   </div>
@@ -289,30 +300,52 @@ footer img{height:64px;width:auto;margin-bottom:6px}
 
 <section class="band" id="pricing" style="padding-top:0">
  <div class="wrap">
-  <h2>One plan. Everything included.</h2>
+  <h2>Pick the plan that fits your business.</h2>
+  <p class="lead">Every plan includes setup by us. No contracts. Cancel anytime and keep your lead sheet.</p>
   <div class="price">
-   <div class="plan main">
-    <h3>LeadFlow</h3>
+   <div class="plan">
+    <h3>Starter</h3>
     <div class="amt">$149<span> / month</span></div>
     <div class="offer">First month free</div>
     <ul class="ticks">
-     <li>We set everything up for you: form, emails, lead sheet, alerts</li>
+     <li>We set everything up: quote form, emails, lead sheet, alerts</li>
      <li>Instant replies and two automatic follow-ups</li>
-     <li>Job-details form branded with your business name</li>
-     <li>Ready-to-book alerts, daily summary, monthly results report</li>
-     <li>Works with your website, Google Business Profile and Facebook</li>
-     <li>No contract. Cancel anytime and keep your lead sheet.</li>
+     <li>Job-details form with your business name</li>
+     <li>Ready-to-book alerts and a daily summary</li>
+     <li>Monthly results report</li>
     </ul>
-    <a class="btn js-demo" href="#contact" style="margin-top:12px">Book a demo</a>
+    <a class="btn ghost js-demo" href="#contact">Start free</a>
+   </div>
+   <div class="plan main">
+    <div class="rec">Recommended for growing teams</div>
+    <h3>Growth</h3>
+    <div class="amt">$297<span> / month</span></div>
+    <div class="offer">Everything in Starter, plus</div>
+    <ul class="ticks">
+     <li>Every customer email written in your voice, and updated whenever you like</li>
+     <li>Up to 3 quote forms or locations, each with its own tracking</li>
+     <li>A monthly 30-minute results call to grow your booking rate</li>
+     <li>Priority support: same-business-day replies</li>
+    </ul>
+    <a class="btn js-demo" href="#contact">Book a demo</a>
    </div>
    <div class="plan">
-    <h3>What you need</h3>
-    <p>A Google account (free Gmail is fine to start) and 30 minutes for a setup call. We handle the rest.</p>
-    <h3 style="margin-top:24px">Coming later</h3>
-    <p>Text-message replies, online booking and AI-written quotes will be optional add-ons. We'll only offer them once current customers ask for them.</p>
-    <h3 style="margin-top:24px">Built for</h3>
-    <p>Residential and move-out cleaning companies with 1 to 30 cleaners. Also a good fit for other local services that quote before they book.</p>
+    <h3>Custom</h3>
+    <div class="amt amt-sm">From $1,500<span> setup</span></div>
+    <div class="offer">+ $500 / month</div>
+    <ul class="ticks">
+     <li>Automation built around how your business already works</li>
+     <li>Your own workflows: quotes, scheduling hand-offs, reviews, re-booking reminders</li>
+     <li>Connected to the tools you already use, where they allow it</li>
+     <li>Quoted after a free 30-minute call, so you know the price before we start</li>
+    </ul>
+    <a class="btn ghost js-demo" href="#contact">Talk to us</a>
    </div>
+  </div>
+  <div class="needs">
+   <p><b>What you need:</b> a Google account (free Gmail is fine to start) and 30 minutes for a setup call. We handle the rest.</p>
+   <p><b>Built for:</b> residential and move-out cleaning companies with 1 to 30 cleaners. Also a good fit for other local services that quote before they book.</p>
+   <p><b>Coming later:</b> text-message replies, online booking and AI-written quotes, as optional add-ons once customers ask for them.</p>
   </div>
  </div>
 </section>
@@ -379,7 +412,8 @@ const faqs = [
   ['Who owns my customer data?', 'You do. Everything lives in a Google Sheet in your own Google account. If you cancel, the sheet stays with you.'],
   ['What about phone calls and texts?', 'Today LeadFlow handles web and email inquiries. Missed-call text-back and SMS follow-up are planned as add-ons.'],
   ['How long does setup take?', 'About 30 minutes of your time on a call. Most businesses are live the same day.'],
-  ['Is there a contract?', 'No. It is month to month after your free first month. Cancel anytime with one email.']
+  ['Which plan should I pick?', 'Start with Starter if you mainly need every inquiry answered and followed up. Choose Growth if you have more than one location or service line, want every email in your own words, or want a monthly call to improve your booking rate. Custom is for businesses that want a workflow built around them. You can switch plans anytime.'],
+  ['Is there a contract?', 'No. It is month to month (Starter includes a free first month). Cancel anytime with one email.']
 ];
 document.getElementById('faqs').innerHTML = faqs.map(f => `<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 
@@ -397,8 +431,8 @@ const calc = () => {
   $('b1').style.width = (gain / max * 100) + '%';
   $('b2').style.width = (149 / max * 100) + '%';
   $('pays').textContent = gain >= 149
-    ? `About ${extraJobs.toFixed(1)} extra jobs a month. LeadFlow pays for itself ${(gain / 149).toFixed(1)}x over.`
-    : `About ${extraJobs.toFixed(1)} extra jobs a month. At this volume LeadFlow may not pay for itself yet.`;
+    ? `About ${extraJobs.toFixed(1)} extra jobs a month. That covers the Starter plan ${(gain / 149).toFixed(1)}x over.`
+    : `About ${extraJobs.toFixed(1)} extra jobs a month. At this volume even the Starter plan may not pay for itself yet.`;
 };
 ['inq', 'job', 'won'].forEach(id => $(id).addEventListener('input', calc));
 calc();
