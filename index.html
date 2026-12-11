@@ -338,8 +338,8 @@ footer img{height:64px;width:auto;margin-bottom:6px}
 const CONFIG = {
   tryUrl: '',        // your LeadFlow demo form web app URL
   bookUrl: '',       // Calendly / Google appointment page
-  email: 'hello@getlocallift.com',
-  address: 'Your mailing address, City, ST 00000'
+  email: 'local.lift77@gmail.com',
+  address: ''      // mailing address for the footer; leave blank to hide it
 };
 // ==============================================================
 
@@ -347,7 +347,7 @@ const set = (sel, url) => document.querySelectorAll(sel).forEach(a => { if (url)
 set('.js-try', CONFIG.tryUrl);
 set('.js-demo', CONFIG.bookUrl);
 document.querySelectorAll('.js-mail').forEach(a => { a.textContent = CONFIG.email; a.href = 'mailto:' + CONFIG.email; });
-document.getElementById('addr').textContent = CONFIG.address;
+document.getElementById('addr').textContent = CONFIG.address; // stays empty (hidden) until you add one
 document.getElementById('yr').textContent = new Date().getFullYear();
 
 const rows = [
