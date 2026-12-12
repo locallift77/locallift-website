@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Service Agreement (sample) · LocalLift Automation</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../img/favicon.png">
+<style>
+body{margin:0;background:#eef1f6;color:#101828;font:15px/1.6 Georgia,"Times New Roman",serif}
+.wrap{max-width:800px;margin:24px auto;background:#fff;padding:36px 44px;border-radius:10px;box-shadow:0 8px 30px rgba(5,9,20,.1)}
+.sample{font:600 14px/1.5 system-ui,sans-serif;background:#fff6d6;border:1px solid #f0d675;border-radius:8px;padding:10px 14px;margin-bottom:20px}
+@media(max-width:600px){.wrap{margin:0;padding:22px 18px;border-radius:0}}
+/* agreement styles (also used by the signup page and the signed PDF) */
+.agr h1{font-size:24px;margin:0 0 4px}
+.agr h2{font-size:16.5px;margin:22px 0 6px}
+.agr p,.agr li{margin:0 0 8px}
+.agr ol,.agr ul{padding-left:22px}
+.agr .meta{color:#475467;font-size:13.5px}
+.agr .box{border:2px solid #101828;padding:10px 14px;margin:10px 0;font-weight:bold}
+.agr table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0 10px}
+.agr td{border:1px solid #d0d5dd;padding:6px 8px;vertical-align:top}
+.agr td:first-child{width:38%;color:#475467}
+.agr [data-f]{font-weight:bold}
+.agr .sig{font:italic 26px "Brush Script MT","Segoe Script",cursive}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="sample">This is the standard agreement businesses sign online when they choose a plan. The [bracketed] parts are filled in with each client's details at signup.</p>
+
+<article id="agreement" class="agr" data-version="2026-12-12">
+<h1>LocalLift LeadFlow Service Agreement</h1>
+<p class="meta">Agreement ID: <span data-f="agreement_id">[assigned when signed]</span> · Effective Date: <span data-f="effective_date">[date signed]</span> · Version <span data-f="version">2026-12-12</span></p>
+
+<p>This Service Agreement (the "Agreement") is between <span data-f="provider_entity">LocalLift Automation, a Michigan sole proprietorship</span> ("LocalLift", "we", "us"), contact <span data-f="provider_email">local.lift77@gmail.com</span>, and the business identified below ("Client", "you"). Each is a "Party".</p>
+
+<table>
+<tr><td>Client legal business name</td><td><span data-f="client_legal_name">[Client legal name]</span></td></tr>
+<tr><td>Type of business entity</td><td><span data-f="client_business_type">[e.g. LLC, corporation, sole proprietor]</span></td></tr>
+<tr><td>Business address</td><td><span data-f="client_address">[Address]</span></td></tr>
+<tr><td>Authorized signer and title</td><td><span data-f="signer_name">[Signer name]</span>, <span data-f="signer_title">[Title]</span></td></tr>
+<tr><td>Email for notices and billing</td><td><span data-f="client_email">[Email]</span></td></tr>
+<tr><td>Phone</td><td><span data-f="client_phone">[Phone]</span></td></tr>
+<tr><td>Plan</td><td><span data-f="plan_name">[Plan]</span>: <span data-f="monthly_fee">[$ per month]</span> per month, plus any applicable sales tax</td></tr>
+</table>
+
+<h2>1. Services</h2>
+<p>1.1 LocalLift will set up, host the configuration of, monitor and maintain LocalLift LeadFlow for Client (the "Service"). LeadFlow captures inquiries from Client's quote form, sends automatic email replies and follow-ups, collects job details, alerts Client when a customer is ready to book, and tracks leads in a Google Sheet in Client's own Google account.</p>
+<section data-if="starter"><p>1.2 <b>Starter plan</b> includes: setup of one quote form and lead sheet; LocalLift's standard email wording (which Client may edit); instant replies and two automatic follow-ups; ready-to-book alerts and a daily summary; error monitoring; email support; and a monthly results report.</p></section>
+<section data-if="growth"><p>1.2 <b>Growth plan</b> includes everything in Starter, plus: customer email wording written for Client and updated on request (up to twice a month); up to 3 quote forms or locations, each tracked separately; a monthly results call of up to 30 minutes; and priority support (same-business-day replies where possible).</p></section>
+<p>1.3 Unless added in a signed written amendment, the Service does not include text messages (SMS), phone calls, advertising, website design, or collecting bookings or payments from Client's customers.</p>
+
+<h2>2. Term and automatic renewal</h2>
+<div class="box">THIS AGREEMENT RENEWS AUTOMATICALLY EVERY MONTH AT <span data-f="monthly_fee">[$ per month]</span> PER MONTH, PLUS ANY APPLICABLE SALES TAX, UNTIL YOU CANCEL. YOU CAN CANCEL ANYTIME, WITH NO CANCELLATION FEE, BY EMAILING <span data-f="provider_email">local.lift77@gmail.com</span> OR USING THE BILLING LINK IN YOUR RECEIPT.</div>
+<p>2.1 This Agreement starts on the Effective Date and continues month to month until cancelled under Section 4.</p>
+<section data-if="trial"><p>2.2 <b>Free first month.</b> The first 30 days are free. Your first charge will be on or about <span data-f="first_charge_date">[30 days after signing]</span>. We will email you a reminder at least 7 days before that charge. If you cancel before the first charge, you pay nothing.</p></section>
+
+<h2>3. Fees, payment and taxes</h2>
+<p>3.1 Fees are billed monthly in advance through our payment processor, Stripe. By entering a payment method, Client authorizes LocalLift to charge it each month for the plan fee and applicable taxes until Client cancels.</p>
+<p>3.2 Fees do not include sales, use or similar taxes, which LocalLift will add where the law requires.</p>
+<p>3.3 If a payment fails, we will notify Client and retry. If an amount is still unpaid 14 days after our notice, we may pause the Service until it is paid. Unpaid amounts remain owed, and Client agrees to pay reasonable costs of collecting them where the law allows. We never delete or withhold Client's lead sheet for non-payment.</p>
+<p>3.4 We will give at least 30 days' email notice of any price increase. Client may cancel before the increase takes effect.</p>
+<p>3.5 <b>Billing disputes.</b> If Client believes a charge is wrong, Client agrees to email us first and give us 10 business days to resolve it before disputing the charge with its bank or card issuer. A chargeback for fees that were properly charged under this Agreement is a breach of this Agreement, and we may suspend the Service while it is open.</p>
+
+<h2>4. Cancellation and refunds</h2>
+<p>4.1 Client may cancel anytime, for any reason, by emailing <span data-f="provider_email">local.lift77@gmail.com</span> or through the billing portal. We confirm cancellations in writing within 1 business day. Cancellation takes effect at the end of the month already paid for, and Client will not be charged again.</p>
+<p>4.2 Fees already paid are non-refundable, including for partial months, except for service credits under Section 7, refunds under Section 18.2, or as required by law.</p>
+
+<h2>5. Client commitments</h2>
+<p>Good results depend on both Parties. Client agrees to:</p>
+<ol type="a">
+<li>give accurate business details (name, phone, service area, mailing address and owner contact) and keep them current;</li>
+<li>attend a setup call of about 30 minutes, and, within 7 days after setup, post the quote link on Client's website (if any) and on at least one other place customers find Client (such as its Google Business Profile or Facebook page);</li>
+<li>keep the Google account that holds the lead sheet active and secured with two-step verification, and keep LocalLift's access to the lead sheet while the Service is active. LocalLift will never ask for Client's password;</li>
+<li>review and approve the wording of customer emails before launch, and be responsible for any claims they make about Client's prices, availability, licensing, insurance or guarantees;</li>
+<li>contact customers marked "Ready to book" within 1 business day, and mark leads as Booked or Lost at least once a week, so results can be measured;</li>
+<li>use the Service only to respond to people who contacted Client, stop contacting anyone who asks, and follow the Acceptable Use rules in our Terms of Service;</li>
+<li>not use its forms to collect sensitive information (such as Social Security numbers, full card numbers, health information, passwords, or door or alarm codes); and</li>
+<li>keep its own business licenses, insurance and a privacy notice for its customers.</li>
+</ol>
+
+<h2>6. Acceptable use</h2>
+<p>Client will not use the Service to send spam or messages to purchased, rented or scraped lists; to send false, misleading, harassing or unlawful content, including fake reviews; to break the rules of Google, Stripe or any other provider; or to copy, resell or reverse-engineer the Service. We may suspend the Service immediately if we reasonably believe it is being used unlawfully or in a way that harms others, and we will tell Client why.</p>
+
+<h2>7. Our service commitments and service credits</h2>
+<p>7.1 While the Service is active, LocalLift will: (a) keep the automation running so a valid inquiry that includes an email address normally receives the automatic reply within 5 minutes; (b) send follow-ups on the agreed schedule; (c) monitor for errors and work to fix problems within 1 business day after we detect or are told about them; and (d) send a monthly results report.</p>
+<p>7.2 <b>Service credit.</b> If a failure caused by LocalLift stops the automation for more than 2 consecutive business days, Client may request a credit of one quarter of the monthly fee for each full week the automation was down, up to one month's fee in any month. Client must request it by email within 30 days. Credits apply to future invoices and have no cash value, except that a credit still unused when the Agreement ends will be refunded.</p>
+<p>7.3 No credit is owed for problems caused by Google, Stripe or other third-party outages or policy changes; Client's actions, settings, account changes or removed access; Client not meeting Section 5; scheduled maintenance; or events under Section 19.4.</p>
+<p>7.4 Service credits are Client's sole and exclusive remedy for any failure to meet Section 7.1.</p>
+
+<h2>8. Results review and improvement plan</h2>
+<p>8.1 <b>Starting point.</b> Client's starting numbers, as given at signup and confirmed at setup, are recorded in Schedule A (the "Baseline").</p>
+<p>8.2 <b>30-day check-in.</b> About 30 days after launch, we will review how the Service is working with Client and adjust anything that isn't.</p>
+<p>8.3 <b>90-day Results Review.</b> About 90 days after launch, and then on request no more than once every 90 days, we will compare Client's results with the Baseline on: (a) how fast inquiries get a first reply, (b) the share of inquiries that provide job details, (c) the number of ready-to-book customers, and (d) booking rate, using the lead sheet.</p>
+<p>8.4 <b>Improvement Plan.</b> If the Results Review shows no meaningful improvement in any of those measures, and Client has met its commitments in Section 5, LocalLift will carry out a 30-day Improvement Plan at no extra cost. It may include rewriting customer emails, changing follow-up timing, reviewing where the quote link is posted, adding a lead source, and coaching on response time. During an Improvement Plan, Starter clients receive Growth-plan custom email wording at no extra charge.</p>
+<p>8.5 <b>Client's options afterward.</b> At the end of the Improvement Plan Client may: continue; change plans; <b>pause</b> the Service once in any 12-month period for up to 60 days, with automations off, data kept, and no fee during the pause; or cancel with no cancellation fee under Section 4.</p>
+<p>8.6 <b>No guarantee of results.</b> Leads, bookings and revenue depend on many things outside LocalLift's control, including Client's market, prices, reputation, advertising and how quickly Client follows up. LocalLift does not promise any number of leads, bookings, sales or revenue. Any examples, estimates or calculator figures are illustrations only. Sections 8.2 to 8.5 are Client's remedy if Client is not satisfied with results, and dissatisfaction with results does not entitle Client to a refund of fees already paid.</p>
+
+<h2>9. Client data and privacy</h2>
+<p>9.1 All lead and customer data belongs to Client and is stored in Client's Google account. LocalLift acts as Client's service provider: it accesses and uses that data only to provide, support and fix the Service and as Client instructs in writing. LocalLift will not sell or share it, use it for advertising, combine it with other clients' customer data, or use it for its own marketing.</p>
+<p>9.2 Only LocalLift personnel who need access to support Client will have it, and they are bound by confidentiality. LocalLift's subprocessors are Google (Workspace) and Stripe (billing only). We will give 30 days' notice before adding a subprocessor that handles Client's customer data.</p>
+<p>9.3 LocalLift will notify Client within 72 hours of confirming unauthorized access to Client's data through LocalLift's systems, and will help Client respond and give any notices the law requires. LocalLift will help Client respond to customer requests to access, correct or delete their data.</p>
+<p>9.4 Where a state privacy law applies, LocalLift will meet the obligations that law places on service providers and will tell Client if it can no longer do so.</p>
+<p>9.5 LocalLift may create and use de-identified, aggregated statistics about the Service (for example, average reply times across all clients) that contain no personal information and do not identify Client.</p>
+<p>9.6 When the Service ends, LocalLift will remove its access to Client's sheet and delete any copies of Client's customer data it holds within 30 days, unless the law requires otherwise.</p>
+
+<h2>10. AI-assisted work</h2>
+<p>LocalLift may use AI tools to help draft content for Client, such as email wording and report summaries. A person reviews AI-drafted content before it is delivered. LeadFlow's automatic messages to Client's customers use templates Client approves, and no AI-written messages are sent to Client's customers without Client's written consent. LocalLift does not send Client's customers' personal information to AI tools, and uses AI providers whose business terms prohibit training on customer data.</p>
+
+<h2>11. Third-party services</h2>
+<p>The Service runs on Google Workspace (Sheets, Gmail and Apps Script) and uses Stripe for payments. Their terms also apply to Client's use of them. LocalLift is not responsible for their outages, sending limits, security or policy changes. If a change by a third party materially affects the Service, LocalLift will work with Client on a fix or fair alternative, and Client may cancel.</p>
+
+<h2>12. Ownership and publicity</h2>
+<p>12.1 LocalLift owns the LeadFlow software, setup methods, templates and documentation, and grants Client a non-exclusive, non-transferable right to use them for Client's own business while this Agreement is active. Client owns its data, brand and content, and grants LocalLift a limited right to use them only to provide the Service.</p>
+<p>12.2 If Client gives suggestions or feedback, LocalLift may use them to improve its services without obligation to Client.</p>
+<p>12.3 LocalLift will not name Client as a customer or publish Client's results, reviews or testimonials without Client's separate written permission.</p>
+
+<h2>13. Confidentiality</h2>
+<p>Each Party will keep the other's non-public business information confidential, use it only for this Agreement, and protect it with reasonable care, during this Agreement and for 3 years after (and for as long as the information remains a trade secret). This does not apply to information that is public, already known to the receiving Party, independently developed, or required to be disclosed by law (with notice where allowed).</p>
+
+<h2>14. Warranties and disclaimer</h2>
+<p>14.1 Each Party confirms it has the authority to enter into this Agreement. LocalLift will perform the Service in a professional and workmanlike manner.</p>
+<p>14.2 EXCEPT AS STATED IN THIS AGREEMENT, THE SERVICE IS PROVIDED "AS IS" AND "AS AVAILABLE". TO THE EXTENT THE LAW ALLOWS, LOCALLIFT DISCLAIMS ALL OTHER WARRANTIES, EXPRESS OR IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT, AND DOES NOT WARRANT THAT THE SERVICE WILL BE UNINTERRUPTED OR ERROR-FREE OR THAT EVERY EMAIL WILL BE DELIVERED.</p>
+
+<h2>15. Limitation of liability</h2>
+<p>15.1 TO THE EXTENT THE LAW ALLOWS, NEITHER PARTY IS LIABLE FOR LOST PROFITS, LOST REVENUE, LOST BOOKINGS, LOSS OF GOODWILL, OR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL OR PUNITIVE DAMAGES, EVEN IF TOLD THEY WERE POSSIBLE.</p>
+<p>15.2 TO THE EXTENT THE LAW ALLOWS, EACH PARTY'S TOTAL LIABILITY ARISING OUT OF OR RELATING TO THIS AGREEMENT IS LIMITED TO THE FEES CLIENT PAID LOCALLIFT UNDER THIS AGREEMENT IN THE 3 MONTHS BEFORE THE EVENT GIVING RISE TO THE CLAIM.</p>
+<p>15.3 Sections 15.1 and 15.2 do not limit Client's obligation to pay fees, either Party's obligations under Section 16, or liability for fraud, gross negligence or willful misconduct.</p>
+
+<h2>16. Indemnification</h2>
+<p>16.1 Client will defend LocalLift and hold it harmless from third-party claims, and pay resulting damages, costs and reasonable attorneys' fees, arising from Client's content, Client's services to its customers, or Client's use of the Service in breach of Sections 5 or 6 or the law.</p>
+<p>16.2 LocalLift will defend Client and hold it harmless from third-party claims, and pay resulting damages, costs and reasonable attorneys' fees, alleging that the LeadFlow software, as provided by LocalLift, infringes that third party's intellectual property rights.</p>
+<p>16.3 The Party seeking protection must promptly notify the other, let it control the defense, and reasonably cooperate. No settlement that admits fault or imposes obligations on the protected Party may be made without its consent.</p>
+
+<h2>17. Suspension</h2>
+<p>LocalLift may suspend the Service, with notice explaining why, if: a payment is more than 14 days overdue after notice; a chargeback is open; or LocalLift reasonably believes the Service is being used unlawfully or in breach of Section 6. LocalLift will restore the Service promptly once the issue is resolved.</p>
+
+<h2>18. Termination</h2>
+<p>18.1 Client may end this Agreement under Section 4. Either Party may end this Agreement immediately by written notice if the other materially breaches it and does not cure the breach within 10 days after written notice (or immediately for unlawful use).</p>
+<p>18.2 LocalLift may end this Agreement for any reason with 30 days' written notice. If it does so without cause, it will refund any prepaid fees for the unused period.</p>
+<p>18.3 When this Agreement ends, the automations are turned off and LocalLift's access is removed. Client keeps its sheet and data. Sections 3 (for amounts owed), 4.2, 8.6, 9, and 12 to 20 survive.</p>
+
+<h2>19. Disputes and governing law</h2>
+<p>19.1 Before starting any legal claim, a Party must email the other a written description of the dispute, and the Parties will try in good faith to resolve it within 30 days. This does not apply to claims for unpaid fees or for urgent relief to protect confidential information or intellectual property.</p>
+<p>19.2 This Agreement is governed by the laws of the State of Michigan, without regard to conflict-of-law rules. Any lawsuit must be brought in the state or federal courts located in <span data-f="venue">Michigan</span>, and each Party consents to their jurisdiction. Either Party may bring an eligible claim in small claims court.</p>
+<p>19.3 To the extent the law allows: (a) each Party waives any right to a jury trial in any lawsuit arising out of this Agreement; (b) claims may be brought only in a Party's individual capacity, not as a class or representative action; and (c) any claim must be brought within 1 year after it arises.</p>
+<p>19.4 Neither Party is responsible for delays or failures caused by events beyond its reasonable control, such as outages of internet or third-party services, natural disasters, government action, or labor disputes, except that this does not excuse payment of fees for Service provided.</p>
+
+<h2>20. Electronic signatures, records and notices</h2>
+<p>20.1 The Parties agree to do business electronically. Under the federal Electronic Signatures in Global and National Commerce Act and the Michigan Uniform Electronic Transactions Act, the signer's typed name and acceptance below are Client's legally binding signature, with the same effect as a handwritten signature, and this electronic record is an original.</p>
+<p>20.2 LocalLift accepts this Agreement electronically by sending Client the executed copy. Client should keep a copy, and may request another copy or a paper copy at no charge by email.</p>
+<p>20.3 Notices under this Agreement may be given by email to the addresses above (or as updated by notice). Email notices are effective when sent, unless a bounce message is received.</p>
+
+<h2>21. General</h2>
+<p>21.1 <b>Entire agreement.</b> This Agreement, Schedule A, and LocalLift's Terms of Service and Privacy Policy (at locallift77.github.io/locallift-website) are the entire agreement between the Parties about the Service and replace any earlier discussions. If they conflict, this Agreement controls, then the Terms of Service, then the Privacy Policy.</p>
+<p>21.2 <b>Changes.</b> LocalLift may update its standard terms by giving at least 30 days' email notice of material changes. If Client does not agree, Client may cancel before they take effect, and the changes will not apply to Client. Any other change must be in writing signed or accepted by email by both Parties.</p>
+<p>21.3 <b>Assignment.</b> Client may not assign this Agreement without LocalLift's written consent. LocalLift may assign this Agreement, with notice to Client, to an entity it forms or controls (including a limited liability company) or to a successor to its business.</p>
+<p>21.4 <b>Independent parties.</b> The Parties are independent contractors. Neither is the other's employee, partner, agent or joint venturer.</p>
+<p>21.5 <b>Other terms.</b> If any part of this Agreement is found unenforceable, it will be enforced to the maximum extent allowed and the rest remains in effect. A failure to enforce a right is not a waiver of it. Headings are for convenience only. "Including" means "including without limitation".</p>
+
+<h2>Schedule A: Client starting point (Baseline)</h2>
+<table>
+<tr><td>Inquiries per month (approximate)</td><td><span data-f="baseline_inquiries">[not provided]</span></td></tr>
+<tr><td>Typical time to first reply</td><td><span data-f="baseline_reply">[not provided]</span></td></tr>
+<tr><td>Share of inquiries that book (approximate)</td><td><span data-f="baseline_booking">[not provided]</span></td></tr>
+</table>
+<p class="meta">Client may correct these numbers at the setup call. LocalLift will record any correction in writing.</p>
+
+<h2>Signatures</h2>
+<table>
+<tr><td>Client</td><td><span data-f="client_legal_name">[Client legal name]</span></td></tr>
+<tr><td>Signature</td><td><span class="sig" data-f="signature">[typed signature]</span></td></tr>
+<tr><td>Name and title</td><td><span data-f="signer_name">[Signer name]</span>, <span data-f="signer_title">[Title]</span></td></tr>
+<tr><td>Signed</td><td><span data-f="signed_at">[date and time]</span></td></tr>
+<tr><td>Method</td><td><span data-f="sig_method">Electronic signature: typed name, with acceptance boxes checked, submitted online</span></td></tr>
+<tr><td>LocalLift</td><td><span data-f="provider_entity">LocalLift Automation, a Michigan sole proprietorship</span>, accepted electronically on delivery of this executed copy</td></tr>
+</table>
+</article>
+</div>
+</body>
+</html>

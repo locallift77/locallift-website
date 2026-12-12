@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign up · LocalLift Automation</title>
+<meta name="description" content="Choose your LocalLift LeadFlow plan and sign your service agreement online.">
+<meta property="og:title" content="LocalLift Automation">
+<meta property="og:description" content="Choose your plan and get started with LocalLift LeadFlow.">
+<meta property="og:image" content="https://locallift77.github.io/locallift-website/img/og-image.jpg">
+<link rel="icon" href="img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050914;--card:#0b1426;--card2:#0f1c35;--line:#1c2c4d;--ink:#eef3fb;--soft:#a3b3cc;--blue:#1e9bff;--lime:#62e831;--limeink:#06210a;--red:#ff8a8a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+a{color:var(--lime)}
+.top{border-bottom:1px solid var(--line);padding:12px max(4vw,16px)}
+.top img{height:44px;width:auto;display:block}
+main{max-width:860px;margin:0 auto;padding:28px max(4vw,16px) 60px}
+h1{font:800 italic clamp(30px,5vw,42px)/1.08 "Exo 2",sans-serif;margin:0 0 8px;color:#fff}
+.lead{color:var(--soft);margin:0 0 26px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px);margin-bottom:18px}
+.step h2{margin:0 0 4px;font-size:20px;display:flex;gap:10px;align-items:center}
+.step h2 .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px solid var(--blue);font:800 italic 15px "Exo 2",sans-serif;flex:none}
+.step .sub{color:var(--soft);margin:0 0 16px;font-size:14.5px}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.plan{position:relative;display:block;border:2px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;background:var(--card2)}
+.plan input{position:absolute;opacity:0}
+.plan:has(input:checked){border-color:var(--lime);box-shadow:0 0 22px rgba(98,232,49,.25)}
+.plan:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
+.plan b{font-size:18px}.plan .price{font-size:26px;font-weight:700;margin:2px 0}.plan .price small{font-size:14px;color:var(--soft);font-weight:400}
+.plan .tag{display:inline-block;font-size:12px;font-weight:700;color:var(--limeink);background:var(--lime);border-radius:99px;padding:1px 9px}
+.plan ul{margin:8px 0 0;padding-left:18px;color:var(--soft);font-size:14px}
+.custom{margin:12px 0 0;font-size:14px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.full{grid-column:1/-1}
+label{display:block;font-weight:600;font-size:14.5px;margin-bottom:5px}
+label small{font-weight:400;color:var(--soft)}
+input[type=text],input[type=email],input[type=tel],select{width:100%;min-height:46px;border-radius:10px;border:1px solid #2a3d63;background:#071024;color:var(--ink);padding:10px 12px;font:16px Inter,sans-serif}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 26px;border-radius:12px;border:2px solid var(--lime);background:var(--lime);color:var(--limeink);font:700 17px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:#fff;border-color:var(--blue)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.err{color:var(--red);font-weight:600;margin:12px 0 0}
+.doc{background:#fff;color:#101828;border-radius:12px;max-height:62vh;overflow:auto;padding:22px 26px;font:14.5px/1.6 Georgia,"Times New Roman",serif}
+.doc h1{font:700 21px Georgia,serif;color:#101828;margin:0 0 4px}.doc h2{font-size:15.5px;margin:18px 0 6px}
+.doc p,.doc li{margin:0 0 8px}.doc ol{padding-left:22px}.doc .meta{color:#475467;font-size:13px}
+.doc .box{border:2px solid #101828;padding:10px 12px;margin:10px 0;font-weight:bold}
+.doc table{border-collapse:collapse;width:100%;font-size:13.5px;margin:6px 0 10px}.doc td{border:1px solid #d0d5dd;padding:6px 8px;vertical-align:top}
+.doc td:first-child{width:38%;color:#475467}.doc [data-f]{font-weight:bold}.doc .sig{font:italic 22px "Brush Script MT","Segoe Script",cursive}
+.scrollnote{color:var(--soft);font-size:14px;margin:8px 0 0}
+.checks label{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:0 0 12px;font-size:15px}
+.checks input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--lime)}
+.sigbox{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end;margin-top:6px}
+.sigpreview{min-height:46px;border-bottom:2px solid var(--soft);font:italic 28px "Brush Script MT","Segoe Script",cursive;color:#fff;padding:0 4px}
+.done{text-align:center}
+.done .big{font:800 italic 34px "Exo 2",sans-serif;color:var(--lime);margin:0 0 6px}
+.done code{background:var(--card2);padding:2px 8px;border-radius:6px}
+.hp{position:absolute;left:-9999px}
+.links{font-size:14px;color:var(--soft);margin-top:24px}
+.hidden{display:none}
+@media(max-width:640px){.plans,.grid,.sigbox{grid-template-columns:1fr}.doc{padding:16px}}
+</style>
+</head>
+<body>
+<div class="top"><a href="index.html"><img src="img/logo-nav.png" alt="LocalLift Automation home" width="180" height="44"></a></div>
+<main>
+<h1>Get started with LeadFlow</h1>
+<p class="lead">Pick a plan, tell us about your business, and sign your service agreement online. It takes about 5 minutes. Then we'll book your 30-minute setup call.</p>
+
+<form id="f" novalidate>
+<section class="step">
+ <h2><span class="n">1</span> Choose your plan</h2>
+ <p class="sub">Month to month. No long-term contract. Cancel anytime.</p>
+ <div class="plans">
+  <label class="plan"><input type="radio" name="plan" value="starter" checked>
+   <span class="tag">First month free</span><br><b>Starter</b>
+   <div class="price">$<span data-price="starter">149</span> <small>/ month</small></div>
+   <ul><li>Full setup done for you</li><li>Instant replies + 2 follow-ups</li><li>Ready-to-book alerts + daily summary</li><li>Monthly results report</li></ul>
+  </label>
+  <label class="plan"><input type="radio" name="plan" value="growth">
+   <span class="tag" style="background:var(--blue);color:#fff">For growing teams</span><br><b>Growth</b>
+   <div class="price">$<span data-price="growth">297</span> <small>/ month</small></div>
+   <ul><li>Everything in Starter</li><li>Every email written in your voice</li><li>Up to 3 forms or locations</li><li>Monthly results call + priority support</li></ul>
+  </label>
+ </div>
+ <p class="custom">Need something built around how you work? Custom plans are quoted after a free call: <a class="js-mail" href="#">email us</a>.</p>
+</section>
+
+<section class="step">
+ <h2><span class="n">2</span> Your business</h2>
+ <p class="sub">This goes into your agreement exactly as you type it.</p>
+ <div class="grid">
+  <div class="full"><label for="legalName">Legal business name <small>(as registered, e.g. "Shine Bright Cleaning LLC")</small></label><input type="text" id="legalName" name="legalName" autocomplete="organization" required maxlength="150"></div>
+  <div><label for="businessType">Type of business</label>
+   <select id="businessType" name="businessType" required>
+    <option value="">Choose one</option><option>Limited liability company (LLC)</option><option>Corporation</option><option>Sole proprietorship</option><option>Partnership</option><option>Other</option>
+   </select></div>
+  <div><label for="phone">Business phone</label><input type="tel" id="phone" name="phone" autocomplete="tel" required maxlength="40"></div>
+  <div class="full"><label for="address">Business mailing address</label><input type="text" id="address" name="address" autocomplete="street-address" placeholder="Street, city, state, ZIP" required maxlength="300"></div>
+  <div><label for="signerName">Your full name</label><input type="text" id="signerName" name="signerName" autocomplete="name" required maxlength="100"></div>
+  <div><label for="signerTitle">Your title</label><input type="text" id="signerTitle" name="signerTitle" placeholder="Owner" required maxlength="80"></div>
+  <div class="full"><label for="email">Email <small>(your signed copy and billing go here)</small></label><input type="email" id="email" name="email" autocomplete="email" required maxlength="200"></div>
+ </div>
+ <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+</section>
+
+<section class="step">
+ <h2><span class="n">3</span> Your starting point <small style="font-weight:400;color:var(--soft);font-size:14px">(optional)</small></h2>
+ <p class="sub">Best guesses are fine. We use these at your 90-day results review to show what changed.</p>
+ <div class="grid">
+  <div><label for="baselineInquiries">Inquiries per month</label><select id="baselineInquiries" name="baselineInquiries"><option value="">Not sure</option><option>Under 10</option><option>10 to 25</option><option>25 to 50</option><option>50 to 100</option><option>Over 100</option></select></div>
+  <div><label for="baselineReply">Usual time to reply</label><select id="baselineReply" name="baselineReply"><option value="">Not sure</option><option>Within 15 minutes</option><option>Within 1 hour</option><option>Same day</option><option>Next day or later</option></select></div>
+  <div><label for="baselineBooking">Share that book a job</label><select id="baselineBooking" name="baselineBooking"><option value="">Not sure</option><option>Under 20%</option><option>20% to 40%</option><option>40% to 60%</option><option>Over 60%</option></select></div>
+ </div>
+ <p style="margin:20px 0 0"><button class="btn" type="button" id="review">Review the agreement</button></p>
+ <p class="err" id="err1" role="alert"></p>
+</section>
+
+<section class="step hidden" id="step4">
+ <h2><span class="n">4</span> Read and sign</h2>
+ <p class="sub">Please read the whole agreement. You can also read our <a href="terms.html" target="_blank">Terms of Service</a> and <a href="privacy.html" target="_blank">Privacy Policy</a>.</p>
+ <div class="doc" id="doc" tabindex="0" aria-label="Service agreement"></div>
+ <p class="scrollnote" id="scrollnote">Scroll to the end of the agreement to continue.</p>
+ <fieldset id="signArea" disabled style="border:0;padding:0;margin:18px 0 0">
+  <div class="checks">
+   <label><input type="checkbox" id="agree"> <span>I have read and agree to the LocalLift Service Agreement above and the <a href="terms.html" target="_blank">Terms of Service</a>.</span></label>
+   <label><input type="checkbox" id="autoRenew"> <span id="renewText">I understand my plan renews automatically every month until I cancel, and I authorize LocalLift to charge my payment method each month. I can cancel anytime by email.</span></label>
+   <label><input type="checkbox" id="esign"> <span>I agree to sign electronically and to receive the agreement and notices by email. My typed name below is my legal signature.</span></label>
+   <label><input type="checkbox" id="authority"> <span>I am authorized to sign this agreement for the business named above.</span></label>
+  </div>
+  <div class="sigbox">
+   <div><label for="signature">Type your full name to sign</label><input type="text" id="signature" autocomplete="off" maxlength="100"></div>
+   <div class="sigpreview" id="sigpreview" aria-hidden="true"></div>
+  </div>
+  <p style="margin:20px 0 0"><button class="btn" type="button" id="sign">Sign agreement</button></p>
+ </fieldset>
+ <p class="err" id="err2" role="alert"></p>
+</section>
+</form>
+
+<section class="step done hidden" id="done" tabindex="-1">
+ <p class="big">Signed. Welcome aboard!</p>
+ <p>Agreement <code id="agrId"></code>. A copy is on its way to <b id="agrEmail"></b>.</p>
+ <p id="payText"></p>
+ <p><a class="btn" id="payBtn" href="#">Continue to secure payment</a></p>
+ <p style="color:var(--soft);font-size:14.5px">Next, we'll email you within 1 business day to book your 30-minute setup call. Questions? <a class="js-mail" href="#">Email us</a>.</p>
+</section>
+
+<p class="links"><a href="legal/service-agreement.html" target="_blank">View a sample agreement</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="index.html">Home</a></p>
+</main>
+
+<script>
+/* ===== Edit these ===== */
+const CONFIG = {
+  signupApi: '',                 // your HQ web app URL (Deploy > Web app). Blank = online signing not open yet
+  email: 'local.lift77@gmail.com',
+  prices: { starter: 149, growth: 297 }
+};
+/* ====================== */
+const $ = id => document.getElementById(id);
+const form = $('f');
+let preview = null;
+
+document.querySelectorAll('.js-mail').forEach(a => { a.href = 'mailto:' + CONFIG.email; });
+document.querySelectorAll('[data-price]').forEach(s => { s.textContent = CONFIG.prices[s.dataset.price]; });
+const want = new URLSearchParams(location.search).get('plan');
+if (want) { const r = form.querySelector('input[name=plan][value="' + want + '"]'); if (r) r.checked = true; }
+
+function data() {
+  const d = Object.fromEntries(new FormData(form).entries());
+  d.userAgent = navigator.userAgent;
+  try { d.tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {}
+  return d;
+}
+function check() {
+  const d = data(), miss = [];
+  if (!d.legalName || d.legalName.trim().length < 2) miss.push('legal business name');
+  if (!d.businessType) miss.push('type of business');
+  if (!d.phone || d.phone.replace(/\D/g, '').length < 10) miss.push('a phone number with area code');
+  if (!d.address || d.address.trim().length < 8) miss.push('business address');
+  if (!d.signerName || d.signerName.trim().indexOf(' ') === -1) miss.push('your full name (first and last)');
+  if (!d.signerTitle) miss.push('your title');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email || '')) miss.push('a valid email');
+  return miss;
+}
+async function call(payload) {
+  const res = await fetch(CONFIG.signupApi, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  return res.json();
+}
+function busy(btn, on, label) { btn.disabled = on; btn.textContent = on ? 'Please wait…' : label; }
+
+$('review').addEventListener('click', async () => {
+  $('err1').textContent = '';
+  const miss = check();
+  if (miss.length) { $('err1').textContent = 'Please fill in: ' + miss.join(', ') + '.'; return; }
+  if (!CONFIG.signupApi) {
+    $('err1').innerHTML = 'Online signing opens very soon. For now, email <a href="mailto:' + CONFIG.email + '">' + CONFIG.email +
+      '</a> and we\'ll send your agreement to sign. You can <a href="legal/service-agreement.html" target="_blank">read the agreement here</a>.';
+    return;
+  }
+  busy($('review'), true, 'Review the agreement');
+  try {
+    const r = await call(Object.assign({ action: 'preview' }, data()));
+    if (!r.ok) { $('err1').textContent = r.error || 'Something went wrong. Please try again.'; return; }
+    preview = r;
+    $('doc').innerHTML = r.html;
+    $('doc').scrollTop = 0;
+    $('renewText').textContent = 'I understand my ' + r.plan.name + ' plan renews automatically every month at $' + r.plan.fee +
+      ' plus any sales tax until I cancel' + (r.plan.trial ? ' (my first charge is after the 30-day free month)' : '') +
+      ', and I authorize LocalLift to charge my payment method each month. I can cancel anytime by email.';
+    $('signArea').disabled = true;
+    $('scrollnote').textContent = 'Scroll to the end of the agreement to continue.';
+    $('step4').classList.remove('hidden');
+    $('step4').scrollIntoView({ behavior: 'smooth' });
+    setTimeout(atEnd, 50);
+  } catch (e) {
+    $('err1').textContent = 'We couldn\'t reach the signup service. Check your connection and try again, or email ' + CONFIG.email + '.';
+  } finally {
+    busy($('review'), false, 'Review the agreement');
+  }
+});
+
+function atEnd() {
+  const d = $('doc');
+  if (d.scrollTop + d.clientHeight >= d.scrollHeight - 30) {
+    $('signArea').disabled = false;
+    $('scrollnote').textContent = 'Thanks for reading. Check the boxes and type your name to sign.';
+  }
+}
+$('doc').addEventListener('scroll', atEnd);
+
+// Any change to the details after reviewing means the agreement must be reviewed again.
+form.addEventListener('input', e => {
+  if (!preview || e.target.closest('#step4')) return;
+  preview = null;
+  $('step4').classList.add('hidden');
+  $('err1').textContent = 'You changed your details, so please review the agreement again.';
+});
+
+$('signature').addEventListener('input', () => { $('sigpreview').textContent = $('signature').value; });
+
+$('sign').addEventListener('click', async () => {
+  $('err2').textContent = '';
+  const boxes = ['agree', 'autoRenew', 'esign', 'authority'];
+  if (boxes.some(id => !$(id).checked)) { $('err2').textContent = 'Please check all four boxes.'; return; }
+  const norm = s => s.toLowerCase().replace(/\s+/g, ' ').trim();
+  if (norm($('signature').value) !== norm(data().signerName)) {
+    $('err2').textContent = 'Type your full name exactly as entered above: ' + data().signerName.trim(); return;
+  }
+  busy($('sign'), true, 'Sign agreement');
+  try {
+    const payload = Object.assign({ action: 'sign', version: preview.version, token: preview.token, signature: $('signature').value }, data());
+    boxes.forEach(id => { payload[id] = $(id).checked; });
+    const r = await call(payload);
+    if (!r.ok) { $('err2').textContent = r.error || 'Something went wrong. Please try again.'; return; }
+    form.classList.add('hidden');
+    $('agrId').textContent = r.agreementId;
+    $('agrEmail').textContent = r.email;
+    if (r.paymentUrl) {
+      $('payBtn').href = r.paymentUrl;
+      $('payText').textContent = r.trial ? 'Last step: add your payment method. You won\'t be charged until your free month ends, and we\'ll remind you 7 days before.'
+        : 'Last step: add your payment method to start your plan.';
+    } else {
+      $('payBtn').classList.add('hidden');
+      $('payText').textContent = 'We\'ll email your secure payment link within 1 business day.';
+    }
+    $('done').classList.remove('hidden');
+    $('done').focus();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } catch (e) {
+    $('err2').textContent = 'We couldn\'t confirm your signature. Please try again in a minute, or email ' + CONFIG.email + ' before signing again.';
+  } finally {
+    busy($('sign'), false, 'Sign agreement');
+  }
+});
+</script>
+</body>
+</html>
