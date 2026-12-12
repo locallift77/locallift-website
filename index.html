@@ -7,7 +7,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LocalLift Automation">
 <meta property="og:title" content="LocalLift Automation">
-<meta property="og:description" content="Every inquiry answered in seconds. Capture, follow up and know who is ready to book. Plans from $149/month, first month free.">
+<meta property="og:description" content="Your calls answered, every inquiry replied to in seconds, every job priced. An AI front office for small service businesses. Plans from $149/month, first month free.">
 <meta property="og:url" content="https://locallift77.github.io/locallift-website/">
 <meta property="og:image" content="https://locallift77.github.io/locallift-website/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -16,8 +16,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="LocalLift Automation">
 <meta name="twitter:image" content="https://locallift77.github.io/locallift-website/img/og-image.jpg">
-<meta name="claude:search" content="Marketing website for LocalLift LeadFlow by LocalLift Automation, a monthly service that answers every cleaning-company inquiry instantly, collects job details, follows up and alerts the owner when a customer is ready to book. Visitors read how it works, try a revenue calculator, see pricing and FAQs, and request a demo. Dark navy landing page with electric blue and lime green, a glowing horizon and a phone mock-up.">
-<meta name="description" content="Every inquiry answered in seconds. LocalLift LeadFlow captures, follows up and tells you who is ready to book, for residential cleaning companies. Plans from $149/month.">
+<meta name="claude:search" content="Marketing website for LocalLift LeadFlow by LocalLift Automation, a monthly service for small local service businesses that answers missed calls with an AI receptionist, answers every inquiry instantly, prices jobs from the owner's price list, collects job details, follows up and alerts the owner when a customer is ready to book. Visitors read how it works, try a revenue calculator, see pricing and FAQs, and request a demo. Dark navy landing page with electric blue and lime green, a glowing horizon and a phone mock-up.">
+<meta name="description" content="Every inquiry answered in seconds. LocalLift LeadFlow answers your missed calls, replies to every inquiry, prices each job and tells you who is ready to book, for small local service businesses. Plans from $149/month.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,700;1,800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="icon" href="img/favicon.png">
@@ -98,6 +98,13 @@ nav .links a.btn{min-height:42px;padding:0 18px;color:var(--limeink)}
 @media(max-width:760px){.three{grid-template-columns:minmax(0,1fr)}}
 .three div{border-top:2px solid var(--blue);padding-top:14px}
 .three p{color:var(--soft)}
+.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:28px}
+@media(max-width:1100px){.five{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.five{grid-template-columns:minmax(0,1fr)}}
+.five div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column}
+.five h3{margin:0 0 8px;font-size:18px}
+.five p{font-size:15.5px;color:var(--soft);margin:0 0 14px;flex:1}
+.ptag{font-size:13px;font-weight:700;color:var(--lime)}
 
 /* steps */
 .steps{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;counter-reset:s}
@@ -196,7 +203,9 @@ footer img{height:64px;width:auto;margin-bottom:6px}
   <a class="logo" href="#top"><img src="img/logo-nav.png" alt="LocalLift Automation" width="170" height="45"></a>
   <div class="links">
    <a href="#how">How it works</a>
+   <a href="#what">What you get</a>
    <a href="#receptionist">Receptionist</a>
+   <a href="#quotes">Quotes</a>
    <a href="#calculator">Calculator</a>
    <a href="#pricing">Pricing</a>
    <a href="#faq">FAQ</a>
@@ -209,25 +218,25 @@ footer img{height:64px;width:auto;margin-bottom:6px}
  <div class="wrap">
   <div>
    <img class="brand" src="img/logo-color.jpg" alt="LocalLift Automation: Capture. Follow Up. Grow." width="1245" height="318">
-   <h1>Every cleaning inquiry answered in seconds. Even at 9pm on a Saturday.</h1>
-   <p class="lead">LeadFlow replies to new customers instantly, collects the job details, follows up with the ones who go quiet, and alerts you the moment someone is ready to book. You just show up and quote.</p>
+   <h1>Your calls answered. Every inquiry replied to. Every job priced. Even at 9pm on a Saturday.</h1>
+   <p class="lead">LocalLift is the front office a small business can't afford to hire. An AI receptionist answers the calls you miss. Every inquiry gets a reply in seconds. Quiet customers get followed up. Each job is priced from your own price list. And you get an alert the moment someone is ready to book. You just do the work.</p>
    <div class="ctas">
     <a class="btn js-try" href="#contact">Try it as a customer</a>
     <a class="btn ghost js-demo" href="#contact">Book a 15-minute demo</a>
    </div>
-   <p class="small">Plans from $149/month · first month free · month to month · set up in a day</p>
+   <p class="small">For cleaners, painters, landscapers, handymen, plumbers, roofers, deck builders and any business that quotes before it books · Plans from $149/month · first month free · month to month · set up in a day</p>
   </div>
-  <div class="stage" aria-label="Phone showing LeadFlow handling a new cleaning inquiry">
+  <div class="stage" aria-label="Phone showing LocalLift handling a new inquiry and pricing the job">
    <i class="pin p1"></i><i class="pin p2"></i><i class="pin p3"></i>
    <div class="phone">
     <div class="screen">
      <div class="notch"></div>
      <div class="app">
       <div class="apphead"><span>Inbox</span><span>9:14 PM</span></div>
-      <div class="msg pop"><b>New inquiry · Maria G.</b><span class="t">"Need a deep clean before we move out. 3 bed, 2 bath."</span></div>
-      <div class="msg out pop"><b>Auto-reply sent · 4 sec</b><span class="t">Thanks Maria! Tell us about the job in 60 seconds →</span></div>
-      <div class="msg pop"><b>Details received</b><span class="t">Move-out · 3 bd / 2 ba · 1,600 sq ft · Fri the 19th · 1 dog</span></div>
-      <div class="msg hot pop"><b>READY TO BOOK: Maria G.</b><span class="t">Call now: (555) 010-4471</span></div>
+      <div class="msg pop"><b>New inquiry · Jenna P.</b><span class="t">"Can you extend our deck? About 12 by 16, composite, 4 steps."</span></div>
+      <div class="msg out pop"><b>Auto-reply sent · 4 sec</b><span class="t">Thanks Jenna! A few quick questions about the job →</span></div>
+      <div class="msg pop"><b>🤖 Job priced from your price list</b><span class="t">192 sq ft · composite · 4 steps · $9,625 · ready to send</span></div>
+      <div class="msg hot pop"><b>READY TO BOOK: Jenna P.</b><span class="t">Call now: (555) 010-4471</span></div>
       <div class="msg pop"><b>7:00 AM summary</b><span class="t">3 new leads · 2 being followed up · 1 to call today</span></div>
      </div>
     </div>
@@ -240,12 +249,26 @@ footer img{height:64px;width:auto;margin-bottom:6px}
 
 <div class="strip"><div class="wrap"><span>Capture.</span><span>Follow Up.</span><span>Grow.</span></div></div>
 
+<section class="band" id="what">
+ <div class="wrap">
+  <h2>Everything a front desk does, without hiring one.</h2>
+  <p class="lead">Big companies have receptionists, estimators and office staff. LocalLift uses AI and automation to give a one-truck business the same, for a fraction of what one employee costs.</p>
+  <div class="five">
+   <div><h3>📞 Answers your calls</h3><p>When you can't pick up, the Receptionist answers in your business name, takes the details and books a call-back on your calendar.</p><span class="ptag">Growth · Custom · +$99 on Starter</span></div>
+   <div><h3>💬 Replies to every inquiry</h3><p>Website, Facebook or Google profile: every customer gets a reply from your business in seconds, day or night.</p><span class="ptag">Every plan</span></div>
+   <div><h3>📈 Wins more of your leads</h3><p>Automatic follow-ups chase the customers who go quiet, so more of the people who contact you turn into jobs.</p><span class="ptag">Every plan</span></div>
+   <div><h3>🧮 Prices every job</h3><p>AI reads what the customer wrote and the job is priced from your own price list, then turned into an invoice in one tap.</p><span class="ptag">Growth · Custom</span></div>
+   <div><h3>✅ Gets them ready to book</h3><p>You get an alert with the details, the price and one-tap Call, then mark it Booked from your phone. Your sheet tracks the rest.</p><span class="ptag">Every plan</span></div>
+  </div>
+ </div>
+</section>
+
 <section class="band dark">
  <div class="wrap">
   <h2>Most lost jobs aren't lost to price. They're lost to silence.</h2>
-  <p class="lead">Homeowners send the same request to three or four cleaners and usually book whoever answers first. When you're on a job with gloves on, that isn't you.</p>
+  <p class="lead">Customers send the same request to three or four businesses and usually book whoever answers first. When you're on a ladder, under a sink or behind a mower, that isn't you.</p>
   <div class="three">
-   <div><h3>Replies wait until evening</h3><p>You're cleaning all day. By the time you check messages, they've booked someone else.</p></div>
+   <div><h3>Replies wait until evening</h3><p>You're on jobs all day and calls go to voicemail. By the time you check messages, they've booked someone else.</p></div>
    <div><h3>Nobody follows up twice</h3><p>"Send me details" emails go unanswered and the lead quietly disappears.</p></div>
    <div><h3>Leads live everywhere</h3><p>Website form, Facebook, email, sticky notes. Nothing tells you who is close to booking.</p></div>
   </div>
@@ -259,7 +282,7 @@ footer img{height:64px;width:auto;margin-bottom:6px}
   <ol class="steps">
    <li><h3>Capture</h3><p>Your website, Facebook and Google profile all point to one quote form. Every inquiry lands in your lead sheet.</p></li>
    <li><h3>Acknowledge</h3><p>The customer gets a friendly reply from your business within seconds, day or night.</p></li>
-   <li><h3>Collect details</h3><p>A one-minute form asks for cleaning type, rooms, square footage, frequency, date, zip and pets.</p></li>
+   <li><h3>Collect details</h3><p>A one-minute form asks the questions for your kind of work: size, materials, rooms, date, zip, whatever you need to quote.</p></li>
    <li><h3>Follow up</h3><p>No answer? Polite reminders go out after 1 day and 3 days. If they reply by email, reminders stop.</p></li>
    <li><h3>Ready to book</h3><p>You get an alert with every job detail and their phone number, plus a morning summary.</p></li>
   </ol>
@@ -307,13 +330,13 @@ footer img{height:64px;width:auto;margin-bottom:6px}
   <div class="sheet">
    <div class="bar"><i></i><i></i><i></i></div>
    <div class="scroll" style="padding:18px 20px">
-    <p style="margin:0 0 6px;font-weight:800">📞 CALL BACK: Dana R. (Deep clean)</p>
+    <p style="margin:0 0 6px;font-weight:800">📞 CALL BACK: Dana R. (Water heater)</p>
     <p class="small" style="margin:0 0 12px">Tomorrow at 9:00 AM · added to your calendar</p>
     <table>
      <tbody>
       <tr><td>Phone</td><td>(313) 555-0142</td></tr>
-      <tr><td>Service</td><td>Deep clean, 3 bed / 2 bath</td></tr>
-      <tr><td>When</td><td>Before the 20th</td></tr>
+      <tr><td>Service</td><td>Water heater leaking, 50 gal</td></tr>
+      <tr><td>When</td><td>As soon as possible</td></tr>
       <tr><td>Called</td><td>8:47 PM, after hours</td></tr>
      </tbody>
     </table>
@@ -323,6 +346,38 @@ footer img{height:64px;width:auto;margin-bottom:6px}
  <p class="small wrap" style="margin-top:10px">Example call for illustration.</p>
 </section>
 
+<section class="band" id="quotes" style="padding-top:0">
+ <div class="wrap split">
+  <div>
+   <h2>The Quote Builder: the price is ready before you call back</h2>
+   <p class="lead">No more going home to work out materials, labor and cost. You enter your prices once, and every job is priced for you.</p>
+   <ul class="ticks">
+    <li><b>AI reads the request.</b> "About 12 by 16, composite, 4 steps" becomes a priced job, worked out from your own price list</li>
+    <li><b>Job changes? Just say it.</b> Type or speak "make it 16 by 16, add 6 post lights" and the new price is ready in seconds</li>
+    <li>Your labor hours, material costs and profit on every job, and every version saved in your sheet</li>
+    <li>Turn it into a professional invoice with a PDF, a deposit and your own payment link, in one tap</li>
+   </ul>
+   <p class="small" style="margin-top:14px">Included with Growth and Custom. AI never sets your prices and never messages your customers: you check the quote and tap Send.</p>
+  </div>
+  <div class="sheet">
+   <div class="bar"><i></i><i></i><i></i></div>
+   <div class="scroll" style="padding:18px 20px">
+    <p style="margin:0 0 6px;font-weight:800">💲 Suggested quote: $9,625</p>
+    <p class="small" style="margin:0 0 12px">🤖 AI read their request · from your Pricing tab</p>
+    <table>
+     <tbody>
+      <tr><td>Composite decking</td><td>192 sq ft</td></tr>
+      <tr><td>Steps</td><td>4</td></tr>
+      <tr><td>Labor</td><td>67.6 hours</td></tr>
+      <tr><td>Your profit</td><td>$3,548 (37%)</td></tr>
+     </tbody>
+    </table>
+   </div>
+  </div>
+ </div>
+ <p class="small wrap" style="margin-top:10px">Example quote for illustration.</p>
+</section>
+
 <section class="band" id="calculator" style="padding-top:0">
  <div class="wrap">
   <h2>What could faster follow-up be worth to you?</h2>
@@ -330,7 +385,7 @@ footer img{height:64px;width:auto;margin-bottom:6px}
   <div class="calc">
    <div>
     <div class="row"><label for="inq">Inquiries per month <span class="val" id="inqV"></span></label><input type="range" id="inq" min="5" max="200" step="5" value="40"></div>
-    <div class="row"><label for="job">Average first-job value <span class="val" id="jobV"></span></label><input type="range" id="job" min="80" max="600" step="10" value="220"></div>
+    <div class="row"><label for="job">Average first-job value <span class="val" id="jobV"></span></label><input type="range" id="job" min="100" max="5000" step="50" value="400"></div>
     <div class="row"><label for="won">Extra jobs won if every lead is answered fast <span class="val" id="wonV"></span></label><input type="range" id="won" min="1" max="30" step="1" value="10"></div>
     <p class="small">Starting values are examples. "Extra jobs won" is the share of your inquiries you think you lose today to slow replies or no follow-up.</p>
    </div>
@@ -370,7 +425,7 @@ footer img{height:64px;width:auto;margin-bottom:6px}
     <div class="offer">Everything in Starter, plus</div>
     <ul class="ticks">
      <li><b>The Receptionist:</b> your missed calls answered and call-backs booked, 300 minutes a month included</li>
-     <li><b>The Quote Builder:</b> every job priced from your price list, and re-priced on your phone in seconds when the job changes</li>
+     <li><b>The Quote Builder with AI:</b> every job priced from your price list, often from the customer's first message, re-priced in seconds when the job changes, and turned into an invoice in one tap</li>
      <li>Every customer email written in your voice, and updated whenever you like</li>
      <li>Up to 3 quote forms or locations, each with its own tracking</li>
      <li>A monthly 30-minute results call to grow your booking rate</li>
@@ -394,7 +449,7 @@ footer img{height:64px;width:auto;margin-bottom:6px}
   </div>
   <div class="needs">
    <p><b>What you need:</b> a Google account (free Gmail is fine to start) and 30 minutes for a setup call. We handle the rest.</p>
-   <p><b>Built for:</b> residential and move-out cleaning companies with 1 to 30 cleaners. Also a good fit for other local services that quote before they book.</p>
+   <p><b>Built for:</b> local service businesses with 1 to 30 people that quote before they book: cleaning, painting, landscaping, handyman, plumbing, roofing, decks and remodeling, and more. Your form asks the questions for your kind of work.</p>
    <p><b>Receptionist minutes:</b> minutes reset on the 1st of each month. We email you at 80% and when they're used up; extra minutes are $0.20 each, only after that email, or reply "pause" and pay nothing extra.</p>
    <p><b>Coming later:</b> text-message replies and online booking, as optional add-ons once customers ask for them.</p>
    <p><b>Billing:</b> paid plans renew monthly until you cancel, and you can cancel anytime by email or from your billing link. On Starter, we email you a reminder 7 days before your free month ends. Full details in our <a href="terms.html">Terms of Service</a>.</p>
@@ -426,7 +481,7 @@ footer img{height:64px;width:auto;margin-bottom:6px}
   </form>
   <div class="cdone" id="cdone" hidden tabindex="-1"><p class="big">Check your email 📬</p><p>LeadFlow just replied to you. That's exactly what your customers would get from your business. Answer its 5 quick questions and we'll set up your demo.</p></div>
   <div class="ctas">
-   <a class="btn ghost js-try" href="#contact">Or try it as a cleaning customer</a>
+   <a class="btn ghost js-try" href="#contact">Or try it as a customer</a>
   </div>
   <p style="margin-top:22px">Prefer email? <a class="js-mail" href="#contact" style="font-weight:700"></a></p>
  </div>
@@ -492,11 +547,11 @@ document.getElementById('addr').textContent = CONFIG.address; // stays empty (hi
 document.getElementById('yr').textContent = new Date().getFullYear();
 
 const rows = [
-  ['Maria G.', 'Move-out clean', 'Ready to book', 'p-ready', '9:14 PM'],
-  ['Devon R.', 'Biweekly', 'Booked', 'p-booked', 'Yesterday'],
+  ['Jenna P.', 'Deck extension', 'Ready to book', 'p-ready', '9:14 PM'],
+  ['Devon R.', 'Interior painting', 'Booked', 'p-booked', 'Yesterday'],
   ['Priya S.', 'Deep clean', 'Awaiting details', 'p-wait', 'Follow-up 1 sent'],
-  ['Tom W.', 'Standard clean', 'New', 'p-new', '2 min ago'],
-  ['Alicia M.', 'Office', 'Booked', 'p-booked', 'Mon']
+  ['Tom W.', 'Lawn care', 'New', 'p-new', '2 min ago'],
+  ['Alicia M.', 'Water heater', 'Booked', 'p-booked', 'Mon']
 ];
 document.getElementById('rows').innerHTML = rows.map(r =>
   `<tr><td>${r[0]}</td><td>${r[1]}</td><td><span class="pill ${r[3]}">${r[2]}</span></td><td>${r[4]}</td></tr>`).join('');
@@ -509,10 +564,12 @@ const faqs = [
   ['Who owns my customer data?', 'You do. Everything lives in a Google Sheet in your own Google account. If you cancel, the sheet stays with you.'],
   ['What about phone calls?', 'The Receptionist answers the calls you can\'t get to. When you\'re busy or closed, your missed calls forward to it: it greets callers in your business name, says it\'s an automated assistant, takes their name, number, email and job details, and books a call-back at a time you\'re open. You get an email with everything, it lands in your lead sheet, and the call-back goes on your calendar. It\'s included with Growth and Custom, and you can add it to Starter for $99/month.'],
   ['Will the Receptionist give prices or book jobs?', 'No. It only answers questions from facts you approve (like the areas you serve), takes details and arranges your call-back. You quote and book, so nothing is promised that you didn\'t agree to. Callers with an emergency are told to call 911.'],
-  ['Can it work out my prices?', 'On Growth and Custom, yes. You enter your price list once (base price per type of cleaning, per bedroom and bathroom, add-ons like ovens and fridges, repeat-clean discounts, and what each takes you in time and supplies). When a customer sends their details, your alert already shows a suggested price and your profit on it. If the job changes, say they add the fridge or switch to every two weeks, you tick it on your phone and the new price is ready in seconds. You decide what to send, and the customer only ever sees the items and the total.'],
+  ['Can it work out my prices?', 'On Growth and Custom, yes. You enter your price list once: by the job, the square foot, the room or the hour, plus add-ons, discounts and what each takes you in time and materials. We start you with example prices for your trade, or AI drafts one for you to check. With LocalLift AI switched on, it reads what the customer wrote (\"about 12 by 16, composite\") so the price is often ready from their first message. If the job changes, change the size or just type what changed, and the new price is ready in seconds. You decide what to send, and the customer only ever sees the items and the total. Then turn it into an invoice with a PDF, a deposit and your own payment link.'],
+  ['Can it book jobs for me?', 'It gets customers to the point of booking and tells you right away: the alert has their details, the price and one-tap Call, Text and Email, and the Receptionist puts promised call-backs on your Google Calendar. You confirm the date with the customer and tap Booked. We keep that step with you on purpose, so nobody gets a time you can\'t make. Customers picking a time slot themselves is coming later as an add-on.'],
+  ['What does the AI do, exactly?', 'Three things, and only with your say-so: the Receptionist talks with callers when you can\'t pick up, LocalLift AI reads customers\' requests so jobs are priced from your price list, and it turns your plain words into quote changes. It never sets your prices, never sends anything to customers without you, and customers\' names, emails and phone numbers are removed before a request goes to AI.'],
   ['What about text messages?', 'Not yet. SMS follow-up is planned as an add-on once the carrier registration it needs is in place.'],
   ['How long does setup take?', 'About 30 minutes of your time on a call. Most businesses are live the same day.'],
-  ['Which plan should I pick?', 'Start with Starter if you mainly need every inquiry answered and followed up. Choose Growth if you miss calls during jobs, want every job priced for you, have more than one location or service line, want every email in your own words, or want a monthly call to improve your booking rate. Custom is for businesses that want a workflow built around them. You can switch plans anytime.'],
+  ['Which plan should I pick?', 'Start with Starter if you mainly need every inquiry answered and followed up (add the Receptionist for $99 if you miss calls). Choose Growth if you miss calls during jobs, want every job priced for you with AI and turned into invoices, have more than one location or service line, want every email in your own words, or want a monthly call to improve your booking rate. Custom is for businesses that want a workflow built around them. You can switch plans anytime.'],
   ['Is there a contract?', 'No. It is month to month (Starter includes a free first month). Cancel anytime with one email.']
 ];
 document.getElementById('faqs').innerHTML = faqs.map(f => `<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
