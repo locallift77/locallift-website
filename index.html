@@ -370,6 +370,7 @@ footer img{height:64px;width:auto;margin-bottom:6px}
     <div class="offer">Everything in Starter, plus</div>
     <ul class="ticks">
      <li><b>The Receptionist:</b> your missed calls answered and call-backs booked, 300 minutes a month included</li>
+     <li><b>The Quote Builder:</b> every job priced from your price list, and re-priced on your phone in seconds when the job changes</li>
      <li>Every customer email written in your voice, and updated whenever you like</li>
      <li>Up to 3 quote forms or locations, each with its own tracking</li>
      <li>A monthly 30-minute results call to grow your booking rate</li>
@@ -383,7 +384,7 @@ footer img{height:64px;width:auto;margin-bottom:6px}
     <div class="offer">+ $500 / month</div>
     <ul class="ticks">
      <li>Automation built around how your business already works</li>
-     <li>The Receptionist included, with call minutes sized to your business</li>
+     <li>The Receptionist and Quote Builder included, set up for your services and pricing</li>
      <li>Your own workflows: quotes, scheduling hand-offs, reviews, re-booking reminders</li>
      <li>Connected to the tools you already use, where they allow it</li>
      <li>Quoted after a free 30-minute call, so you know the price before we start</li>
@@ -395,7 +396,7 @@ footer img{height:64px;width:auto;margin-bottom:6px}
    <p><b>What you need:</b> a Google account (free Gmail is fine to start) and 30 minutes for a setup call. We handle the rest.</p>
    <p><b>Built for:</b> residential and move-out cleaning companies with 1 to 30 cleaners. Also a good fit for other local services that quote before they book.</p>
    <p><b>Receptionist minutes:</b> minutes reset on the 1st of each month. We email you at 80% and when they're used up; extra minutes are $0.20 each, only after that email, or reply "pause" and pay nothing extra.</p>
-   <p><b>Coming later:</b> text-message replies, online booking and AI-written quotes, as optional add-ons once customers ask for them.</p>
+   <p><b>Coming later:</b> text-message replies and online booking, as optional add-ons once customers ask for them.</p>
    <p><b>Billing:</b> paid plans renew monthly until you cancel, and you can cancel anytime by email or from your billing link. On Starter, we email you a reminder 7 days before your free month ends. Full details in our <a href="terms.html">Terms of Service</a>.</p>
   </div>
  </div>
@@ -508,9 +509,10 @@ const faqs = [
   ['Who owns my customer data?', 'You do. Everything lives in a Google Sheet in your own Google account. If you cancel, the sheet stays with you.'],
   ['What about phone calls?', 'The Receptionist answers the calls you can\'t get to. When you\'re busy or closed, your missed calls forward to it: it greets callers in your business name, says it\'s an automated assistant, takes their name, number, email and job details, and books a call-back at a time you\'re open. You get an email with everything, it lands in your lead sheet, and the call-back goes on your calendar. It\'s included with Growth and Custom, and you can add it to Starter for $99/month.'],
   ['Will the Receptionist give prices or book jobs?', 'No. It only answers questions from facts you approve (like the areas you serve), takes details and arranges your call-back. You quote and book, so nothing is promised that you didn\'t agree to. Callers with an emergency are told to call 911.'],
+  ['Can it work out my prices?', 'On Growth and Custom, yes. You enter your price list once (base price per type of cleaning, per bedroom and bathroom, add-ons like ovens and fridges, repeat-clean discounts, and what each takes you in time and supplies). When a customer sends their details, your alert already shows a suggested price and your profit on it. If the job changes, say they add the fridge or switch to every two weeks, you tick it on your phone and the new price is ready in seconds. You decide what to send, and the customer only ever sees the items and the total.'],
   ['What about text messages?', 'Not yet. SMS follow-up is planned as an add-on once the carrier registration it needs is in place.'],
   ['How long does setup take?', 'About 30 minutes of your time on a call. Most businesses are live the same day.'],
-  ['Which plan should I pick?', 'Start with Starter if you mainly need every inquiry answered and followed up. Choose Growth if you miss calls during jobs, have more than one location or service line, want every email in your own words, or want a monthly call to improve your booking rate. Custom is for businesses that want a workflow built around them. You can switch plans anytime.'],
+  ['Which plan should I pick?', 'Start with Starter if you mainly need every inquiry answered and followed up. Choose Growth if you miss calls during jobs, want every job priced for you, have more than one location or service line, want every email in your own words, or want a monthly call to improve your booking rate. Custom is for businesses that want a workflow built around them. You can switch plans anytime.'],
   ['Is there a contract?', 'No. It is month to month (Starter includes a free first month). Cancel anytime with one email.']
 ];
 document.getElementById('faqs').innerHTML = faqs.map(f => `<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
