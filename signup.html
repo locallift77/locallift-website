@@ -85,6 +85,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
    <ul><li>Everything in Starter</li><li>Every email written in your voice</li><li>Up to 3 forms or locations</li><li>Monthly results call + priority support</li></ul>
   </label>
  </div>
+ <div style="margin-top:14px;max-width:320px"><label for="promoCode">Founding client code <small>(optional)</small></label><input type="text" id="promoCode" name="promoCode" autocomplete="off" maxlength="40" style="text-transform:uppercase"></div>
  <p class="custom">Need something built around how you work? Custom plans are quoted after a free call: <a class="js-mail" href="#">email us</a>.</p>
 </section>
 
@@ -121,6 +122,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 <section class="step hidden" id="step4">
  <h2><span class="n">4</span> Read and sign</h2>
  <p class="sub">Please read the whole agreement. You can also read our <a href="terms.html" target="_blank">Terms of Service</a> and <a href="privacy.html" target="_blank">Privacy Policy</a>.</p>
+ <p id="foundingNote" style="color:var(--lime);font-weight:600;margin:0 0 10px"></p>
  <div class="doc" id="doc" tabindex="0" aria-label="Service agreement"></div>
  <p class="scrollnote" id="scrollnote">Scroll to the end of the agreement to continue.</p>
  <fieldset id="signArea" disabled style="border:0;padding:0;margin:18px 0 0">
@@ -208,6 +210,8 @@ $('review').addEventListener('click', async () => {
     preview = r;
     $('doc').innerHTML = r.html;
     $('doc').scrollTop = 0;
+    $('foundingNote').textContent = r.plan.discount ? 'Founding client: $' + r.plan.discount + ' off every month, so you pay $' + r.plan.fee +
+      ' instead of $' + r.plan.regularFee + ', for as long as you stay. See section 3.6 of the agreement.' : '';
     $('renewText').textContent = 'I understand my ' + r.plan.name + ' plan renews automatically every month at $' + r.plan.fee +
       ' plus any sales tax until I cancel' + (r.plan.trial ? ' (my first charge is after the 30-day free month)' : '') +
       ', and I authorize LocalLift to charge my payment method each month. I can cancel anytime by email.';
