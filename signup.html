@@ -31,6 +31,9 @@ h1{font:800 italic clamp(30px,5vw,42px)/1.08 "Exo 2",sans-serif;margin:0 0 8px;c
 .plan:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
 .plan b{font-size:18px}.plan .price{font-size:26px;font-weight:700;margin:2px 0}.plan .price small{font-size:14px;color:var(--soft);font-weight:400}
 .plan .tag{display:inline-block;font-size:12px;font-weight:700;color:var(--limeink);background:var(--lime);border-radius:99px;padding:1px 9px}
+.addon{display:flex;gap:10px;align-items:flex-start;margin-top:12px;border:2px dashed var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;font-size:15px}
+.addon input{margin-top:4px;width:18px;height:18px;flex:none}
+.addon:has(input:checked){border-style:solid;border-color:var(--lime)}
 .plan ul{margin:8px 0 0;padding-left:18px;color:var(--soft);font-size:14px}
 .custom{margin:12px 0 0;font-size:14px;color:var(--soft)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -81,10 +84,12 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
   </label>
   <label class="plan"><input type="radio" name="plan" value="growth">
    <span class="tag" style="background:var(--blue);color:#fff">For growing teams</span><br><b>Growth</b>
-   <div class="price">$<span data-price="growth">297</span> <small>/ month</small></div>
-   <ul><li>Everything in Starter</li><li>Every email written in your voice</li><li>Up to 3 forms or locations</li><li>Monthly results call + priority support</li></ul>
+   <div class="price">$<span data-price="growth">347</span> <small>/ month</small></div>
+   <ul><li>Everything in Starter</li><li><strong>Receptionist included</strong> (300 call minutes/month)</li><li>Every email written in your voice</li><li>Up to 3 forms or locations</li><li>Monthly results call + priority support</li></ul>
   </label>
  </div>
+ <label class="addon" id="addonBox"><input type="checkbox" name="receptionist" value="true" id="receptionist">
+  <span><b>Add the Receptionist to Starter: +$<span data-price="receptionist">99</span>/month</b> (200 call minutes a month). When you can't pick up, it answers in your business name, takes the caller's details and books a call-back on your calendar. Your free first month includes it.</span></label>
  <div style="margin-top:14px;max-width:320px"><label for="promoCode">Founding client code <small>(optional)</small></label><input type="text" id="promoCode" name="promoCode" autocomplete="off" maxlength="40" style="text-transform:uppercase"></div>
  <p class="custom">Need something built around how you work? Custom plans are quoted after a free call: <a class="js-mail" href="#">email us</a>.</p>
 </section>
@@ -158,7 +163,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 const CONFIG = {
   signupApi: '',                 // your HQ web app URL (Deploy > Web app). Blank = online signing not open yet
   email: 'local.lift77@gmail.com',
-  prices: { starter: 149, growth: 297 }
+  prices: { starter: 149, growth: 347, receptionist: 99 }
 };
 /* ====================== */
 const $ = id => document.getElementById(id);
@@ -169,6 +174,15 @@ document.querySelectorAll('.js-mail').forEach(a => { a.href = 'mailto:' + CONFIG
 document.querySelectorAll('[data-price]').forEach(s => { s.textContent = CONFIG.prices[s.dataset.price]; });
 const want = new URLSearchParams(location.search).get('plan');
 if (want) { const r = form.querySelector('input[name=plan][value="' + want + '"]'); if (r) r.checked = true; }
+if (new URLSearchParams(location.search).get('receptionist')) $('receptionist').checked = true;
+// The Receptionist is already part of Growth, so the add-on box is for Starter only.
+function syncAddon() {
+  const starter = form.querySelector('input[name=plan]:checked').value === 'starter';
+  $('addonBox').classList.toggle('hidden', !starter);
+  if (!starter) $('receptionist').checked = false;
+}
+form.querySelectorAll('input[name=plan]').forEach(r => r.addEventListener('change', syncAddon));
+syncAddon();
 
 function data() {
   const d = Object.fromEntries(new FormData(form).entries());
