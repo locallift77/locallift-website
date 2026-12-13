@@ -9,6 +9,7 @@
 <meta property="og:description" content="Choose your plan and get started with LocalLift LeadFlow.">
 <meta property="og:image" content="https://locallift77.github.io/locallift-website/img/og-image.jpg">
 <link rel="icon" href="img/favicon.png">
+<link rel="canonical" href="https://locallift77.github.io/locallift-website/signup.html">
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#050914;--card:#0b1426;--card2:#0f1c35;--line:#1c2c4d;--ink:#eef3fb;--soft:#a3b3cc;--blue:#1e9bff;--lime:#62e831;--limeink:#06210a;--red:#ff8a8a}
@@ -215,12 +216,22 @@ async function call(payload) {
 function busy(btn, on, label) { btn.disabled = on; btn.textContent = on ? 'Please wait…' : label; }
 
 $('review').addEventListener('click', async () => {
-  $('err1').textContent = '';
+  $('err1').textContent = ''; $('err1').style.color = '';
   const miss = check();
   if (miss.length) { $('err1').textContent = 'Please fill in: ' + miss.join(', ') + '.'; return; }
   if (!CONFIG.signupApi) {
-    $('err1').innerHTML = 'Online signing opens very soon. For now, email <a href="mailto:' + CONFIG.email + '">' + CONFIG.email +
-      '</a> and we\'ll send your agreement to sign. You can <a href="legal/service-agreement.html" target="_blank">read the agreement here</a>.';
+    // Online signing isn't connected yet: send everything they typed to LocalLift by email, so nothing is lost.
+    const d = data(), plan = { starter: 'Starter', pro: 'Pro', growth: 'Growth' }[d.plan] || d.plan;
+    const body = ['I would like to sign up for LocalLift.', '',
+      'Plan: ' + plan + (d.receptionist ? ' + Receptionist add-on' : ''),
+      'Legal business name: ' + d.legalName, 'Type of business: ' + d.businessType, 'Business address: ' + d.address,
+      'Name and title: ' + d.signerName + ', ' + d.signerTitle, 'Email: ' + d.email, 'Phone: ' + d.phone,
+      d.promoCode ? 'Founding code: ' + d.promoCode : '', '', 'Please send my agreement to sign.'].filter(x => x !== null).join('\n');
+    const href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent('Sign me up: ' + plan + ' plan (' + d.legalName + ')') + '&body=' + encodeURIComponent(body);
+    $('err1').style.color = 'var(--ink, #e8ecf6)';
+    $('err1').innerHTML = 'Thanks! We send agreements by email right now.<br><a class="btn" style="margin:10px 0" href="' + href +
+      '">Email my signup details</a><br>It opens your email with everything filled in; just press Send, and we\'ll reply within 1 business day with your agreement. ' +
+      'You can <a href="legal/service-agreement.html" target="_blank">read the agreement here</a> first.';
     return;
   }
   busy($('review'), true, 'Review the agreement');

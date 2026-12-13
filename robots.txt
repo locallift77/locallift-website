@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://locallift77.github.io/locallift-website/sitemap.xml
