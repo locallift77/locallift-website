@@ -147,8 +147,9 @@ input[type=range]{width:100%;accent-color:var(--blue);height:32px}
 #b1{background:var(--lime)!important}#b2{background:var(--blue)!important}
 
 /* pricing */
-.price{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px;align-items:stretch}
-@media(max-width:980px){.price{grid-template-columns:minmax(0,1fr)}}
+.price{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px;align-items:stretch}
+@media(max-width:1180px){.price{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.price{grid-template-columns:minmax(0,1fr)}}
 .plan{display:flex;flex-direction:column}
 .plan .btn{margin-top:auto;align-self:flex-start}
 .plan ul.ticks{margin-bottom:20px}
@@ -159,12 +160,11 @@ input[type=range]{width:100%;accent-color:var(--blue);height:32px}
 @media(max-width:860px){.needs{grid-template-columns:minmax(0,1fr)}}
 .needs p{color:var(--soft);margin:0;font-size:15.5px}
 .needs b{color:#fff}
-@media(max-width:760px){.price{grid-template-columns:minmax(0,1fr)}}
 .plan{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,36px)}
 .plan p{color:var(--soft)}
 .plan.main{border:2px solid var(--lime);box-shadow:0 0 40px rgba(98,232,49,.18)}
-.amt{font:800 italic clamp(52px,6vw,72px)/1 "Exo 2",sans-serif;color:#fff}
-.amt span{font:500 18px Inter,sans-serif;color:var(--soft)}
+.amt{font:800 italic clamp(44px,4vw,60px)/1 "Exo 2",sans-serif;color:#fff}
+.amt span{font:500 16px Inter,sans-serif;color:var(--soft);white-space:nowrap}
 .offer{display:inline-block;background:var(--lime);color:var(--limeink);font-weight:700;padding:6px 12px;border-radius:8px;margin:14px 0 6px;font-size:15px}
 
 /* faq */
@@ -254,11 +254,11 @@ footer img{height:64px;width:auto;margin-bottom:6px}
   <h2>Everything a front desk does, without hiring one.</h2>
   <p class="lead">Big companies have receptionists, estimators and office staff. LocalLift uses AI and automation to give a one-truck business the same, for a fraction of what one employee costs.</p>
   <div class="five">
-   <div><h3>📞 Answers your calls</h3><p>When you can't pick up, the Receptionist answers in your business name, takes the details and books a call-back on your calendar.</p><span class="ptag">Growth · Custom · +$99 on Starter</span></div>
+   <div><h3>📞 Answers your calls</h3><p>When you can't pick up, the Receptionist answers in your business name, takes the details and books a call-back on your calendar.</p><span class="ptag">Growth · Custom · +$99 on Starter or Pro</span></div>
    <div><h3>💬 Replies to every inquiry</h3><p>Website, Facebook or Google profile: every customer gets a reply from your business in seconds, day or night.</p><span class="ptag">Every plan</span></div>
    <div><h3>📈 Wins more of your leads</h3><p>Automatic follow-ups chase the customers who go quiet, so more of the people who contact you turn into jobs.</p><span class="ptag">Every plan</span></div>
-   <div><h3>🧮 Prices every job</h3><p>AI reads what the customer wrote and the job is priced from your own price list, then turned into an invoice in one tap.</p><span class="ptag">Growth · Custom</span></div>
-   <div><h3>📅 Books the job</h3><p>Customers pick a time online from your open times, and your Google Calendar stays clear of clashes. You confirm with one tap, and they get a confirmation and a reminder by email, and by text if they ask for one.</p><span class="ptag">Growth · Custom</span></div>
+   <div><h3>🧮 Prices every job</h3><p>AI reads what the customer wrote and the job is priced from your own price list, then turned into an invoice in one tap.</p><span class="ptag">Pro · Growth · Custom (AI on Growth)</span></div>
+   <div><h3>📅 Books the job</h3><p>Customers pick a time online from your open times, and your Google Calendar stays clear of clashes. You confirm with one tap, and they get a confirmation and a reminder by email, and by text if they ask for one.</p><span class="ptag">Pro · Growth · Custom</span></div>
   </div>
  </div>
 </section>
@@ -325,7 +325,7 @@ footer img{height:64px;width:auto;margin-bottom:6px}
     <li>Books a call-back at a time you're open and puts it on your Google Calendar</li>
     <li>Emails you everything they said, and adds them to your lead sheet</li>
    </ul>
-   <p class="small" style="margin-top:14px">Included with Growth and Custom. Add it to Starter for $99/month. It tells callers it's an automated assistant, never quotes prices or takes payments, and you choose when it's switched on.</p>
+   <p class="small" style="margin-top:14px">Included with Growth and Custom. Add it to Starter or Pro for $99/month. It tells callers it's an automated assistant, never quotes prices or takes payments, and you choose when it's switched on.</p>
   </div>
   <div class="sheet">
    <div class="bar"><i></i><i></i><i></i></div>
@@ -357,7 +357,7 @@ footer img{height:64px;width:auto;margin-bottom:6px}
     <li>Your labor hours, material costs and profit on every job, and every version saved in your sheet</li>
     <li>Turn it into a professional invoice with a PDF, a deposit and your own payment link, in one tap</li>
    </ul>
-   <p class="small" style="margin-top:14px">Included with Growth and Custom. AI never sets your prices and never messages your customers: you check the quote and tap Send.</p>
+   <p class="small" style="margin-top:14px">The Quote Builder and invoices are included with Pro, Growth and Custom; LocalLift AI with Growth and Custom. AI never sets your prices and never messages your customers: you check the quote and tap Send.</p>
   </div>
   <div class="sheet">
    <div class="bar"><i></i><i></i><i></i></div>
@@ -419,16 +419,28 @@ footer img{height:64px;width:auto;margin-bottom:6px}
     <a class="btn ghost" href="signup.html?plan=starter">Start free</a>
    </div>
    <div class="plan main">
-    <div class="rec">Recommended for growing teams</div>
-    <h3>Growth</h3>
-    <div class="amt">$347<span> / month</span></div>
+    <div class="rec">Most popular</div>
+    <h3>Pro</h3>
+    <div class="amt">$279<span> / month</span></div>
     <div class="offer">Everything in Starter, plus</div>
     <ul class="ticks">
-     <li><b>The Receptionist:</b> your missed calls answered and call-backs booked, 300 minutes a month included</li>
      <li><b>Online booking:</b> customers pick a time from your open times, you confirm with one tap, and it's on your Google Calendar</li>
      <li><b>Text reminders:</b> customers who ask get a confirmation and a reminder by text, no extra fee</li>
-     <li><b>The Quote Builder with AI:</b> every job priced from your price list, often from the customer's first message, re-priced in seconds when the job changes, and turned into an invoice in one tap</li>
-     <li>Every customer email written in your voice, and updated whenever you like</li>
+     <li><b>The Quote Builder:</b> every job priced from your price list, re-priced in seconds when the job changes</li>
+     <li><b>Invoices</b> from your quotes in one tap</li>
+     <li>Every customer email written in your voice</li>
+    </ul>
+    <p class="small" style="margin:-6px 0 18px"><b>Add the Receptionist:</b> +$99/month, 200 call minutes included. <a href="signup.html?plan=pro&amp;receptionist=1">Start with it</a></p>
+    <a class="btn" href="signup.html?plan=pro">Choose Pro</a>
+   </div>
+   <div class="plan">
+    <div class="rec">For growing teams</div>
+    <h3>Growth</h3>
+    <div class="amt">$449<span> / month</span></div>
+    <div class="offer">Everything in Pro, plus</div>
+    <ul class="ticks">
+     <li><b>The Receptionist:</b> your missed calls answered and call-backs booked, 300 minutes a month included</li>
+     <li><b>LocalLift AI:</b> jobs priced from the customer's first message, and quote changes made from your own words</li>
      <li>Up to 3 quote forms or locations, each with its own tracking</li>
      <li>A monthly 30-minute results call to grow your booking rate</li>
      <li>Priority support: same-business-day replies</li>
@@ -453,7 +465,7 @@ footer img{height:64px;width:auto;margin-bottom:6px}
    <p><b>What you need:</b> a Google account (free Gmail is fine to start) and 30 minutes for a setup call. We handle the rest.</p>
    <p><b>Built for:</b> local service businesses with 1 to 30 people that quote before they book: cleaning, painting, landscaping, handyman, plumbing, roofing, decks and remodeling, and more. Your form asks the questions for your kind of work.</p>
    <p><b>Receptionist minutes:</b> minutes reset on the 1st of each month. We email you at 80% and when they're used up; extra minutes are $0.20 each, only after that email, or reply "pause" and pay nothing extra.</p>
-   <p><b>Coming later:</b> text-message replies to new inquiries, as an optional add-on once customers ask for it. (Booking confirmations and reminders by text are already in Growth and Custom.)</p>
+   <p><b>Coming later:</b> text-message replies to new inquiries, as an optional add-on once customers ask for it. (Booking confirmations and reminders by text are already in Pro, Growth and Custom.)</p>
    <p><b>Billing:</b> paid plans renew monthly until you cancel, and you can cancel anytime by email or from your billing link. On Starter, we email you a reminder 7 days before your free month ends. Full details in our <a href="terms.html">Terms of Service</a>.</p>
   </div>
  </div>
@@ -564,14 +576,14 @@ const faqs = [
   ['What if a customer replies by email instead?', 'LeadFlow notices the reply, stops the automatic follow-ups for that person, and alerts you so you can answer personally.'],
   ['What if it doesn\'t improve things for my business?', 'We check in at 30 days, and at 90 days we compare your numbers with your starting point. If nothing has improved and you\'ve done your part, we run a free 30-day improvement plan. After that you can keep going, pause for up to 60 days at no charge, or cancel. No long-term contract, ever.'],
   ['Who owns my customer data?', 'You do. Everything lives in a Google Sheet in your own Google account. If you cancel, the sheet stays with you.'],
-  ['What about phone calls?', 'The Receptionist answers the calls you can\'t get to. When you\'re busy or closed, your missed calls forward to it: it greets callers in your business name, says it\'s an automated assistant, takes their name, number, email and job details, and books a call-back at a time you\'re open. You get an email with everything, it lands in your lead sheet, and the call-back goes on your calendar. It\'s included with Growth and Custom, and you can add it to Starter for $99/month.'],
+  ['What about phone calls?', 'The Receptionist answers the calls you can\'t get to. When you\'re busy or closed, your missed calls forward to it: it greets callers in your business name, says it\'s an automated assistant, takes their name, number, email and job details, and books a call-back at a time you\'re open. You get an email with everything, it lands in your lead sheet, and the call-back goes on your calendar. It\'s included with Growth and Custom, and you can add it to Starter or Pro for $99/month.'],
   ['Will the Receptionist give prices or book jobs?', 'No. It only answers questions from facts you approve (like the areas you serve), takes details and arranges your call-back. You quote and book, so nothing is promised that you didn\'t agree to. Callers with an emergency are told to call 911.'],
-  ['Can it work out my prices?', 'On Growth and Custom, yes. You enter your price list once: by the job, the square foot, the room or the hour, plus add-ons, discounts and what each takes you in time and materials. We start you with example prices for your trade, or AI drafts one for you to check. With LocalLift AI switched on, it reads what the customer wrote (\"about 12 by 16, composite\") so the price is often ready from their first message. If the job changes, change the size or just type what changed, and the new price is ready in seconds. You decide what to send, and the customer only ever sees the items and the total. Then turn it into an invoice with a PDF, a deposit and your own payment link.'],
-  ['Can it book jobs for me?', 'Yes, on Growth and Custom. Customers get a "Pick a time" button with their confirmation or their quote. They see only your open times: inside the hours you set, clear of everything on your Google Calendar, with travel time in between. The time is held for them, and you confirm it with one tap (or choose instant booking). They get a confirmation and a reminder the day before, and can change or cancel from the same link. On Starter, you get the alert with one-tap Call and tap Booked once you have agreed a time.'],
+  ['Can it work out my prices?', 'On Pro, Growth and Custom, yes. You enter your price list once: by the job, the square foot, the room or the hour, plus add-ons, discounts and what each takes you in time and materials. We start you with example prices for your trade, or AI drafts one for you to check. On Growth, with LocalLift AI switched on, it reads what the customer wrote (\"about 12 by 16, composite\") so the price is often ready from their first message. If the job changes, change the size or just type what changed, and the new price is ready in seconds. You decide what to send, and the customer only ever sees the items and the total. Then turn it into an invoice with a PDF, a deposit and your own payment link.'],
+  ['Can it book jobs for me?', 'Yes, on Pro, Growth and Custom. Customers get a "Pick a time" button with their confirmation or their quote. They see only your open times: inside the hours you set, clear of everything on your Google Calendar, with travel time in between. The time is held for them, and you confirm it with one tap (or choose instant booking). They get a confirmation and a reminder the day before, and can change or cancel from the same link. On Starter, you get the alert with one-tap Call and tap Booked once you have agreed a time.'],
   ['What does the AI do, exactly?', 'Three things, and only with your say-so: the Receptionist talks with callers when you can\'t pick up, LocalLift AI reads customers\' requests so jobs are priced from your price list, and it turns your plain words into quote changes. It never sets your prices, never sends anything to customers without you, and customers\' names, emails and phone numbers are removed before a request goes to AI.'],
-  ['What about text messages?', 'On Growth and Custom, customers who book online can tick a box to get a confirmation and a reminder by text. We register your business for business texting with the carriers first (that takes about 1 to 3 weeks), and nobody is texted unless they agreed. It\'s included in the plan, no extra fee: we cover the texting and registration costs. Text follow-ups for new inquiries are not offered yet.'],
+  ['What about text messages?', 'On Pro, Growth and Custom, customers who book online can tick a box to get a confirmation and a reminder by text. We register your business for business texting with the carriers first (that takes about 1 to 3 weeks), and nobody is texted unless they agreed. It\'s included in the plan, no extra fee: we cover the texting and registration costs. Text follow-ups for new inquiries are not offered yet.'],
   ['How long does setup take?', 'About 30 minutes of your time on a call. Most businesses are live the same day.'],
-  ['Which plan should I pick?', 'Start with Starter if you mainly need every inquiry answered and followed up (add the Receptionist for $99 if you miss calls). Choose Growth if you miss calls during jobs, want customers to book online, want every job priced for you with AI and turned into invoices, have more than one location or service line, want every email in your own words, or want a monthly call to improve your booking rate. Custom is for businesses that want a workflow built around them. You can switch plans anytime.'],
+  ['Which plan should I pick?', 'Starter if you mainly need every inquiry answered and followed up. Pro if you also want customers to book online with text reminders, every job priced from your price list and turned into invoices, and every email in your own words. Growth if you miss calls during jobs (the Receptionist is included), want AI to price jobs from the customer\'s first message, have more than one location or service line, or want a monthly call to improve your booking rate. On Starter or Pro you can add the Receptionist for $99 a month. Custom is for businesses that want a workflow built around them. You can switch plans anytime.'],
   ['Is there a contract?', 'No. It is month to month (Starter includes a free first month). Cancel anytime with one email.']
 ];
 document.getElementById('faqs').innerHTML = faqs.map(f => `<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');

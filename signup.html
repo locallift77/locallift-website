@@ -24,7 +24,8 @@ h1{font:800 italic clamp(30px,5vw,42px)/1.08 "Exo 2",sans-serif;margin:0 0 8px;c
 .step h2{margin:0 0 4px;font-size:20px;display:flex;gap:10px;align-items:center}
 .step h2 .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px solid var(--blue);font:800 italic 15px "Exo 2",sans-serif;flex:none}
 .step .sub{color:var(--soft);margin:0 0 16px;font-size:14.5px}
-.plans{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:860px){.plans{grid-template-columns:1fr}}
 .plan{position:relative;display:block;border:2px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;background:var(--card2)}
 .plan input{position:absolute;opacity:0}
 .plan:has(input:checked){border-color:var(--lime);box-shadow:0 0 22px rgba(98,232,49,.25)}
@@ -82,14 +83,19 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
    <div class="price">$<span data-price="starter">149</span> <small>/ month</small></div>
    <ul><li>Full setup done for you</li><li>Instant replies + 2 follow-ups</li><li>Ready-to-book alerts + daily summary</li><li>Monthly results report</li></ul>
   </label>
+  <label class="plan"><input type="radio" name="plan" value="pro">
+   <span class="tag" style="background:var(--blue);color:#fff">Most popular</span><br><b>Pro</b>
+   <div class="price">$<span data-price="pro">279</span> <small>/ month</small></div>
+   <ul><li>Everything in Starter</li><li><strong>Online booking</strong> with text reminders, no extra fee</li><li><strong>Quote Builder:</strong> jobs priced from your price list</li><li>Invoices in one tap</li><li>Every email written in your voice</li></ul>
+  </label>
   <label class="plan"><input type="radio" name="plan" value="growth">
-   <span class="tag" style="background:var(--blue);color:#fff">For growing teams</span><br><b>Growth</b>
-   <div class="price">$<span data-price="growth">347</span> <small>/ month</small></div>
-   <ul><li>Everything in Starter</li><li><strong>Receptionist included</strong> (300 call minutes/month)</li><li><strong>Quote Builder:</strong> jobs priced from your price list</li><li>Every email written in your voice</li><li><strong>Online booking</strong> with text reminders, no extra fee</li><li>Up to 3 forms or locations</li><li>Monthly results call + priority support</li></ul>
+   <span class="tag">For growing teams</span><br><b>Growth</b>
+   <div class="price">$<span data-price="growth">449</span> <small>/ month</small></div>
+   <ul><li>Everything in Pro</li><li><strong>Receptionist included</strong> (300 call minutes/month)</li><li><strong>LocalLift AI</strong> prices jobs from the first message</li><li>Up to 3 forms or locations</li><li>Monthly results call + priority support</li></ul>
   </label>
  </div>
  <label class="addon" id="addonBox"><input type="checkbox" name="receptionist" value="true" id="receptionist">
-  <span><b>Add the Receptionist to Starter: +$<span data-price="receptionist">99</span>/month</b> (200 call minutes a month). When you can't pick up, it answers in your business name, takes the caller's details and books a call-back on your calendar. Your free first month includes it.</span></label>
+  <span><b>Add the Receptionist: +$<span data-price="receptionist">99</span>/month</b> (200 call minutes a month). When you can't pick up, it answers in your business name, takes the caller's details and books a call-back on your calendar. On Starter, your free first month includes it.</span></label>
  <div style="margin-top:14px;max-width:320px"><label for="promoCode">Founding client code <small>(optional)</small></label><input type="text" id="promoCode" name="promoCode" autocomplete="off" maxlength="40" style="text-transform:uppercase"></div>
  <p class="custom">Need something built around how you work? Custom plans are quoted after a free call: <a class="js-mail" href="#">email us</a>.</p>
 </section>
@@ -163,7 +169,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 const CONFIG = {
   signupApi: '',                 // your HQ web app URL (Deploy > Web app). Blank = online signing not open yet
   email: 'local.lift77@gmail.com',
-  prices: { starter: 149, growth: 347, receptionist: 99 }
+  prices: { starter: 149, pro: 279, growth: 449, receptionist: 99 }
 };
 /* ====================== */
 const $ = id => document.getElementById(id);
@@ -175,11 +181,11 @@ document.querySelectorAll('[data-price]').forEach(s => { s.textContent = CONFIG.
 const want = new URLSearchParams(location.search).get('plan');
 if (want) { const r = form.querySelector('input[name=plan][value="' + want + '"]'); if (r) r.checked = true; }
 if (new URLSearchParams(location.search).get('receptionist')) $('receptionist').checked = true;
-// The Receptionist is already part of Growth, so the add-on box is for Starter only.
+// The Receptionist is already part of Growth, so the add-on box is for Starter and Pro.
 function syncAddon() {
-  const starter = form.querySelector('input[name=plan]:checked').value === 'starter';
-  $('addonBox').classList.toggle('hidden', !starter);
-  if (!starter) $('receptionist').checked = false;
+  const growth = form.querySelector('input[name=plan]:checked').value === 'growth';
+  $('addonBox').classList.toggle('hidden', growth);
+  if (growth) $('receptionist').checked = false;
 }
 form.querySelectorAll('input[name=plan]').forEach(r => r.addEventListener('change', syncAddon));
 syncAddon();
