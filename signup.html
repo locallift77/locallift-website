@@ -12,7 +12,7 @@
 <link rel="canonical" href="https://locallift77.github.io/locallift-website/signup.html">
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#050914;--card:#0b1426;--card2:#0f1c35;--line:#1c2c4d;--ink:#eef3fb;--soft:#a3b3cc;--blue:#1e9bff;--lime:#62e831;--limeink:#06210a;--red:#ff8a8a}
+:root{color-scheme:dark;--bg:#050505;--card:#0f0d09;--card2:#16130d;--line:#2e2716;--ink:#f3eee2;--soft:#b3a98f;--blue:#e2b85e;--lime:#f0c75e;--limeink:#1a1205;--red:#ff8a8a}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
 a{color:var(--lime)}
@@ -29,7 +29,7 @@ h1{font:800 italic clamp(30px,5vw,42px)/1.08 "Exo 2",sans-serif;margin:0 0 8px;c
 @media(max-width:860px){.plans{grid-template-columns:1fr}}
 .plan{position:relative;display:block;border:2px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;background:var(--card2)}
 .plan input{position:absolute;opacity:0}
-.plan:has(input:checked){border-color:var(--lime);box-shadow:0 0 22px rgba(98,232,49,.25)}
+.plan:has(input:checked){border-color:var(--lime);box-shadow:0 0 22px rgba(240,199,94,.25)}
 .plan:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
 .plan b{font-size:18px}.plan .price{font-size:26px;font-weight:700;margin:2px 0}.plan .price small{font-size:14px;color:var(--soft);font-weight:400}
 .plan .tag{display:inline-block;font-size:12px;font-weight:700;color:var(--limeink);background:var(--lime);border-radius:99px;padding:1px 9px}
@@ -42,7 +42,7 @@ h1{font:800 italic clamp(30px,5vw,42px)/1.08 "Exo 2",sans-serif;margin:0 0 8px;c
 .full{grid-column:1/-1}
 label{display:block;font-weight:600;font-size:14.5px;margin-bottom:5px}
 label small{font-weight:400;color:var(--soft)}
-input[type=text],input[type=email],input[type=tel],select{width:100%;min-height:46px;border-radius:10px;border:1px solid #2a3d63;background:#071024;color:var(--ink);padding:10px 12px;font:16px Inter,sans-serif}
+input[type=text],input[type=email],input[type=tel],select{width:100%;min-height:46px;border-radius:10px;border:1px solid #3d3320;background:#0b0a07;color:var(--ink);padding:10px 12px;font:16px Inter,sans-serif}
 input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 26px;border-radius:12px;border:2px solid var(--lime);background:var(--lime);color:var(--limeink);font:700 17px Inter,sans-serif;cursor:pointer;text-decoration:none}
 .btn.ghost{background:transparent;color:#fff;border-color:var(--blue)}
@@ -228,7 +228,7 @@ $('review').addEventListener('click', async () => {
       'Name and title: ' + d.signerName + ', ' + d.signerTitle, 'Email: ' + d.email, 'Phone: ' + d.phone,
       d.promoCode ? 'Founding code: ' + d.promoCode : '', '', 'Please send my agreement to sign.'].filter(x => x !== null).join('\n');
     const href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent('Sign me up: ' + plan + ' plan (' + d.legalName + ')') + '&body=' + encodeURIComponent(body);
-    $('err1').style.color = 'var(--ink, #e8ecf6)';
+    $('err1').style.color = 'var(--ink, #f3eee2)';
     $('err1').innerHTML = 'Thanks! We send agreements by email right now.<br><a class="btn" style="margin:10px 0" href="' + href +
       '">Email my signup details</a><br>It opens your email with everything filled in; just press Send, and we\'ll reply within 1 business day with your agreement. ' +
       'You can <a href="legal/service-agreement.html" target="_blank">read the agreement here</a> first.';
