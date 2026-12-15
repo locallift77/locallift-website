@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sign up · LocalLift Automation</title>
-<meta name="description" content="Choose your LocalLift LeadFlow plan and sign your service agreement online.">
-<meta property="og:title" content="LocalLift Automation">
-<meta property="og:description" content="Choose your plan and get started with LocalLift LeadFlow.">
+<title>Sign up · Synchronicity Solutions</title>
+<meta name="description" content="Choose your Synchronicity Solutions LeadFlow plan and sign your service agreement online.">
+<meta property="og:title" content="Synchronicity Solutions">
+<meta property="og:description" content="Choose your plan and get started with Synchronicity Solutions LeadFlow.">
 <meta property="og:image" content="https://locallift77.github.io/locallift-website/img/og-image.jpg">
 <link rel="icon" href="img/favicon.png">
 <link rel="canonical" href="https://locallift77.github.io/locallift-website/signup.html">
@@ -69,7 +69,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 </style>
 </head>
 <body>
-<div class="top"><a href="index.html"><img src="img/logo-nav.png" alt="LocalLift Automation home" width="180" height="44"></a></div>
+<div class="top"><a href="index.html"><img src="img/logo-nav.png" alt="Synchronicity Solutions home" width="180" height="44"></a></div>
 <main>
 <h1>Get started with LeadFlow</h1>
 <p class="lead">Pick a plan, tell us about your business, and sign your service agreement online. It takes about 5 minutes. Then we'll book your 30-minute setup call.</p>
@@ -92,7 +92,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
   <label class="plan"><input type="radio" name="plan" value="growth">
    <span class="tag" style="background:var(--blue);color:#fff">Everything included</span><br><b>Growth</b>
    <div class="price">$<span data-price="growth">499</span> <small>/ month</small></div>
-   <ul><li><strong>Everything in Pro</strong> (booking, text reminders, Quote Builder, invoices, posts, re-booking, website calendar, your voice)</li><li><strong>Receptionist included</strong> (300 call minutes/month)</li><li><strong>LocalLift AI</strong> prices jobs from the first message</li><li><strong>Weekly marketing:</strong> 7 posts, a blog article, 2 video scripts</li><li>Up to 3 forms or locations</li><li>Monthly results call + priority support</li></ul>
+   <ul><li><strong>Everything in Pro</strong> (booking, text reminders, Quote Builder, invoices, posts, re-booking, website calendar, your voice)</li><li><strong>Receptionist included</strong> (300 call minutes/month)</li><li><strong>Synchronicity Solutions AI</strong> prices jobs from the first message</li><li><strong>Weekly marketing:</strong> 7 posts, a blog article, 2 video scripts</li><li>Up to 3 forms or locations</li><li>Monthly results call + priority support</li></ul>
   </label>
  </div>
  <label class="addon" id="addonBox"><input type="checkbox" name="receptionist" value="true" id="receptionist">
@@ -139,8 +139,8 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
  <p class="scrollnote" id="scrollnote">Scroll to the end of the agreement to continue.</p>
  <fieldset id="signArea" disabled style="border:0;padding:0;margin:18px 0 0">
   <div class="checks">
-   <label><input type="checkbox" id="agree"> <span>I have read and agree to the LocalLift Service Agreement above and the <a href="terms.html" target="_blank">Terms of Service</a>.</span></label>
-   <label><input type="checkbox" id="autoRenew"> <span id="renewText">I understand my plan renews automatically every month until I cancel, and I authorize LocalLift to charge my payment method each month. I can cancel anytime by email.</span></label>
+   <label><input type="checkbox" id="agree"> <span>I have read and agree to the Synchronicity Solutions Service Agreement above and the <a href="terms.html" target="_blank">Terms of Service</a>.</span></label>
+   <label><input type="checkbox" id="autoRenew"> <span id="renewText">I understand my plan renews automatically every month until I cancel, and I authorize Synchronicity Solutions to charge my payment method each month. I can cancel anytime by email.</span></label>
    <label><input type="checkbox" id="esign"> <span>I agree to sign electronically and to receive the agreement and notices by email. My typed name below is my legal signature.</span></label>
    <label><input type="checkbox" id="authority"> <span>I am authorized to sign this agreement for the business named above.</span></label>
   </div>
@@ -162,7 +162,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
  <p style="color:var(--soft);font-size:14.5px">Next, we'll email you within 1 business day to book your 30-minute setup call. Questions? <a class="js-mail" href="#">Email us</a>.</p>
 </section>
 
-<p class="links"><a href="legal/service-agreement.html" target="_blank">View a sample agreement</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="index.html">Home</a><br><span style="font-size:13px;opacity:.75">LocalLift Automation · a <a href="https://locallift77.github.io/thaelor-group/">Thaelor Group</a> brand</span></p>
+<p class="links"><a href="legal/service-agreement.html" target="_blank">View a sample agreement</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="index.html">Home</a><br><span style="font-size:13px;opacity:.75">Synchronicity Solutions · a <a href="https://locallift77.github.io/thaelor-group/">Thaelor Group</a> brand</span></p>
 </main>
 
 <script>
@@ -220,9 +220,9 @@ $('review').addEventListener('click', async () => {
   const miss = check();
   if (miss.length) { $('err1').textContent = 'Please fill in: ' + miss.join(', ') + '.'; return; }
   if (!CONFIG.signupApi) {
-    // Online signing isn't connected yet: send everything they typed to LocalLift by email, so nothing is lost.
+    // Online signing isn't connected yet: send everything they typed to Synchronicity Solutions by email, so nothing is lost.
     const d = data(), plan = { starter: 'Starter', pro: 'Pro', growth: 'Growth' }[d.plan] || d.plan;
-    const body = ['I would like to sign up for LocalLift.', '',
+    const body = ['I would like to sign up for Synchronicity Solutions.', '',
       'Plan: ' + plan + (d.receptionist ? ' + Receptionist add-on' : ''),
       'Legal business name: ' + d.legalName, 'Type of business: ' + d.businessType, 'Business address: ' + d.address,
       'Name and title: ' + d.signerName + ', ' + d.signerTitle, 'Email: ' + d.email, 'Phone: ' + d.phone,
@@ -245,7 +245,7 @@ $('review').addEventListener('click', async () => {
       ' instead of $' + r.plan.regularFee + ', for as long as you stay. See section 3.6 of the agreement.' : '';
     $('renewText').textContent = 'I understand my ' + r.plan.name + ' plan renews automatically every month at $' + r.plan.fee +
       ' plus any sales tax until I cancel' + (r.plan.trial ? ' (my first charge is after the 30-day free month)' : '') +
-      ', and I authorize LocalLift to charge my payment method each month. I can cancel anytime by email.';
+      ', and I authorize Synchronicity Solutions to charge my payment method each month. I can cancel anytime by email.';
     $('signArea').disabled = true;
     $('scrollnote').textContent = 'Scroll to the end of the agreement to continue.';
     $('step4').classList.remove('hidden');
