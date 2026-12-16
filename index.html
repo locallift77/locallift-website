@@ -507,6 +507,7 @@ footer img{height:64px;width:auto;margin-bottom:6px}
   </form>
   <div class="cdone" id="cdone" hidden tabindex="-1"><p class="big">Check your email 📬</p><p>LeadFlow just replied to you. That's exactly what your customers would get from your business. Answer its 5 quick questions and we'll set up your demo.</p></div>
   <div class="ctas">
+   <a class="btn js-book" href="#contact">Pick a time on my calendar</a>
    <a class="btn ghost js-try" href="#contact">Or try it as a customer</a>
   </div>
   <p style="margin-top:22px">Prefer email? <a class="js-mail" href="#contact" style="font-weight:700"></a></p>
@@ -526,6 +527,7 @@ footer img{height:64px;width:auto;margin-bottom:6px}
 // ===== Edit these once before you publish your real site =====
 const CONFIG = {
   leadApi: '',       // Synchronicity Solutions' own LeadFlow web app URL (FORM_PROFILE = demo). Blank = the form opens an email instead
+  bookingUrl: 'https://calendly.com/thaelorgroup/15min', // "Book a demo" buttons open this. Blank = they scroll to the contact form
   tryUrl: 'https://script.google.com/macros/s/AKfycbyOqTSxxpg_knAxvxHsFAB2YiW3OL3iZ-7WNn8Ear1nZJHqyZMLsZygqW6S5msKqoTC/exec',        // your LeadFlow demo form web app URL
   email: 'thaelorgroup@gmail.com',
   address: ''      // mailing address for the footer; leave blank to hide it
@@ -534,6 +536,9 @@ const CONFIG = {
 
 const set = (sel, url) => document.querySelectorAll(sel).forEach(a => { if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; } });
 set('.js-try', CONFIG.tryUrl);
+set('.js-demo', CONFIG.bookingUrl);
+set('.js-book', CONFIG.bookingUrl);
+if (!CONFIG.bookingUrl) document.querySelectorAll('.js-book').forEach(a => a.hidden = true);
 if (!CONFIG.tryUrl) document.querySelectorAll('.cta .js-try').forEach(a => a.closest('.ctas').hidden = true);
 
 // Contact form -> Synchronicity Solutions' own LeadFlow (or an email draft until it's connected)
@@ -566,8 +571,7 @@ document.getElementById('cform').addEventListener('submit', async e => {
     btn.disabled = false; btn.textContent = 'Request my demo';
   }
 });
-// "Book a demo" buttons scroll to the contact form above. Your booking link goes in LeadFlow's BOOKING_LINK setting
-// (it's offered in the confirmation email), so every demo request is tracked in your lead sheet first.
+// "Book a demo" buttons open CONFIG.bookingUrl (Calendly) in a new tab; with it blank they scroll to the contact form.
 document.querySelectorAll('.js-mail').forEach(a => { a.textContent = CONFIG.email; a.href = 'mailto:' + CONFIG.email; });
 document.getElementById('addr').textContent = CONFIG.address; // stays empty (hidden) until you add one
 document.getElementById('yr').textContent = new Date().getFullYear();
