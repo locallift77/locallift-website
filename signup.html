@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Start your free trial · Synchronicity Solutions</title>
-<meta name="description" content="Start your free 30-day Synchronicity Solutions trial. No card needed.">
+<title>Sign up · Synchronicity Solutions</title>
+<meta name="description" content="Sign your Synchronicity Solutions Custom plan online. Start with a free 15-minute demo.">
 <meta property="og:title" content="Synchronicity Solutions">
-<meta property="og:description" content="Start your free 30-day trial of Synchronicity Solutions LeadFlow. No card needed.">
+<meta property="og:description" content="Sign up for Synchronicity Solutions LeadFlow. Start with a free 15-minute demo.">
 <meta property="og:image" content="https://synchronicitysolutions.co/img/og-synchronicity.jpg">
 <link rel="icon" href="img/favicon-synchronicity.png">
 <link rel="canonical" href="https://synchronicitysolutions.co/signup.html">
@@ -72,22 +72,31 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 <body>
 <div class="top"><a href="index.html"><img src="img/logo-nav.png" alt="Synchronicity Solutions home" width="180" height="44"></a></div>
 <main>
-<h1>Start your free 30-day trial</h1>
-<p class="lead">Tell us about your business and sign your trial agreement online. It takes about 5 minutes, and no card is needed. Then we'll book your 30-minute setup call.</p>
+<h1 id="h1">Sign up for Synchronicity Solutions</h1>
 
-<form id="f" novalidate>
+<!-- No personal link: signup starts with the free demo -->
+<section class="step" id="nooffer">
+ <h2>Signup starts with a free demo</h2>
+ <p class="sub">There is no free trial. First we show you the whole system working for a business like yours on a free 15-minute call, and you can try the live demo yourself. Then we build your Custom plan and email you your price in writing with a personal signup link.</p>
+ <p style="margin:16px 0 0;display:flex;gap:10px;flex-wrap:wrap"><a class="btn js-demo" href="#">Book my free demo</a> <a class="btn ghost" href="demo/">Try the live demo</a></p>
+ <p class="custom" style="margin-top:16px">Custom plans start at <b>$149/month</b> for the AI Receptionist alone, and each part you add raises the price. Month to month, cancel anytime. Already have a Plan Confirmation email? Use the signup link in it.</p>
+ <p class="err" id="err0" role="alert"></p>
+</section>
+
+<p class="lead hidden" id="lead">Check your plan, fill in your business details and sign your agreement online. It takes about 5 minutes. Right after you sign, you pay your first month, and then we book your 30-minute setup call.</p>
+
+<form id="f" class="hidden" novalidate>
 <section class="step">
- <h2><span class="n">1</span> Your free trial</h2>
- <p class="sub">Everything included for 30 days from the day you go live. No card, no charge.</p>
+ <h2><span class="n">1</span> Your plan</h2>
+ <p class="sub">This is the plan in your Plan Confirmation. If anything is wrong, reply to that email before you sign.</p>
  <div class="plans one">
   <div class="plan sel">
-   <span class="tag">No card needed</span><br><b>Free 30-day trial</b>
-   <div class="price">$0 <small>for 30 days</small></div>
-   <ul><li><strong>The Receptionist</strong> answers your missed calls (100 call minutes)</li><li>Instant replies, 2 follow-ups, ready-to-book alerts, the Lead Inbox app</li><li>Online booking with text reminders, the Quote Builder and invoices</li><li>Synchronicity Solutions AI, review requests, re-booking emails and weekly posts</li><li>Website calendar, up to 3 forms or locations, emails in your voice</li><li><strong>Full setup done for you</strong></li></ul>
+   <span class="tag">Month to month</span><br><b id="oPlan">Custom</b>
+   <div class="price"><span id="oPrice"></span> <small>/ month</small></div>
+   <ul id="oList"></ul>
   </div>
  </div>
- <p class="custom"><b>After the trial:</b> we build a Custom plan from the parts you want to keep, starting at $149/month for the AI Receptionist alone. You get the price in writing and nothing is charged unless you accept it. If you don't, we switch it off and your lead sheet stays yours.</p>
- <input type="hidden" name="plan" value="trial">
+ <p class="custom">Billed monthly in advance through Stripe, starting with your first month right after you sign. It renews each month until you cancel, by email or from your billing link.</p>
 </section>
 
 <section class="step">
@@ -103,7 +112,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
   <div class="full"><label for="address">Business mailing address</label><input type="text" id="address" name="address" autocomplete="street-address" placeholder="Street, city, state, ZIP" required maxlength="300"></div>
   <div><label for="signerName">Your full name</label><input type="text" id="signerName" name="signerName" autocomplete="name" required maxlength="100"></div>
   <div><label for="signerTitle">Your title</label><input type="text" id="signerTitle" name="signerTitle" placeholder="Owner" required maxlength="80"></div>
-  <div class="full"><label for="email">Email <small>(your signed copy goes here)</small></label><input type="email" id="email" name="email" autocomplete="email" required maxlength="200"></div>
+  <div class="full"><label for="email">Email <small>(from your Plan Confirmation; your signed copy and receipts go here)</small></label><input type="email" id="email" name="email" autocomplete="email" required maxlength="200" readonly></div>
  </div>
  <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 </section>
@@ -128,7 +137,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
  <fieldset id="signArea" disabled style="border:0;padding:0;margin:18px 0 0">
   <div class="checks">
    <label><input type="checkbox" id="agree"> <span>I have read and agree to the Synchronicity Solutions Service Agreement above and the <a href="terms.html" target="_blank">Terms of Service</a>.</span></label>
-   <label><input type="checkbox" id="autoRenew"> <span id="renewText">I understand the trial is free and needs no payment method, nothing is charged when it ends, and I will only pay if I accept a Custom plan in writing.</span></label>
+   <label><input type="checkbox" id="autoRenew"> <span id="renewText">I agree to pay the monthly fee shown above, starting now with my first month, and I understand my plan renews automatically each month until I cancel.</span></label>
    <label><input type="checkbox" id="esign"> <span>I agree to sign electronically and to receive the agreement and notices by email. My typed name below is my legal signature.</span></label>
    <label><input type="checkbox" id="authority"> <span>I am authorized to sign this agreement for the business named above.</span></label>
   </div>
@@ -143,10 +152,11 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 </form>
 
 <section class="step done hidden" id="done" tabindex="-1">
- <p class="big">Signed. Your free trial is on!</p>
+ <p class="big">Signed! One last step: your first payment.</p>
  <p>Agreement <code id="agrId"></code>. A copy is on its way to <b id="agrEmail"></b>.</p>
- <p>No card needed. Your 30 days start the day you go live.</p>
-  <p style="color:var(--soft);font-size:14.5px">Next, we'll email you within 1 business day to book your 30-minute setup call. Questions? <a class="js-mail" href="#">Email us</a>.</p>
+ <p id="payWrap"><a class="btn" id="payBtn" href="#">Pay my first month</a></p>
+ <p id="payNone" class="hidden">We'll email you your secure payment link within 1 business day.</p>
+ <p style="color:var(--soft);font-size:14.5px">Payment is through Stripe. Once it goes through, we'll email you within 1 business day to book your 30-minute setup call. Questions? <a class="js-mail" href="#">Email us</a>.</p>
 </section>
 
 <p class="links"><a href="legal/service-agreement.html" target="_blank">View a sample agreement</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="index.html">Home</a><br><span style="font-size:13px;opacity:.75">Synchronicity Solutions · a <a href="https://locallift77.github.io/thaelor-group/">Thaelor Group</a> brand</span></p>
@@ -155,6 +165,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 <script>
 /* ===== Edit these ===== */
 const CONFIG = {
+  bookingUrl: 'https://calendly.com/thaelorgroup/15min',   // free 15-minute demo
   signupApi: 'https://script.google.com/macros/s/AKfycbyxy96XJXRfvXE3WrWD5ei_wBE7VhmZlfn1mjmvIdEhE7jopmtkarysCGhL_Yuq1f-d/exec',                 // your HQ web app URL (Deploy > Web app). Blank = online signing not open yet
   email: 'thaelorgroup@gmail.com'
 };
@@ -162,6 +173,47 @@ const CONFIG = {
 const $ = id => document.getElementById(id);
 const form = $('f');
 let preview = null;
+const OFFER = new URLSearchParams(location.search).get('offer') || '';
+const money = n => '$' + (Math.round(n * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+document.querySelectorAll('.js-demo').forEach(a => { a.href = CONFIG.bookingUrl; a.target = '_blank'; a.rel = 'noopener'; });
+function showPay(url) {
+  if (url) { $('payBtn').href = url; $('payWrap').classList.remove('hidden'); $('payNone').classList.add('hidden'); }
+  else { $('payWrap').classList.add('hidden'); $('payNone').classList.remove('hidden'); }
+}
+async function loadOffer() {
+  if (!OFFER || !CONFIG.signupApi) return;
+  $('err0').textContent = 'Loading your plan…';
+  try {
+    const r = await call({ action: 'offer', offer: OFFER });
+    if (!r.ok) { $('err0').textContent = r.error || 'This signup link isn\'t valid any more.'; return; }
+    const o = r.offer;
+    $('err0').textContent = '';
+    $('nooffer').classList.add('hidden');
+    $('h1').textContent = 'Sign up: ' + o.business;
+    if (o.signed) {
+      $('h1').textContent = 'You\'ve signed. Next: your first payment';
+      $('done').querySelector('.big').textContent = 'You\'ve already signed your agreement.';
+      $('done').querySelector('p:nth-of-type(2)').classList.add('hidden');
+      showPay(o.payUrl);
+      $('done').classList.remove('hidden');
+      return;
+    }
+    $('oPlan').textContent = o.plan + ' plan';
+    $('oPrice').textContent = money(o.price);
+    const li = [];
+    String(o.includes || '').split(/\n|;|•|,/).map(x => x.trim()).filter(Boolean).forEach(x => li.push(x.charAt(0).toUpperCase() + x.slice(1)));
+    if (o.minutes) li.push(o.minutes + ' Receptionist call minutes a month (extra minutes ' + money(o.extraMinute) + ' each, only after we email you)');
+    li.push('Full setup done for you on a 30-minute call');
+    $('oList').innerHTML = '';
+    li.forEach(x => { const e = document.createElement('li'); e.textContent = x; $('oList').appendChild(e); });
+    if (o.contact && o.contact.indexOf(' ') > 0 && !$('signerName').value) $('signerName').value = o.contact;
+    $('email').value = o.email;
+    $('lead').classList.remove('hidden');
+    form.classList.remove('hidden');
+  } catch (e) {
+    $('err0').textContent = 'We couldn\'t load your plan. Check your connection and refresh, or email ' + CONFIG.email + '.';
+  }
+}
 
 document.querySelectorAll('.js-mail').forEach(a => { a.href = 'mailto:' + CONFIG.email; });
 function data() {
@@ -194,13 +246,13 @@ $('review').addEventListener('click', async () => {
   if (miss.length) { $('err1').textContent = 'Please fill in: ' + miss.join(', ') + '.'; return; }
   if (!CONFIG.signupApi) {
     // Online signing isn't connected yet: send everything they typed to Synchronicity Solutions by email, so nothing is lost.
-    const d = data(), plan = 'Free trial';
+    const d = data(), plan = 'Custom plan';
     const body = ['I would like to sign up for Synchronicity Solutions.', '',
       'Plan: ' + plan,
       'Legal business name: ' + d.legalName, 'Type of business: ' + d.businessType, 'Business address: ' + d.address,
       'Name and title: ' + d.signerName + ', ' + d.signerTitle, 'Email: ' + d.email, 'Phone: ' + d.phone,
       '', 'Please send my agreement to sign.'].filter(x => x !== null).join('\n');
-    const href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent('Start my free trial (' + d.legalName + ')') + '&body=' + encodeURIComponent(body);
+    const href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent('Sign up (' + d.legalName + ')') + '&body=' + encodeURIComponent(body);
     $('err1').style.color = 'var(--ink, #f3eee2)';
     $('err1').innerHTML = 'Thanks! We send agreements by email right now.<br><a class="btn" style="margin:10px 0" href="' + href +
       '">Email my signup details</a><br>It opens your email with everything filled in; just press Send, and we\'ll reply within 1 business day with your agreement. ' +
@@ -209,7 +261,7 @@ $('review').addEventListener('click', async () => {
   }
   busy($('review'), true, 'Review the agreement');
   try {
-    const r = await call(Object.assign({ action: 'preview' }, data()));
+    const r = await call(Object.assign({ action: 'preview', offer: OFFER }, data()));
     if (!r.ok) { $('err1').textContent = r.error || 'Something went wrong. Please try again.'; return; }
     preview = r;
     $('doc').innerHTML = r.html;
@@ -255,13 +307,15 @@ $('sign').addEventListener('click', async () => {
   }
   busy($('sign'), true, 'Sign agreement');
   try {
-    const payload = Object.assign({ action: 'sign', version: preview.version, token: preview.token, signature: $('signature').value }, data());
+    const payload = Object.assign({ action: 'sign', offer: OFFER, version: preview.version, token: preview.token, signature: $('signature').value }, data());
     boxes.forEach(id => { payload[id] = $(id).checked; });
     const r = await call(payload);
     if (!r.ok) { $('err2').textContent = r.error || 'Something went wrong. Please try again.'; return; }
     form.classList.add('hidden');
+    $('lead').classList.add('hidden');
     $('agrId').textContent = r.agreementId;
     $('agrEmail').textContent = r.email;
+    showPay(r.paymentUrl);
     $('done').classList.remove('hidden');
     $('done').focus();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -271,6 +325,7 @@ $('sign').addEventListener('click', async () => {
     busy($('sign'), false, 'Sign agreement');
   }
 });
+loadOffer();
 </script>
 </body>
 </html>
