@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Synchronicity HQ</title>
+<meta name="description" content="Synchronicity Solutions HQ: the owners' app.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b1120">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="HQ">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#f3f5f9;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#0f172a}
+@media (prefers-color-scheme:dark){html,body{background:#0b1120;color:#e2e8f0}.card{background:#131c2e!important;border-color:#1e293b!important}.bar{background:#131c2e!important;border-color:#1e293b!important}.muted{color:#94a3b8!important}}
+.app{position:fixed;inset:0;display:flex;flex-direction:column}
+.bar{display:flex;gap:10px;align-items:center;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;background:#fff;border-bottom:1px solid #e2e8f0;font-size:14.5px}
+.bar img{width:30px;height:30px;border-radius:8px}
+.bar div{flex:1;line-height:1.3}
+.btn{border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;background:#2563eb;color:#fff;cursor:pointer;text-decoration:none}
+.x{border:0;background:none;font-size:20px;color:inherit;cursor:pointer;padding:4px 8px}
+iframe{flex:1;width:100%;border:0;display:block;background:transparent}
+.center{min-height:100%;display:grid;place-items:center;padding:24px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:26px 22px;max-width:440px;width:100%;text-align:center}
+.card img{width:84px;height:84px;border-radius:20px}
+.card h1{font-size:22px;margin:12px 0 6px}
+.muted{color:#64748b}
+ol{text-align:left;padding-left:22px}
+.sheet{position:fixed;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:flex-end;justify-content:center;z-index:9}
+.sheet .card{border-radius:22px 22px 0 0;padding-bottom:calc(22px + env(safe-area-inset-bottom));text-align:left}
+.share{display:inline-block;border:1px solid currentColor;border-radius:6px;padding:0 6px;font-size:13px}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="app hide" id="app">
+  <div class="bar hide" id="installBar">
+    <img src="icon-192.png" alt="">
+    <div><b>Install HQ</b><br><span class="muted" id="installWhy">Opens like an app, with its own icon.</span></div>
+    <button class="btn" id="installBtn">Install</button>
+    <button class="x" id="installHide" aria-label="Not now">✕</button>
+  </div>
+  <iframe id="frame" title="Synchronicity HQ" allow="clipboard-write"></iframe>
+</div>
+
+<div class="center hide" id="nolink">
+  <div class="card">
+    <img src="icon-192.png" alt="">
+    <h1>Synchronicity HQ</h1>
+    <p class="muted">The owners' app for Synchronicity Solutions.</p>
+    <p><b>To open it:</b></p>
+    <ol>
+      <li>Open the HQ sheet (Google Sheets).</li>
+      <li>Click <b>Synchronicity Solutions HQ</b> in the menu, then <b>📱 Owner app: get my link</b>.</li>
+      <li>Open that link on this device.</li>
+    </ol>
+    <p class="muted" style="font-size:14px">Looking for your Lead Inbox? <a href="/app/">Open it here</a>.</p>
+  </div>
+</div>
+
+<div class="sheet hide" id="iosHelp" role="dialog" aria-modal="true">
+  <div class="card">
+    <h1 style="margin-top:0;font-size:20px">Add HQ to your home screen</h1>
+    <ol>
+      <li>Tap the <span class="share">Share ⬆︎</span> button at the bottom of Safari.</li>
+      <li>Scroll down and tap <b>Add to Home Screen</b>.</li>
+      <li>Tap <b>Add</b>. Then open it from your home screen and enter your PIN.</li>
+    </ol>
+    <p class="muted" style="font-size:14px">Using Chrome on iPhone? Tap the share button in the address bar, then Add to Home Screen.</p>
+    <button class="btn" id="iosOk" style="width:100%">Got it</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var URL_KEY = 'hqapp_url', SESS_KEY = 'hqapp_session';
+  var VALID = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]{20,}\/exec\?view=owner&k=[\w-]{32}$/;
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  function store(k, v) { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) { /* private mode */ } }
+  function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function $(id) { return document.getElementById(id); }
+
+  // 1. Which inbox? From the link (#...) or from last time.
+  var fromHash = '';
+  try { fromHash = decodeURIComponent(location.hash.slice(1)); } catch (e) { fromHash = ''; }
+  var url = VALID.test(fromHash) ? fromHash : '';
+  var saved = read(URL_KEY);
+  if (url && url !== saved) { store(URL_KEY, url); store(SESS_KEY, null); }
+  if (!url && saved && VALID.test(saved)) url = saved;
+
+  // The install manifest. iPhone home-screen icons keep the page's own address (with the link), so it gets none.
+  if (!ios) {
+    var m = document.createElement('link'); m.rel = 'manifest'; m.href = 'manifest.webmanifest'; document.head.appendChild(m);
+  }
+  // Opening a (new) link while the app page is already open.
+  window.addEventListener('hashchange', function () { if (location.hash.length > 1) location.reload(); });
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+
+  if (!url) { $('nolink').classList.remove('hide'); return; }
+  $('app').classList.remove('hide');
+  var key = url.split('k=')[1];
+
+  // 2. Open it, signed in if this device already has a session.
+  function sessionFor() {
+    try { var s = JSON.parse(read(SESS_KEY) || 'null'); if (s && s.k === key && s.exp > Date.now()) return s.t; } catch (e) { /* none */ }
+    return '';
+  }
+  var t = sessionFor();
+  $('frame').src = url + '&app=1' + (t ? '&s=' + encodeURIComponent(t) : '');
+
+  // 3. The inbox hands over its session after the PIN, and says when you sign out.
+  window.addEventListener('message', function (e) {
+    if (!/^https:\/\/[\w.-]+\.googleusercontent\.com$/.test(e.origin) && e.origin !== 'https://script.google.com') return;
+    var d = e.data || {};
+    if (d.k !== key) return;
+    if (d.type === 'hqapp-session' && typeof d.t === 'string' && /^\d+\.[\w-]+$/.test(d.t)) store(SESS_KEY, JSON.stringify({ k: key, t: d.t, exp: Number(d.exp) || 0 }));
+    if (d.type === 'hqapp-signout') store(SESS_KEY, null);
+  });
+
+  // 4. Offer to install, unless it already is.
+  if (standalone || read('hqapp_noinstall')) return;
+  var deferred = null;
+  function showBar(why) { $('installWhy').textContent = why; $('installBar').classList.remove('hide'); }
+  if (ios) showBar('Put it on your home screen.');
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); deferred = e;
+    showBar(/Android|Mobile/.test(navigator.userAgent) ? 'Put it on your home screen.' : 'Open it in its own window, like a program.');
+  });
+  window.addEventListener('appinstalled', function () { $('installBar').classList.add('hide'); });
+  $('installBtn').onclick = function () {
+    if (deferred) { deferred.prompt(); deferred.userChoice.then(function () { deferred = null; $('installBar').classList.add('hide'); }); return; }
+    if (ios) { $('iosHelp').classList.remove('hide'); return; }
+    alert('In Chrome or Edge: click the Install icon at the right end of the address bar (or ⋮ menu > Install). On a phone: browser menu > Add to Home screen.');
+  };
+  $('iosOk').onclick = function () { $('iosHelp').classList.add('hide'); };
+  $('iosHelp').onclick = function (e) { if (e.target === this) this.classList.add('hide'); };
+  $('installHide').onclick = function () { store('hqapp_noinstall', '1'); $('installBar').classList.add('hide'); };
+  // Chrome only offers installing after a moment; if it never does, still show how.
+  setTimeout(function () { if (!deferred && !ios) showBar('Opens like an app, with its own icon.'); }, 4000);
+})();
+</script>
+</body>
+</html>
