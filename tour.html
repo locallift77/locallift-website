@@ -58,6 +58,11 @@ ul.see li::before{content:"✓";position:absolute;left:4px;color:var(--gold);fon
 .frame{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 18px 48px rgba(0,0,0,.55),0 0 0 6px #14110b}
 .shots.wide .frame{border-radius:14px}
 figcaption{text-align:center;color:var(--soft);font-size:14px;margin-top:10px}
+section.more{padding:clamp(40px,5vw,64px) 0;border-top:1px solid var(--line)}
+.morelist{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.morelist li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 40px;position:relative;font-weight:600}
+.morelist li::before{content:"✓";position:absolute;left:15px;color:var(--gold);font-weight:700}
+.morelist a{text-decoration:none}.morelist a:hover{color:var(--gold)}
 .band{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(44px,6vw,80px) 0}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:20px}
 .card{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:20px}
@@ -70,7 +75,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--soft);font-si
 </head>
 <body>
 <nav><div class="wrap"><a href="index.html"><img src="img/logo-nav.png" alt="Synchronicity Solutions home" width="170" height="45"></a>
-<div class="sp"><a href="#parts">All parts</a><a href="#start">Getting started</a><a href="index.html#pricing">Pricing</a><a class="btn js-demo" href="#">Book a demo</a></div></div></nav>
+<div class="sp"><a href="#parts">All parts</a><a href="#more">And more</a><a href="#start">Getting started</a><a href="index.html#pricing">Pricing</a><a class="btn js-demo" href="#">Book a demo</a></div></div></nav>
 <main>
 <header><div class="wrap">
  <div class="eyebrow">See how it works</div>
@@ -277,6 +282,13 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--soft);font-si
  </div>
  <div class="shots wide"><figure><div class="frame"><img src="img/tour/20_report.jpg" alt="Your monthly results email" loading="lazy"></div><figcaption>Your monthly results email</figcaption></figure></div>
 </div></div></section>
+
+<section class="more" id="more"><div class="wrap">
+ <h2>And more</h2>
+ <ul class="morelist">
+  <li><a href="#calendar">Website calendar</a></li><li><a href="#marketing">Blog articles</a></li><li><a href="#marketing">Video scripts</a></li><li><a href="#alerts">Daily summaries</a></li><li><a href="#results">Results reports</a></li><li>Multiple locations</li><li>Custom automations</li>
+ </ul>
+</div></section>
 
 <div class="band" id="start"><div class="wrap">
  <h2>Getting started</h2>
