@@ -41,7 +41,7 @@ ol{text-align:left;padding-left:22px}
 <div class="app hide" id="app">
   <div class="bar hide" id="installBar">
     <img src="icon-192.png" alt="">
-    <div><b>Install Lead Inbox</b><br><span class="muted" id="installWhy">Opens like an app, with its own icon.</span></div>
+    <div><b>Install Lead Inbox</b><br><span class="muted" id="installWhy">Put it on your screen like an app.</span></div>
     <button class="btn" id="installBtn">Install</button>
     <button class="x" id="installHide" aria-label="Not now">✕</button>
   </div>
@@ -52,26 +52,21 @@ ol{text-align:left;padding-left:22px}
   <div class="card">
     <img src="icon-192.png" alt="">
     <h1>Lead Inbox</h1>
-    <p class="muted">Every customer inquiry in one place, with one-tap calling and reminders, on your phone and computer.</p>
-    <p><b>To open yours:</b></p>
-    <ol>
-      <li>Open your lead sheet (Google Sheets).</li>
-      <li>Click <b>LeadFlow</b> in the menu, then <b>📱 Lead Inbox: get my app link</b>.</li>
-      <li>Open that link on this device.</li>
-    </ol>
-    <p class="muted" style="font-size:14px">Your leads stay in your own Google account. This page only opens your private link; it keeps nothing on our side. Not a client yet? <a href="/">See Synchronicity Solutions</a>.</p>
+    <p class="muted">All your customers in one place. Call them with one tap.</p>
+    <p><b>To open yours:</b> open the app link Synchronicity Solutions sent you, on this phone or computer.</p>
+    <p class="muted" style="font-size:14px">Lost your link? Ask Synchronicity Solutions. Not a customer yet? <a href="/">See what we do</a>.</p>
   </div>
 </div>
 
 <div class="sheet hide" id="iosHelp" role="dialog" aria-modal="true">
   <div class="card">
-    <h1 style="margin-top:0;font-size:20px">Add Lead Inbox to your home screen</h1>
+    <h1 style="margin-top:0;font-size:20px">Put Lead Inbox on your phone</h1>
     <ol>
-      <li>Tap the <span class="share">Share ⬆︎</span> button at the bottom of Safari.</li>
-      <li>Scroll down and tap <b>Add to Home Screen</b>.</li>
-      <li>Tap <b>Add</b>. Then open it from your home screen and enter your PIN.</li>
+      <li>Tap the <span class="share">Share ⬆︎</span> button at the bottom of the screen.</li>
+      <li>Scroll down. Tap <b>Add to Home Screen</b>.</li>
+      <li>Tap <b>Add</b>. Now you have a Lead Inbox button on your phone!</li>
     </ol>
-    <p class="muted" style="font-size:14px">Using Chrome on iPhone? Tap the share button in the address bar, then Add to Home Screen.</p>
+    <p class="muted" style="font-size:14px">Using Chrome? The Share button is at the top, next to the web address.</p>
     <button class="btn" id="iosOk" style="width:100%">Got it</button>
   </div>
 </div>
@@ -127,22 +122,22 @@ ol{text-align:left;padding-left:22px}
   if (standalone || read('leadinbox_noinstall')) return;
   var deferred = null;
   function showBar(why) { $('installWhy').textContent = why; $('installBar').classList.remove('hide'); }
-  if (ios) showBar('Put it on your home screen.');
+  if (ios) showBar('Put it on your phone screen like an app.');
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault(); deferred = e;
-    showBar(/Android|Mobile/.test(navigator.userAgent) ? 'Put it on your home screen.' : 'Open it in its own window, like a program.');
+    showBar(/Android|Mobile/.test(navigator.userAgent) ? 'Put it on your phone screen like an app.' : 'Put it on your computer like an app.');
   });
   window.addEventListener('appinstalled', function () { $('installBar').classList.add('hide'); });
   $('installBtn').onclick = function () {
     if (deferred) { deferred.prompt(); deferred.userChoice.then(function () { deferred = null; $('installBar').classList.add('hide'); }); return; }
     if (ios) { $('iosHelp').classList.remove('hide'); return; }
-    alert('In Chrome or Edge: click the Install icon at the right end of the address bar (or ⋮ menu > Install). On a phone: browser menu > Add to Home screen.');
+    alert('Look at the top right of your browser. Click the Install button (a small screen with an arrow). On a phone: tap the menu (⋮) and pick Add to Home screen.');
   };
   $('iosOk').onclick = function () { $('iosHelp').classList.add('hide'); };
   $('iosHelp').onclick = function (e) { if (e.target === this) this.classList.add('hide'); };
   $('installHide').onclick = function () { store('leadinbox_noinstall', '1'); $('installBar').classList.add('hide'); };
   // Chrome only offers installing after a moment; if it never does, still show how.
-  setTimeout(function () { if (!deferred && !ios) showBar('Opens like an app, with its own icon.'); }, 4000);
+  setTimeout(function () { if (!deferred && !ios) showBar('Put it on your screen like an app.'); }, 4000);
 })();
 </script>
 </body>
