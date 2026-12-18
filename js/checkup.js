@@ -60,8 +60,19 @@
   }
   function owners() { return st.chat.filter(function (m) { return m.from === 'owner'; }).length; }
 
+  function notice() {
+    var n = el('div', 'align-self:stretch;font-size:12px;line-height:1.45;color:' + SOFT + ';border:1px dashed ' + LINE + ';border-radius:12px;padding:8px 10px');
+    n.appendChild(el('span', '', 'Your privacy: we save nothing until you finish and leave your details. Until then this chat stays only in this browser, for up to 7 days, so you can come back to it. '));
+    var c = el('a', 'color:' + GOLD + ';cursor:pointer', 'Clear my chat'); c.onclick = clearAll; n.appendChild(c);
+    n.appendChild(el('span', '', ' · ')); var pv = el('a', 'color:' + GOLD, 'Privacy'); pv.href = '/privacy.html#checkup'; pv.target = '_blank'; pv.rel = 'noopener'; n.appendChild(pv);
+    log.appendChild(n);
+  }
+  function clearAll() {
+    try { localStorage.removeItem(KEY); } catch (e) { /* private mode */ }
+    st = { sid: rid(), chat: [], ready: false, progress: 0, done: null }; drawChat();
+  }
   function drawChat() {
-    log.innerHTML = ''; bubble('assistant', FIRST);
+    log.innerHTML = ''; notice(); bubble('assistant', FIRST);
     st.chat.forEach(function (m) { bubble(m.from, m.text); });
     fill.style.width = Math.max(st.progress, 4) + '%';
     if (st.done) return drawDone();
@@ -110,7 +121,7 @@
     var hp = el('input', 'position:absolute;left:-9999px;width:1px;height:1px'); hp.tabIndex = -1; hp.autocomplete = 'off'; hp.name = 'website'; f.appendChild(hp);
     var lab = el('label', 'display:flex;gap:8px;align-items:flex-start;font-size:13px;color:' + SOFT);
     var cb = el('input'); cb.type = 'checkbox'; cb.style.marginTop = '3px';
-    lab.appendChild(cb); lab.appendChild(el('span', '', 'Synchronicity Solutions can contact me about my Check-Up. My answers are used only to prepare for our call. See our privacy page.'));
+    lab.appendChild(cb); lab.appendChild(el('span', '', 'Synchronicity Solutions can contact me about my Check-Up. We save this chat and these details in our private business records, which only our two founders can open, and use them only to prepare for our call. Check-Ups are deleted after 6 months unless you become a client, or sooner if you ask. See our privacy page.'));
     f.appendChild(lab);
     var err = el('div', 'color:#f87171;font-size:13px;min-height:16px'); f.appendChild(err);
     var row = el('div', 'display:flex;gap:8px');
@@ -129,7 +140,7 @@
         contact: { name: name.value.trim(), business: biz.value.trim(), email: email.value.trim(), phone: phone.value.trim(), consent: true } })
         .then(function (r) {
           if (!r.ok) { err.textContent = r.error || 'Something went wrong.'; ok.disabled = false; ok.textContent = 'Get my breakdown'; return; }
-          st.done = { summary: r.summary || '', booking: r.booking || BOOKING }; st.progress = 100; save(); drawDone();
+          st.done = { summary: r.summary || '', booking: r.booking || BOOKING }; st.progress = 100; st.chat = []; save(); drawChat(); // the chat is now in our records: this browser keeps only the thank-you
         }).catch(function () { err.textContent = 'Couldn\'t reach our office. Please try again.'; ok.disabled = false; ok.textContent = 'Get my breakdown'; });
     };
   }
