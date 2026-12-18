@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your setup · Synchronicity Solutions</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/favicon-synchronicity.png">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050505;--card:#0f0d09;--card2:#16130d;--line:#2e2716;--ink:#f3eee2;--soft:#b3a98f;--gold:#e2b85e;--lime:#f0c75e;--limeink:#1a1205;--red:#ff8a8a;--ok:#7ee2a8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+a{color:var(--lime)}
+.top{border-bottom:1px solid var(--line);padding:12px max(4vw,16px)}
+.top img{height:44px;width:auto;display:block}
+main{max-width:760px;margin:0 auto;padding:28px max(4vw,16px) 60px}
+h1{font:800 italic clamp(28px,5vw,40px)/1.1 "Exo 2",sans-serif;margin:0 0 8px;color:#fff}
+.lead{color:var(--soft);margin:0 0 22px}
+.steps{display:flex;gap:8px;margin:0 0 22px;flex-wrap:wrap}
+.steps span{border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:14px;color:var(--soft)}
+.steps span.on{border-color:var(--lime);color:var(--lime);font-weight:700}
+.steps span.done{color:var(--ok);border-color:#2c5a40}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,26px);margin-bottom:16px}
+.card h2{margin:0 0 6px;font-size:19px}
+.sub{color:var(--soft);margin:0 0 14px;font-size:14.5px}
+.f{margin:0 0 16px}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+label .req{color:var(--lime)}
+input,select,textarea{width:100%;min-height:48px;border-radius:10px;border:1px solid #3d3320;background:#0b0a07;color:var(--ink);padding:11px 12px;font:16px Inter,sans-serif}
+textarea{min-height:110px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:12px;border:2px solid var(--lime);background:var(--lime);color:var(--limeink);font:700 17px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:#fff;border-color:var(--gold)}
+.btn[disabled]{opacity:.45;cursor:wait}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.err{color:var(--red);font-weight:600;margin:12px 0 0}
+.okmsg{color:var(--ok);font-weight:600;margin:12px 0 0}
+.mail{background:#fff;color:#101828;border-radius:12px;padding:16px 18px;margin:0 0 12px;font:15px/1.55 Inter,sans-serif}
+.mail .k{color:#475467;font-size:13px;margin:0 0 4px}
+.mail .s{font-weight:700;margin:0 0 8px}
+.mail .b{white-space:pre-wrap}
+.fact{border-bottom:1px solid var(--line);padding:10px 0}.fact:last-child{border:0}
+.fact .k{color:var(--soft);font-size:14px}.fact .v{white-space:pre-wrap}
+ul.t{margin:6px 0 0;padding-left:20px;color:var(--soft)}
+.hide{display:none}
+</style>
+</head>
+<body>
+<header class="top"><a href="index.html"><img src="img/logo-nav.png" alt="Synchronicity Solutions"></a></header>
+<main>
+  <h1 id="title">Your setup</h1>
+  <p class="lead" id="lead">Loading your setup…</p>
+  <div class="steps" id="steps"></div>
+  <div id="app"></div>
+</main>
+<script>
+const CONFIG = { api: 'https://script.google.com/macros/s/AKfycbyxy96XJXRfvXE3WrWD5ei_wBE7VhmZlfn1mjmvIdEhE7jopmtkarysCGhL_Yuq1f-d/exec' };
+const C = new URLSearchParams(location.search).get('c') || '';
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m]);
+let D = null;
+
+async function api(body) {
+  const res = await fetch(CONFIG.api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action: 'setup', c: C }, body)) });
+  return res.json();
+}
+
+function steps(stage) {
+  const order = ['form', 'call', 'review', 'live'], names = { form: '1. Your answers', call: '2. Setup call', review: '3. Approve your messages', live: '4. You\'re live' };
+  const at = { form: 0, waiting: 1, review: 2, approved: 3 }[stage] || 0;
+  $('#steps').innerHTML = order.map((k, i) => '<span class="' + (i < at ? 'done' : i === at ? 'on' : '') + '">' + (i < at ? '✓ ' : '') + names[k] + '</span>').join('');
+}
+
+function timeline() {
+  return '<div class="card"><h2>How long it takes</h2><p class="sub" style="margin:0">' + esc(D.timeline.ours) + '</p>' +
+    (D.timeline.later.length ? '<p class="sub" style="margin:10px 0 0"><b>Outside approvals</b> (separate from our setup, nothing for you to do):</p><ul class="t">' + D.timeline.later.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '') + '</div>';
+}
+
+function drawForm(msg) {
+  steps('form');
+  const a = D.answers || {};
+  const field = f => {
+    const id = 'f_' + f.k, v = a[f.k] || '', lab = '<label for="' + id + '">' + esc(f.q) + (f.req ? ' <span class="req">*</span>' : '') + '</label>';
+    if (f.choices) return '<div class="f">' + lab + '<select id="' + id + '"><option value="">Choose…</option>' + f.choices.map(c => '<option' + (c === v ? ' selected' : '') + '>' + esc(c) + '</option>').join('') + '</select></div>';
+    if (f.long) return '<div class="f">' + lab + '<textarea id="' + id + '">' + esc(v) + '</textarea></div>';
+    return '<div class="f">' + lab + '<input id="' + id + '" type="' + (f.type === 'email' ? 'email' : 'text') + '" value="' + esc(v) + '"' + (f.type === 'url' ? ' inputmode="url" placeholder="https://"' : '') + '></div>';
+  };
+  $('#app').innerHTML = (msg ? '<p class="okmsg">' + esc(msg) + '</p>' : '') +
+    '<div class="card"><h2>Tell us about your business</h2><p class="sub">Plain answers are perfect. Rough is fine; we\'ll go over it on the call. Questions with * are needed.</p>' +
+    D.fields.map(field).join('') +
+    '<div class="row"><button class="btn" id="save">' + (D.received ? 'Save my changes' : 'Send my answers') + '</button></div><p class="err hide" id="err"></p></div>' + timeline();
+  $('#save').onclick = save;
+}
+
+async function save() {
+  const answers = {};
+  D.fields.forEach(f => { answers[f.k] = $('#f_' + f.k).value; });
+  const b = $('#save'), e = $('#err'); b.disabled = true; e.classList.add('hide');
+  try {
+    const r = await api({ step: 'save', answers });
+    if (!r.ok) throw new Error(r.error);
+    D = r; draw('Thanks! Your answers are saved.');
+  } catch (x) { e.textContent = x.message || 'Something went wrong. Please try again.'; e.classList.remove('hide'); b.disabled = false; }
+}
+
+function drawWaiting(msg) {
+  steps('waiting');
+  $('#app').innerHTML = (msg ? '<p class="okmsg">' + esc(msg) + '</p>' : '') +
+    '<div class="card"><h2>Next: your 30-minute setup call</h2><p class="sub">Be signed in to the Google account your business email uses. We drive; you just click "Allow" when Google asks. We never ask for your password.</p>' +
+    (D.booking ? '<a class="btn" href="' + esc(D.booking) + '" target="_blank" rel="noopener">Book my setup call</a>' : '<p class="sub">Reply to your welcome email with two or three times that suit you.</p>') +
+    '<p class="sub" style="margin-top:14px">After the call, this page shows the emails your customers will get, for you to approve. Nothing goes out before you do.</p>' +
+    '<div class="row"><button class="btn ghost" id="edit">Change my answers</button></div></div>' + timeline();
+  $('#edit').onclick = () => drawForm();
+}
+
+function drawReview(msg) {
+  steps(D.stage === 'approved' ? 'approved' : 'review');
+  const p = D.preview || { emails: [], facts: [] };
+  $('#app').innerHTML = (msg ? '<p class="okmsg">' + esc(msg) + '</p>' : '') +
+    (D.stage === 'approved' ? '<div class="card"><h2>✓ Approved. Thank you!</h2><p class="sub" style="margin:0">We\'re switching you on. You\'ll get a "You\'re live" email with how to use your Lead Inbox. Want something changed later? Just reply to any of our emails.</p></div>' :
+      '<div class="card"><h2>Check your messages</h2><p class="sub" style="margin:0">This is what your customers will get. ' + esc(p.note || '') + '</p></div>') +
+    p.emails.map(m => '<div class="mail"><p class="k">' + esc(m.name) + '</p><p class="s">' + esc(m.subject) + '</p><div class="b">' + esc(m.body) + '</div></div>').join('') +
+    (p.facts.length ? '<div class="card"><h2>Your details and phone assistant</h2>' + p.facts.map(f => '<div class="fact"><div class="k">' + esc(f.label) + '</div><div class="v">' + esc(f.value) + '</div></div>').join('') + '</div>' : '') +
+    (D.stage === 'approved' ? '' : '<div class="card"><div class="row"><button class="btn" id="ok">Approve everything</button></div><p class="err hide" id="err"></p>' +
+      '<div class="f" style="margin-top:20px"><label for="chg">Or tell us what to change</label><textarea id="chg" placeholder="For example: sign it from Mike, not Michael. Don\'t say we bring supplies."></textarea></div>' +
+      '<button class="btn ghost" id="send">Send my changes</button></div>');
+  if ($('#ok')) $('#ok').onclick = () => approve({ approve: true }, 'Approved. Thank you!');
+  if ($('#send')) $('#send').onclick = () => approve({ changes: $('#chg').value }, 'Got it. We\'ll make those changes and let you know when they\'re ready to check again.');
+}
+
+async function approve(body, done) {
+  const e = $('#err'); e.classList.add('hide');
+  document.querySelectorAll('#app button').forEach(b => b.disabled = true);
+  try {
+    const r = await api(Object.assign({ step: 'approve' }, body));
+    if (!r.ok) throw new Error(r.error);
+    D = r; draw(done);
+  } catch (x) { e.textContent = x.message || 'Something went wrong. Please try again.'; e.classList.remove('hide'); document.querySelectorAll('#app button').forEach(b => b.disabled = false); }
+}
+
+function draw(msg) {
+  $('#title').textContent = 'Setup for ' + D.business;
+  $('#lead').textContent = 'Hi ' + D.first + '! We do the technical part. Here\'s everything we need from you, one step at a time.';
+  if (D.stage === 'review' || D.stage === 'approved') drawReview(msg);
+  else if (D.stage === 'waiting') drawWaiting(msg);
+  else drawForm(msg);
+  if (msg) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+(async () => {
+  if (!C) { $('#lead').textContent = 'This page needs the personal link from your welcome email.'; return; }
+  try {
+    const r = await api({ step: 'get' });
+    if (!r.ok) throw new Error(r.error);
+    D = r; draw();
+  } catch (x) { $('#lead').textContent = x.message || 'We couldn\'t load your setup. Please try again in a minute.'; }
+})();
+</script>
+</body>
+</html>
