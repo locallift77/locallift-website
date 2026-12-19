@@ -42,7 +42,9 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .mail .b{white-space:pre-wrap}
 .fact{border-bottom:1px solid var(--line);padding:10px 0}.fact:last-child{border:0}
 .fact .k{color:var(--soft);font-size:14px}.fact .v{white-space:pre-wrap}
-ul.t{margin:6px 0 0;padding-left:20px;color:var(--soft)}
+ul.t,ol.t{margin:6px 0 0;padding-left:20px;color:var(--soft)}
+ol.t li{margin:0 0 8px}
+ol.t+.btn{margin-top:10px}
 .hide{display:none}
 </style>
 </head>
@@ -104,10 +106,25 @@ async function save() {
   } catch (x) { e.textContent = x.message || 'Something went wrong. Please try again.'; e.classList.remove('hide'); b.disabled = false; }
 }
 
+function copyCard() {
+  if (!D.copy) return '';
+  if (D.linked) return '<div class="card"><h2>✓ Your LeadFlow is connected</h2><p class="sub" style="margin:0">Your sheet is in your own Google account and linked to us. We take it from here.</p></div>';
+  return '<div class="card"><h2>Next: make your LeadFlow (about 2 minutes)</h2>' +
+    '<p class="sub">It lives in your own Google account, so your customers\' details stay yours. Use a computer if you can.</p>' +
+    '<ol class="t">' +
+    '<li>Be signed in to the Google account your business email uses.</li>' +
+    '<li>Tap <b>Make my copy</b>, then <b>Make a copy</b> on the Google page.</li>' +
+    '<li>In your new sheet, open the <b>LeadFlow</b> menu at the top and choose <b>✅ Finish setup</b>.</li>' +
+    '<li>Google asks for permission: <b>Continue</b>, choose your account, then <b>Allow</b>. If it says Google hasn\'t verified the app, tap <b>Advanced</b>, then <b>Go to LeadFlow</b>, then <b>Allow</b>. It\'s your own copy, running in your own account.</li>' +
+    '<li>If nothing happens after Allow, choose <b>✅ Finish setup</b> once more. It tells you when it\'s done.</li></ol>' +
+    '<a class="btn" href="' + esc(D.copy) + '" target="_blank" rel="noopener">Make my copy</a>' +
+    '<p class="sub" style="margin-top:14px">Stuck? No problem: we\'ll do it with you on your setup call.</p></div>';
+}
+
 function drawWaiting(msg) {
   steps('waiting');
-  $('#app').innerHTML = (msg ? '<p class="okmsg">' + esc(msg) + '</p>' : '') +
-    '<div class="card"><h2>Next: your 30-minute setup call</h2><p class="sub">Be signed in to the Google account your business email uses. We drive; you just click "Allow" when Google asks. We never ask for your password.</p>' +
+  $('#app').innerHTML = (msg ? '<p class="okmsg">' + esc(msg) + '</p>' : '') + copyCard() +
+    '<div class="card"><h2>' + (D.copy && !D.linked ? 'Then: your' : 'Next: your') + ' 30-minute setup call</h2><p class="sub">Be signed in to the Google account your business email uses. We drive; you just click "Allow" when Google asks. We never ask for your password.</p>' +
     (D.booking ? '<a class="btn" href="' + esc(D.booking) + '" target="_blank" rel="noopener">Book my setup call</a>' : '<p class="sub">Reply to your welcome email with two or three times that suit you.</p>') +
     '<p class="sub" style="margin-top:14px">After the call, this page shows the emails your customers will get, for you to approve. Nothing goes out before you do.</p>' +
     '<div class="row"><button class="btn ghost" id="edit">Change my answers</button></div></div>' + timeline();
