@@ -29,7 +29,11 @@
     '.ssc-b[disabled]{opacity:.6}.ssc-g{background:transparent;border:1px solid ' + GOLD + ';color:' + GOLD + '}@keyframes sscd{0%,80%,100%{opacity:.25}40%{opacity:1}}';
   document.head.appendChild(css);
 
-  var btn = el('button', 'position:fixed;right:18px;bottom:18px;z-index:9998;border:0;border-radius:999px;background:' + GOLD + ';color:#1a1205;font-weight:800;font-size:15px;padding:14px 18px;box-shadow:0 8px 30px rgba(0,0,0,.45);cursor:pointer', '📊 Free Business Check-Up');
+  var btn = el('button', 'position:fixed;right:18px;bottom:18px;z-index:9998;border:0;border-radius:999px;background:' + GOLD + ';color:#1a1205;font-weight:800;font-size:15px;padding:14px 18px;box-shadow:0 8px 30px rgba(0,0,0,.45);cursor:pointer;display:flex;align-items:center;gap:9px', null);
+  var ICON = (document.currentScript && document.currentScript.src ? document.currentScript.src.replace(/js\/checkup\.js.*$/, '') : '/') + 'img/syncsense-icon.png';
+  function icon(px) { var i = el('img', 'width:' + px + 'px;height:' + px + 'px;border-radius:50%;flex:none;display:block;box-shadow:0 0 10px rgba(226,184,94,.45)'); i.src = ICON; i.alt = ''; return i; }
+  btn.style.padding = '7px 18px 7px 7px'; btn.style.background = '#000'; btn.style.color = GOLD; btn.style.border = '1px solid ' + GOLD;
+  btn.appendChild(icon(38)); btn.appendChild(el('span', '', 'Free Business Check-Up'));
   btn.setAttribute('aria-label', 'Open the free Business Check-Up chat');
   var box = el('div', 'position:fixed;z-index:9999;background:' + BG + ';color:' + INK + ';border:1px solid ' + LINE + ';display:none;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6)');
   box.className = 'ssc'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Business Check-Up chat');
@@ -41,7 +45,7 @@
   var title = el('div', 'flex:1'); title.appendChild(el('div', 'font-weight:800;color:' + GOLD, 'Business Check-Up'));
   var sub = el('div', 'font-size:12.5px;color:' + SOFT, 'Free · about 5 minutes · automated assistant'); title.appendChild(sub);
   var x = el('button', 'background:none;border:0;color:' + SOFT + ';font-size:24px;cursor:pointer;line-height:1', '×'); x.setAttribute('aria-label', 'Close');
-  head.appendChild(title); head.appendChild(x);
+  head.appendChild(icon(34)); head.appendChild(title); head.appendChild(x);
   var bar = el('div', 'height:4px;background:' + LINE); var fill = el('i', 'display:block;height:100%;width:0;background:' + GOLD + ';transition:width .4s'); bar.appendChild(fill);
   var log = el('div', 'flex:1;overflow-y:auto;padding:14px 14px 6px;display:flex;flex-direction:column;gap:10px');
   var foot = el('div', 'padding:10px 12px 12px;border-top:1px solid ' + LINE);
