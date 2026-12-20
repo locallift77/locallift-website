@@ -12,18 +12,36 @@
 (function () {
   'use strict';
   var K = '', FRAME = null, SRC = null, SRC_ORIGIN = '', LIVE = false, PRIV = null, SNAP = null, PENDING = [], SENDING = false, CALC = null, PV = '';
-  var PRE = 'leadinbox_off_', MAX_TRIES = 10;
+  var PRE = 'leadinbox_off_', MAX_TRIES = 10, KEYING = null, LATE = null;
   var subtle = window.crypto && window.crypto.subtle;
   var te = window.TextEncoder ? new TextEncoder() : null, td = window.TextDecoder ? new TextDecoder() : null;
   var RSA = { name: 'RSA-OAEP', hash: 'SHA-256' };
-  var S = { view: 'list', q: '', f: 'todo', sel: '', job: null };
+  var S = { view: 'list', q: '', f: 'todo', sel: '', job: null, jobLead: '', notes: {}, add: null, flash: '' };
 
   // ---------- storage (this device only) ----------
   function get(n) { try { return localStorage.getItem(PRE + n + ':' + K); } catch (e) { return null; } }
   function put(n, v) { try { if (v === null) localStorage.removeItem(PRE + n + ':' + K); else localStorage.setItem(PRE + n + ':' + K, v); return true; } catch (e) { return false; } }
   function json(n) { try { return JSON.parse(get(n) || 'null'); } catch (e) { return null; } }
   function queue() { return json('queue') || []; }
-  function wipe() { ['keys', 'snap', 'queue', 'tries'].forEach(function (n) { put(n, null); }); PRIV = null; SNAP = null; PENDING = []; state(); }
+  function wipe() { ['keys', 'snap', 'queue', 'tries', 'draft'].forEach(function (n) { put(n, null); }); PRIV = null; SNAP = null; PENDING = []; S.job = null; S.notes = {}; S.add = null; state(); }
+
+  // ---------- autosave: a half-built quote, note or new lead is kept (locked) until it's saved ----------
+  var DRAFT_DAYS = 7, draftT = null;
+  function draftNow() {
+    clearTimeout(draftT); draftT = null;
+    if (!SNAP) return;
+    var notes = {}; Object.keys(S.notes).forEach(function (id) { if (S.notes[id]) notes[id] = S.notes[id]; });
+    var d = { at: Date.now(), view: S.view, sel: S.sel, job: S.job, jobLead: S.jobLead, notes: notes, add: S.add };
+    if (!S.job && !Object.keys(notes).length && !S.add) { put('draft', null); return; }
+    seal(d).then(function (box) { put('draft', JSON.stringify(box)); }, function () { /* not locked: not kept */ });
+  }
+  function draft() { if (!draftT) draftT = setTimeout(draftNow, 300); }
+  function restoreDraft(d) {
+    if (!d || !(Date.now() - d.at < DRAFT_DAYS * 864e5)) { put('draft', null); return; }
+    S.notes = d.notes || {}; S.add = d.add || null;
+    if (d.job && lead(d.jobLead)) { S.job = d.job; S.jobLead = d.jobLead; }
+    if ((d.view === 'quote' && S.job) || d.view === 'add' || (d.view === 'lead' && lead(d.sel))) { S.view = d.view; S.sel = d.view === 'quote' ? S.jobLead : d.sel; S.flash = '↩️ Picked up where you left off.'; }
+  }
 
   // ---------- locking ----------
   function b64(buf) { var s = '', a = new Uint8Array(buf); for (var i = 0; i < a.length; i++) s += String.fromCharCode(a[i]); return btoa(s); }
@@ -39,6 +57,11 @@
   }
   /** At PIN sign-in. Same PIN as before: keep what's here. New PIN or another person: start a fresh copy. */
   function setKeys(bitsB64) {
+    // A slow phone can still be making the key when the first copy arrives: that copy waits for it (saveSnap).
+    KEYING = setKeysNow(bitsB64).then(function () { KEYING = null; if (LATE) { var s = LATE; LATE = null; saveSnap(s); } });
+    return KEYING;
+  }
+  function setKeysNow(bitsB64) {
     var bits = unb64(bitsB64), old = json('keys');
     return (old ? unlock(bits, old).then(function (p) { PRIV = p; return true; }, function () { return false; }) : Promise.resolve(false)).then(function (same) {
       if (same) { put('tries', null); return; }
@@ -83,6 +106,7 @@
     bar();
   }
   function saveSnap(snap) {
+    if (KEYING) { LATE = snap; return; }
     if (!json('keys')) { state(); return; }
     var go = function (s) { return seal(s).then(function (box) { return put('snap', JSON.stringify({ at: s.at, who: s.me && s.me.name || '', box: box })); }); };
     go(snap).then(function (ok) { if (!ok) { snap.leads = snap.leads.slice(0, 120); return go(snap); } return true; }).then(state, function () { state(); });
@@ -153,6 +177,7 @@
     return Promise.all([openBox(snap.box), Promise.all(queue().map(function (x) { return openBox(x.box).catch(function () { return null; }); }))]).then(function (r) {
       SNAP = r[0]; PENDING = r[1].filter(Boolean);
       PENDING.forEach(applyLocal);
+      S.view = 'list';
       var Q = SNAP.pack && SNAP.pack.quotes;
       CALC = null;
       if (Q && Q.code && can('money')) {
@@ -162,6 +187,8 @@
             function () { return { perVisit: PV }; }, function () { return Q.pricing; }, function () { return Q.settings; });
         } catch (e) { CALC = null; }
       }
+      var db = json('draft');
+      return db ? openBox(db).then(restoreDraft, function () { put('draft', null); }) : null;
     });
   }
 
@@ -191,7 +218,11 @@
     return seal(c).then(function (box) {
       var q = queue(); q.push({ id: c.id, box: box });
       if (!put('queue', JSON.stringify(q))) throw new Error('This device is out of space. Free some up and try again.');
-      PENDING.push(c); applyLocal(c); state(); render();
+      PENDING.push(c); applyLocal(c);
+      if (c.type === 'note') delete S.notes[c.lead];
+      if (c.type === 'quote') { S.job = null; S.jobLead = ''; }
+      if (c.type === 'add') S.add = null;
+      draftNow(); state(); render();
       if (navigator.onLine && LIVE) flush();
     }).catch(function (e) { alert(e.message); });
   }
@@ -208,14 +239,14 @@
       '<button class="btn wide" id="oGo">Open</button><button class="obtn wide" id="oLive">Back to the live inbox</button></div></div>';
     var go = function () {
       var b = el('oGo'); b.disabled = true; b.textContent = 'Opening…';
-      tryPin(el('oPin').value.replace(/\D/g, '')).then(loadCopy).then(function () { S.view = 'list'; render(); }, function (er) {
+      tryPin(el('oPin').value.replace(/\D/g, '')).then(loadCopy).then(function () { render(); window.scrollTo(0, 0); }, function (er) {
         b.disabled = false; b.textContent = 'Open'; el('oPin').value = ''; el('oErr').textContent = er.message;
         if (!json('snap')) setTimeout(close, 2500);
       });
     };
     el('oGo').onclick = go; el('oPin').onkeydown = function (e) { if (e.key === 'Enter') go(); };
     el('oLive').onclick = function () { close(); FRAME.src = FRAME.src; };
-    setTimeout(function () { el('oPin').focus(); }, 60);
+    setTimeout(function () { if (el('oPin')) el('oPin').focus(); }, 60);
   }
   function close() { var o = el('off'); if (o) { o.classList.add('hide'); o.innerHTML = ''; } bar(); }
   function stageOf(l) { return l.jobDone ? 'done' : l.status === 'Lost' ? 'lost' : l.status === 'Booked' ? 'booked' : 'todo'; }
@@ -246,10 +277,12 @@
     return '<div class="ohead">' + (back ? '<button class="oicon" id="oBack" aria-label="Back">←</button>' : '') +
       '<div style="flex:1;min-width:0"><b>' + esc(back || SNAP.biz || 'Lead Inbox') + '</b><br><span class="opill">📴 Offline · leads from ' + esc(ago(SNAP.at)) + '</span>' +
       (q ? ' <span class="opill warn">' + q + ' to send</span>' : '') + '</div>' +
-      (back ? '' : '<button class="obtn" id="oLive">' + (navigator.onLine ? 'Back online: live inbox' : 'Try live inbox') + '</button>') + '</div>';
+      (back ? '' : '<button class="obtn" id="oLive">' + (navigator.onLine ? 'Back online: live inbox' : 'Try live inbox') + '</button>') + '</div>' +
+      (S.flash ? '<div class="oflash" id="oFlash">' + esc(S.flash) + '</div>' : '');
   }
   function bindHead() {
-    if (el('oBack')) el('oBack').onclick = function () { S.view = S.view === 'quote' ? 'lead' : 'list'; render(); };
+    if (S.flash) { var fl = S.flash; setTimeout(function () { if (S.flash === fl) { S.flash = ''; var x = el('oFlash'); if (x) x.remove(); } }, 4000); }
+    if (el('oBack')) el('oBack').onclick = function () { S.view = S.view === 'quote' ? 'lead' : 'list'; S.flash = ''; draft(); render(); };
     if (el('oLive')) el('oLive').onclick = function () { close(); FRAME.src = FRAME.src; };
   }
   function renderLead() {
@@ -269,7 +302,7 @@
         [['call', 'talked', '🗣️ Talked'], ['call', 'voicemail', '📼 Voicemail'], ['call', 'noanswer', '🔕 No answer'], ['status', 'booked', '✅ Booked'], ['status', 'lost', '❌ Lost'], ['status', 'done', '🏁 Job done']]
           .map(function (a) { return '<button class="obtn" data-t="' + a[0] + '" data-v="' + a[1] + '">' + a[2] + '</button>'; }).join('') + '</div>' +
         '<textarea id="oNote" class="oin" rows="2" placeholder="Add a note…" style="margin-top:10px"></textarea><button class="btn wide" id="oNoteGo">Save note</button></div>' : '') +
-      (edit && CALC ? '<button class="btn wide" id="oQuote" style="margin-bottom:12px">🧾 Build a quote</button>' : '') +
+      (edit && CALC ? '<button class="btn wide" id="oQuote" style="margin-bottom:12px">🧾 ' + (S.job && S.jobLead === l.id ? 'Finish the quote you started' : 'Build a quote') + '</button>' : '') +
       (l.notes ? '<div class="ocardx"><span class="muted">Notes</span><p style="margin:6px 0 0;white-space:pre-wrap;font-size:14px">' + esc(l.notes) + '</p></div>' : '') +
       '</div>';
     bindHead();
@@ -279,11 +312,13 @@
         change({ type: t, lead: l.id, val: v, what: b.textContent.replace(/^\S+\s/, '') + ': ' + l.name });
       };
     });
+    if (el('oNote')) { el('oNote').value = S.notes[l.id] || ''; el('oNote').oninput = function () { S.notes[l.id] = this.value; draft(); }; }
     if (el('oNoteGo')) el('oNoteGo').onclick = function () {
       var t = el('oNote').value.trim(); if (!t) return;
       change({ type: 'note', lead: l.id, text: t.slice(0, 2000), what: 'Note on ' + l.name });
     };
-    if (el('oQuote')) el('oQuote').onclick = function () { S.job = null; S.view = 'quote'; render(); window.scrollTo(0, 0); };
+    if (el('oQuote')) el('oQuote').onclick = function () { if (S.jobLead !== l.id) S.job = null; S.view = 'quote'; draft(); render(); window.scrollTo(0, 0); };
+    if (S.view === 'lead') draft();
   }
   function renderAdd() {
     var o = el('off');
@@ -294,6 +329,15 @@
       '<label>Note<textarea id="aO" class="oin" rows="2"></textarea></label><div class="oerr" id="aErr"></div>' +
       '<button class="btn wide" id="aGo">Add lead</button><p class="muted" style="font-size:13px">Saved to your lead sheet when you\'re back online. No email goes to them.</p></div></div>';
     bindHead();
+    var A = { aN: 'name', aP: 'phone', aE: 'email', aS: 'service', aH: 'how', aO: 'note' };
+    if (S.add) Object.keys(A).forEach(function (i) { if (S.add[A[i]]) el(i).value = S.add[A[i]]; });
+    Object.keys(A).forEach(function (i) {
+      el(i).oninput = el(i).onchange = function () {
+        var v = {}, any = false; Object.keys(A).forEach(function (j) { v[A[j]] = el(j).value; if (j !== 'aH' && v[A[j]].trim()) any = true; });
+        S.add = any ? v : null; draft();
+      };
+    });
+    draft();
     el('aGo').onclick = function () {
       var f = { name: el('aN').value.trim(), phone: el('aP').value.trim(), email: el('aE').value.trim(), service: el('aS').value.trim(), how: el('aH').value, note: el('aO').value.trim() };
       if (!f.name) { el('aErr').textContent = 'Add their name.'; return; }
@@ -301,13 +345,14 @@
       var tmp = rid(); S.sel = tmp; S.view = 'lead';
       change({ type: 'add', tmp: tmp, form: f, what: 'New lead: ' + f.name });
     };
-    setTimeout(function () { el('aN').focus(); }, 60);
+    setTimeout(function () { if (el('aN')) el('aN').focus(); }, 60);
   }
 
   // ---------- quotes (the same calculator as the sheet, with the price list from your last time online) ----------
   function renderQuote() {
     var l = lead(S.sel), Q = SNAP.pack.quotes, P = Q.pricing, o = el('off');
-    if (!S.job) {
+    if (!S.job || S.jobLead !== l.id) {
+      S.jobLead = l.id;
       var svc = (P.service.filter(function (x) { return l.service && x.label.toLowerCase() === String(l.service).toLowerCase(); })[0] || P.service[0] || {}).label || '';
       S.job = { service: svc, servicePrice: null, answers: {}, set: {}, extras: [], notes: '' };
     }
@@ -332,11 +377,17 @@
       (owner ? '<p class="muted" style="font-size:13px;margin:6px 0 0">' + c.hours + ' h · costs ' + money(c.laborCost + c.materials) + ' · profit ' + money(c.profit) + ' (' + c.margin + '%)</p>' : '') +
       (c.notes.length ? '<p class="oerr">' + esc(c.notes.join(' ')) + '</p>' : '') + '</div>' +
       '<button class="btn wide" id="qGo"' + (c.needsPrice ? ' disabled' : '') + '>Save quote ' + money(c.total) + '</button>' +
+      '<button class="obtn wide" id="qOver">Start over</button>' +
       '<p class="muted" style="font-size:13px">Prices from your price list as of ' + esc(ago(SNAP.at)) + '. It\'s saved to your sheet when you\'re back online, and you send it to the customer from there. Nothing goes to them from here.</p></div>';
     bindHead();
-    var redo = function () { var y = window.scrollY; render(); window.scrollTo(0, y); };
+    var redo = function () { var y = window.scrollY; draft(); render(); window.scrollTo(0, y); };
+    draft();
+    el('qOver').onclick = function () { if (confirm('Clear this quote and start again?')) { S.job = null; redo(); } };
     el('qS').onchange = function () { job.service = this.value; job.servicePrice = null; redo(); };
     if (el('qSP')) el('qSP').onchange = function () { job.servicePrice = this.value.trim() === '' ? null : this.value; redo(); };
+    Array.prototype.forEach.call(o.querySelectorAll('[data-i]'), function (i) { i.oninput = function () { var v = i.value.trim(); if (v === '') delete job.set[i.getAttribute('data-i')]; else job.set[i.getAttribute('data-i')] = Number(v) || 0; draft(); }; });
+    if (el('qSP')) el('qSP').oninput = function () { job.servicePrice = this.value.trim() === '' ? null : this.value; draft(); };
+    el('qXL').oninput = el('qXP').oninput = function () { var lb = el('qXL').value.trim(); job.extras = lb ? [{ label: lb, price: Number(el('qXP').value) || 0, hours: 0, materials: 0 }] : []; draft(); };
     Array.prototype.forEach.call(o.querySelectorAll('[data-i]'), function (i) { i.onchange = function () { var v = i.value.trim(); if (v === '') delete job.set[i.getAttribute('data-i')]; else job.set[i.getAttribute('data-i')] = Number(v) || 0; redo(); }; });
     Array.prototype.forEach.call(o.querySelectorAll('[data-a]'), function (i) { i.onchange = function () { job.set[i.getAttribute('data-a')] = i.checked ? 1 : 0; redo(); }; });
     el('qXL').onchange = el('qXP').onchange = function () { var lb = el('qXL').value.trim(); job.extras = lb ? [{ label: lb, price: Number(el('qXP').value) || 0, hours: 0, materials: 0 }] : []; redo(); };
@@ -367,6 +418,7 @@
         '.ofab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));border:0;border-radius:99px;padding:14px 20px;font:inherit;font-weight:700;background:var(--oacc);color:#fff}' +
         '.wide{width:100%;display:block;margin:6px 0}.oerr{color:#dc2626;min-height:20px;font-size:14px}.opin{font:inherit;padding:9px;border-radius:10px;border:1px solid var(--oline);width:90px;background:var(--obg);color:inherit}.opin.big{width:100%;font-size:24px;text-align:center;letter-spacing:.3em;margin:10px 0}' +
         '.ocenter{min-height:100%;display:grid;place-items:center;padding:24px}.ocard{background:var(--ocard);border:1px solid var(--oline);border-radius:22px;padding:26px 22px;max-width:400px;width:100%;text-align:center}.ocard h1{font-size:22px;margin:8px 0 4px}' +
+        '.oflash{background:#dcfce7;color:#14532d;padding:8px 14px;font-size:14.5px}' +
         '#offBar{display:flex;gap:10px;align-items:center;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;background:#fef3c7;color:#111;font-size:14.5px}#offBar div{flex:1;line-height:1.3}#offBar .muted{color:#555!important}';
       document.head.appendChild(css);
       var b = document.createElement('div'); b.id = 'offBar'; b.className = 'hide';
@@ -375,11 +427,13 @@
       document.body.appendChild(o);
       window.addEventListener('message', onMessage);
       window.addEventListener('offline', function () { bar(true); });
+      document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden' && draftT) draftNow(); });
+      window.addEventListener('pagehide', function () { if (draftT) draftNow(); });
       window.addEventListener('online', function () { bar(); if (!el('off').classList.contains('hide')) render(); else FRAME.src = FRAME.src; });
       if (!navigator.onLine && json('snap')) openOffline();
       else setTimeout(function () { if (!LIVE && json('snap')) bar(true); }, 12000); // the live inbox didn't come up
       bar();
     },
-    _test: { tryPin: tryPin, wipe: wipe, queue: queue, open: openOffline }
+    _test: { tryPin: tryPin, wipe: wipe, queue: queue, open: openOffline, draftNow: draftNow }
   };
 })();
