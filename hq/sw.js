@@ -1,6 +1,6 @@
 // HQ owner app shell: keeps the app page and icons on the device so it opens fast.
 // Nothing from HQ is stored here; it loads live from the HQ sheet.
-var CACHE = 'hqapp-v2'; // v2: gold S icon
+var CACHE = 'hqapp-v3'; // v3: black and gold
 var SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener('activate', function (e) {
