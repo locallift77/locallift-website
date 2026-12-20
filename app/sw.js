@@ -1,7 +1,8 @@
-// Lead Inbox app shell: keeps the app page and icons on the device so it opens fast.
-// Leads are never stored here; they load live from the owner's own Google account.
-var CACHE = 'leadinbox-v2'; // v2: black and gold
-var SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
+// Lead Inbox app shell: keeps the app page and icons on the device so it opens fast, and with no signal.
+// Leads aren't stored here: they load live from the owner's own Google account. With offline mode on, offline.js
+// keeps a copy locked with the PIN in this device's storage (never in this cache, never on our side).
+var CACHE = 'leadinbox-v3'; // v2: black and gold. v3: offline mode
+var SHELL = ['./', 'index.html', 'offline.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); }));

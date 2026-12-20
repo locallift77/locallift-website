@@ -59,7 +59,7 @@ ol{text-align:left;padding-left:22px}
       <li>Click <b>LeadFlow</b> in the menu, then <b>📱 Lead Inbox: get my app link</b>.</li>
       <li>Open that link on this device.</li>
     </ol>
-    <p class="muted" style="font-size:14px">Your leads stay in your own Google account. This page only opens your private link; it keeps nothing on our side. Not a client yet? <a href="/">See Synchronicity Solutions</a>.</p>
+    <p class="muted" style="font-size:14px">Your leads stay in your own Google account. This page only opens your private link; it keeps nothing on our side. If you turn on offline mode, a copy locked with your PIN stays on your own device. Not a client yet? <a href="/">See Synchronicity Solutions</a>.</p>
   </div>
 </div>
 
@@ -76,6 +76,7 @@ ol{text-align:left;padding-left:22px}
   </div>
 </div>
 
+<script src="offline.js"></script>
 <script>
 (function () {
   var URL_KEY = 'leadinbox_url', SESS_KEY = 'leadinbox_session';
@@ -113,6 +114,8 @@ ol{text-align:left;padding-left:22px}
   }
   var t = sessionFor();
   $('frame').src = url + '&app=1' + (t ? '&s=' + encodeURIComponent(t) : '');
+  // Offline mode (offline.js): your leads, locked with your PIN on this device, for when there's no signal.
+  if (window.LeadInboxOffline) window.LeadInboxOffline.init(key, $('frame'));
 
   // 3. The inbox hands over its session after the PIN, and says when you sign out.
   window.addEventListener('message', function (e) {
