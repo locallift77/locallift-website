@@ -183,7 +183,8 @@ details p{color:var(--soft)}
 .cta{text-align:center;background:radial-gradient(90% 120% at 50% 120%,rgba(226,184,94,.45),transparent 60%),radial-gradient(50% 60% at 50% 0,rgba(240,199,94,.12),transparent 70%),var(--deep);border-top:1px solid var(--line)}
 .cta p{margin-left:auto;margin-right:auto}
 .cta .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
-.cta a.js-mail{color:var(--lime)!important}
+.cta a.js-mail,.cta a.js-partner{color:var(--lime)!important}
+@media (max-width:430px){.cta .js-partner-wrap{font-size:14.5px}}
 .cform{max-width:640px;margin:26px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:14px;text-align:left}
 .cform .wide{grid-column:1/-1}
 .cform label{display:block;font-weight:700;font-size:15px;margin-bottom:5px}.cform label span{font-weight:400;color:var(--soft)}
@@ -481,6 +482,7 @@ footer img{height:64px;width:auto;margin-bottom:6px}
    <a class="btn ghost js-try" href="#contact">Or try it as a customer</a>
   </div>
   <p style="margin-top:22px">Prefer email? <a class="js-mail" href="#contact" style="font-weight:700"></a></p>
+  <p class="js-partner-wrap" style="margin-top:6px">Or email <span class="js-partner-name"></span>: <a class="js-partner" href="#contact" style="font-weight:700;white-space:nowrap"></a></p>
  </div>
 </section>
 
@@ -500,6 +502,8 @@ const CONFIG = {
   bookingUrl: 'https://calendly.com/thaelorgroup/15min', // "Book a demo" buttons open this. Blank = they scroll to the contact form
   tryUrl: '/demo/',        // your LeadFlow demo form web app URL
   email: 'thaelorgroup@gmail.com',
+  partnerName: 'Julian Botello',                            // our partner: shown next to our email in "Prefer email?". Blank = hidden
+  partnerEmail: 'Julianbotello@bulldogspremiumchoice.com',
   address: '840 Jackson St #1004, Grand Haven, MI 49417'      // mailing address for the footer (the business mailbox, never a home address)
 };
 // ==============================================================
@@ -543,6 +547,9 @@ document.getElementById('cform').addEventListener('submit', async e => {
 });
 // "Book a demo" buttons open CONFIG.bookingUrl (Calendly) in a new tab; with it blank they scroll to the contact form.
 document.querySelectorAll('.js-mail').forEach(a => { a.textContent = CONFIG.email; a.href = 'mailto:' + CONFIG.email; });
+document.querySelectorAll('.js-partner').forEach(a => { a.textContent = CONFIG.partnerEmail; a.href = 'mailto:' + CONFIG.partnerEmail; });
+document.querySelectorAll('.js-partner-name').forEach(s => { s.textContent = CONFIG.partnerName; });
+if (!CONFIG.partnerEmail) document.querySelectorAll('.js-partner-wrap').forEach(s => { s.hidden = true; });
 document.getElementById('addr').textContent = CONFIG.address; // stays empty (hidden) until you add one
 document.getElementById('yr').textContent = new Date().getFullYear();
 
