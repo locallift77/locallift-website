@@ -141,6 +141,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
    <label><input type="checkbox" id="autoRenew"> <span id="renewText">I agree to pay the monthly fee shown above, starting now with my first month, and I understand my plan renews automatically each month until I cancel.</span></label>
    <label><input type="checkbox" id="esign"> <span>I agree to sign electronically and to receive the agreement and notices by email. My typed name below is my legal signature.</span></label>
    <label><input type="checkbox" id="authority"> <span>I am authorized to sign this agreement for the business named above.</span></label>
+   <label><input type="checkbox" id="ownWork"> <span>I understand Synchronicity Solutions provides software and support only. My business alone does and is responsible for the work we do for our customers, our employees, partners and subcontractors, and our reviews, and Synchronicity Solutions does not promise any number of leads, bookings or sales.</span></label>
   </div>
   <div class="sigbox">
    <div><label for="signature">Type your full name to sign</label><input type="text" id="signature" autocomplete="off" maxlength="100"></div>
@@ -300,8 +301,8 @@ $('signature').addEventListener('input', () => { $('sigpreview').textContent = $
 
 $('sign').addEventListener('click', async () => {
   $('err2').textContent = '';
-  const boxes = ['agree', 'autoRenew', 'esign', 'authority'];
-  if (boxes.some(id => !$(id).checked)) { $('err2').textContent = 'Please check all four boxes.'; return; }
+  const boxes = ['agree', 'autoRenew', 'esign', 'authority', 'ownWork'];
+  if (boxes.some(id => !$(id).checked)) { $('err2').textContent = 'Please check all five boxes.'; return; }
   const norm = s => s.toLowerCase().replace(/\s+/g, ' ').trim();
   if (norm($('signature').value) !== norm(data().signerName)) {
     $('err2').textContent = 'Type your full name exactly as entered above: ' + data().signerName.trim(); return;
