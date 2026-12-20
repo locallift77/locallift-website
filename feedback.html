@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How are we doing? · Synchronicity Solutions</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/favicon-synchronicity.png">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050505;--card:#0f0d09;--card2:#16130d;--line:#2e2716;--ink:#f3eee2;--soft:#b3a98f;--gold:#e2b85e;--lime:#f0c75e;--limeink:#1a1205;--red:#ff8a8a;--ok:#7ee2a8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+a{color:var(--lime)}
+.top{border-bottom:1px solid var(--line);padding:12px max(4vw,16px)}
+.top img{height:44px;width:auto;display:block}
+main{max-width:760px;margin:0 auto;padding:28px max(4vw,16px) 60px}
+h1{font:800 italic clamp(28px,5vw,40px)/1.1 "Exo 2",sans-serif;margin:0 0 8px;color:#fff}
+.lead{color:var(--soft);margin:0 0 22px}
+.steps{display:flex;gap:8px;margin:0 0 22px;flex-wrap:wrap}
+.steps span{border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:14px;color:var(--soft)}
+.steps span.on{border-color:var(--lime);color:var(--lime);font-weight:700}
+.steps span.done{color:var(--ok);border-color:#2c5a40}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,26px);margin-bottom:16px}
+.card h2{margin:0 0 6px;font-size:19px}
+.sub{color:var(--soft);margin:0 0 14px;font-size:14.5px}
+.f{margin:0 0 16px}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+label .req{color:var(--lime)}
+input,select,textarea{width:100%;min-height:48px;border-radius:10px;border:1px solid #3d3320;background:#0b0a07;color:var(--ink);padding:11px 12px;font:16px Inter,sans-serif}
+textarea{min-height:110px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:12px;border:2px solid var(--lime);background:var(--lime);color:var(--limeink);font:700 17px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:#fff;border-color:var(--gold)}
+.btn[disabled]{opacity:.45;cursor:wait}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.err{color:var(--red);font-weight:600;margin:12px 0 0}
+.okmsg{color:var(--ok);font-weight:600;margin:12px 0 0}
+.mail{background:#fff;color:#101828;border-radius:12px;padding:16px 18px;margin:0 0 12px;font:15px/1.55 Inter,sans-serif}
+.mail .k{color:#475467;font-size:13px;margin:0 0 4px}
+.mail .s{font-weight:700;margin:0 0 8px}
+.mail .b{white-space:pre-wrap}
+.fact{border-bottom:1px solid var(--line);padding:10px 0}.fact:last-child{border:0}
+.fact .k{color:var(--soft);font-size:14px}.fact .v{white-space:pre-wrap}
+ul.t,ol.t{margin:6px 0 0;padding-left:20px;color:var(--soft)}
+ol.t li{margin:0 0 8px}
+ol.t+.btn{margin-top:10px}
+.hide{display:none}
+.score{display:flex;flex-wrap:wrap;gap:6px}.score label{display:inline-flex;margin:0}.score input{position:absolute;opacity:0;width:1px;height:1px}
+.score span{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border:1px solid #3d3320;border-radius:10px;cursor:pointer;font-weight:700}
+.score input:checked+span{background:var(--lime);color:var(--limeink);border-color:var(--lime)}
+.score input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.yn{display:flex;gap:18px}.yn label{display:flex;gap:8px;align-items:center;font-weight:400}.yn input{width:22px;min-height:22px}
+</style>
+</head>
+<body>
+<header class="top"><a href="index.html"><img src="img/logo-nav.png" alt="Synchronicity Solutions"></a></header>
+<main>
+  <h1 id="title">How are we doing?</h1>
+  <p class="lead" id="lead">Loading…</p>
+  <div id="app"></div>
+</main>
+<script>
+const CONFIG = { api: 'https://script.google.com/macros/s/AKfycbyxy96XJXRfvXE3WrWD5ei_wBE7VhmZlfn1mjmvIdEhE7jopmtkarysCGhL_Yuq1f-d/exec' };
+const C = new URLSearchParams(location.search).get('c') || '';
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m]);
+let D = null;
+
+async function api(body) {
+  const res = await fetch(CONFIG.api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action: 'feedback', c: C }, body)) });
+  return res.json();
+}
+
+function field(f) {
+  const lab = '<label for="f_' + f.k + '">' + esc(f.q) + (f.req ? ' <span class="req">*</span>' : '') + '</label>';
+  if (f.score) return '<fieldset class="f" style="border:0;padding:0;margin:0 0 16px"><legend style="font-weight:600;font-size:15px;margin-bottom:6px">' + esc(f.q) + ' <span class="req" style="color:var(--lime)">*</span></legend><div class="score">' +
+    Array.from({ length: 11 }, (_, i) => '<label><input type="radio" name="f_' + f.k + '" value="' + i + '"><span>' + i + '</span></label>').join('') + '</div></fieldset>';
+  if (f.yesno) return '<fieldset class="f" style="border:0;padding:0;margin:0 0 16px"><legend style="font-weight:600;font-size:15px;margin-bottom:6px">' + esc(f.q) + '</legend><div class="yn">' +
+    '<label><input type="radio" name="f_' + f.k + '" value="yes"> Yes</label><label><input type="radio" name="f_' + f.k + '" value="no" checked> No</label></div></fieldset>';
+  if (f.long) return '<div class="f">' + lab + '<textarea id="f_' + f.k + '"></textarea></div>';
+  return '<div class="f">' + lab + '<input id="f_' + f.k + '" type="text"></div>';
+}
+
+function value(f) {
+  if (f.score || f.yesno) { const x = document.querySelector('input[name="f_' + f.k + '"]:checked'); return x ? x.value : ''; }
+  return $('#f_' + f.k).value;
+}
+
+function draw() {
+  $('#lead').textContent = 'Hi ' + D.first + '. Two minutes, plain answers. We read every one and use it to make ' + D.business + '\'s setup better.';
+  $('#app').innerHTML = '<div class="card">' + D.fields.map(field).join('') +
+    '<div class="row"><button class="btn" id="send">Send my feedback</button></div><p class="err hide" id="err"></p></div>';
+  $('#send').onclick = send;
+}
+
+async function send() {
+  const answers = {};
+  D.fields.forEach(f => { answers[f.k] = value(f); });
+  const b = $('#send'), e = $('#err');
+  if (answers.score === '') { e.textContent = 'Please pick a number from 0 to 10.'; e.classList.remove('hide'); return; }
+  b.disabled = true; e.classList.add('hide');
+  try {
+    const r = await api({ step: 'save', answers });
+    if (!r.ok) throw new Error(r.error);
+    $('#lead').textContent = '';
+    $('#app').innerHTML = '<div class="card"><h2>Thank you!</h2><p class="sub" style="margin:0">We got it. If something isn\'t working, we\'ll be in touch this week. You can also just reply to our email any time.</p></div>';
+  } catch (x) { e.textContent = x.message || 'Something went wrong. Please try again.'; e.classList.remove('hide'); b.disabled = false; }
+}
+
+(async () => {
+  if (!C) { $('#lead').textContent = 'This page needs the personal link from our email. Please open it from there, or just reply to the email.'; return; }
+  try {
+    const r = await api({});
+    if (!r.ok) throw new Error(r.error);
+    D = r; draw();
+  } catch (x) { $('#lead').textContent = x.message || 'Something went wrong. Please try again in a minute.'; }
+})();
+</script>
+</body>
+</html>
