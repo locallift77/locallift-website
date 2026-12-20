@@ -1,6 +1,6 @@
 // Lead Inbox app shell: keeps the app page and icons on the device so it opens fast.
 // Leads are never stored here; they load live from the owner's own Google account.
-var CACHE = 'leadinbox-v1';
+var CACHE = 'leadinbox-v2'; // v2: black and gold
 var SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener('activate', function (e) {
