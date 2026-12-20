@@ -11,6 +11,8 @@
   if (window.__ssCheckup) return; window.__ssCheckup = true;
 
   var st = load() || { sid: rid(), chat: [], ready: false, progress: 0, done: null };
+  // Where they came from (?src=fb-ad on our ad links). Just a short label kept with the chat: no cookies, no tracking pixels.
+  try { var src = (new URLSearchParams(location.search).get('src') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 30); if (src) { st.src = src; save(); } } catch (e) { /* old browser */ }
   var FIRST = 'Hi! I\'m the Synchronicity Solutions assistant (automated). Answer a few questions about your business and we\'ll prepare a free breakdown of your numbers and what we\'d recommend, ready for a call with us. Rough guesses are fine, and you can skip anything.\n\nTo start: what kind of business do you run, and what\'s the biggest headache right now?';
 
   function rid() { var c = 'abcdefghijklmnopqrstuvwxyz0123456789', s = ''; for (var i = 0; i < 20; i++) s += c[Math.floor(Math.random() * c.length)]; return s; }
@@ -141,7 +143,7 @@
       if (!cb.checked) { err.textContent = 'Please tick the box so we can contact you.'; return; }
       ok.disabled = true; ok.textContent = 'Working out your numbers…';
       post({ action: 'checkup', step: 'finish', sid: st.sid, website: hp.value, chat: [{ from: 'assistant', text: FIRST }].concat(st.chat),
-        contact: { name: name.value.trim(), business: biz.value.trim(), email: email.value.trim(), phone: phone.value.trim(), consent: true } })
+        contact: { name: name.value.trim(), business: biz.value.trim(), email: email.value.trim(), phone: phone.value.trim(), consent: true, src: st.src || '' } })
         .then(function (r) {
           if (!r.ok) { err.textContent = r.error || 'Something went wrong.'; ok.disabled = false; ok.textContent = 'Get my breakdown'; return; }
           st.done = { summary: r.summary || '', booking: r.booking || BOOKING }; st.progress = 100; st.chat = []; save(); drawChat(); // the chat is now in our records: this browser keeps only the thank-you
