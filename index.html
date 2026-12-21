@@ -61,7 +61,20 @@ nav .links{display:flex;gap:20px;margin-left:auto;flex-wrap:wrap;align-items:cen
 nav .links a{text-decoration:none;font-weight:500;color:var(--soft)}
 nav .links a:hover{color:#fff}
 nav .links a.btn{min-height:42px;padding:0 18px;color:var(--limeink)}
-@media(max-width:760px){nav .links a:not(.btn){display:none}}
+nav .menu{display:none}
+@media(max-width:760px){nav .links a:not(.btn){display:none}
+ @media(max-width:430px){nav .logo img{width:132px;height:auto}nav .logo .by{display:none}nav .links a.btn{padding:0 14px}}
+ nav .menu{display:grid;place-items:center;width:44px;height:42px;padding:0;border-radius:12px;border:1px solid var(--line);background:none;color:#fff;order:3}
+ nav .menu i,nav .menu i:before,nav .menu i:after{display:block;width:18px;height:2px;background:currentColor;border-radius:2px;position:relative;content:""}
+ nav .menu i:before{position:absolute;top:-6px}nav .menu i:after{position:absolute;top:6px}
+ nav.open .menu i{background:transparent}nav.open .menu i:before{top:0;transform:rotate(45deg)}nav.open .menu i:after{top:0;transform:rotate(-45deg)}
+ nav .logo{order:1}nav .links{order:2;gap:8px}nav .wrap{gap:10px}
+ nav.open .menu{order:2;margin-left:auto}nav.open .links{order:3}
+ nav.open .links{width:100%;flex-direction:column;align-items:stretch;gap:2px;padding:6px 0 14px}
+ nav.open .links a:not(.btn){display:block;padding:12px 4px;font-size:17px;color:#fff;border-bottom:1px solid var(--line)}
+ nav.open .links a.btn{margin-top:10px;justify-content:center}}
+.totop{position:fixed;left:18px;bottom:18px;z-index:6;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:rgba(15,13,9,.88);color:#fff;font:inherit;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
+.totop.on{opacity:1;pointer-events:auto}
 
 /* hero with glowing horizon */
 .hero{position:relative;overflow:hidden;background:
@@ -216,8 +229,9 @@ footer img{height:64px;width:auto;margin-bottom:6px}
 
 <nav>
  <div class="wrap">
+  <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Menu"><i></i></button>
   <a class="logo" href="#top"><img src="img/logo-nav.png" alt="Synchronicity Solutions" width="170" height="45"><span class="by">a Thaelor Group<br>brand</span></a>
-  <div class="links">
+  <div class="links" id="navLinks">
    <a href="tour.html">See how it works</a>
    <a href="#what">What you get</a>
    <a href="#receptionist">Receptionist</a>
@@ -624,5 +638,16 @@ calc();
 }
 </script>
 <script src="js/checkup.js" async></script>
+<button class="totop" id="toTop" type="button" tabindex="-1" aria-hidden="true">Back to top</button>
+<script>
+(function () {
+  var nav = document.querySelector('nav'), btn = document.getElementById('menuBtn');
+  btn.onclick = function () { var o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o); btn.setAttribute('aria-label', o ? 'Close menu' : 'Menu'); };
+  nav.querySelectorAll('.links a').forEach(function (a) { a.addEventListener('click', function () { if (nav.classList.contains('open')) btn.onclick(); }); });
+  var t = document.getElementById('toTop'), on = false;
+  window.addEventListener('scroll', function () { var v = window.scrollY > 1200; if (v !== on) { on = v; t.classList.toggle('on', v); t.tabIndex = v ? 0 : -1; t.setAttribute('aria-hidden', !v); } }, { passive: true });
+  t.onclick = function () { window.scrollTo({ top: 0 }); var f = document.querySelector('nav a'); if (f) f.focus({ preventScroll: true }); };
+})();
+</script>
 </body>
 </html>
