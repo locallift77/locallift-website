@@ -29,7 +29,7 @@
 <style>
 :root{color-scheme:dark;
  --bg:#050505;--deep:#000000;--card:#0f0d09;--card2:#16130d;--line:#2e2716;
- --ink:#f3eee2;--soft:#b3a98f;--blue:#e2b85e;--lime:#f0c75e;--limeink:#1a1205;--silver:#e9e4d8}
+ --ink:#f3eee2;--soft:#b3a98f;--blue:#d9d3c4;--lime:#f0c75e;--limeink:#1a1205;--silver:#e9e4d8}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:76px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -45,7 +45,7 @@ h3{font-size:21px;line-height:1.2;font-weight:700}
 p{margin:0 0 1em;max-width:68ch}
 .lead{font-size:clamp(18px,1.6vw,20px);color:var(--soft)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:12px;text-decoration:none;border:2px solid var(--lime);background:var(--lime);color:var(--limeink);cursor:pointer;font:700 17px/1 Inter,system-ui,sans-serif;box-shadow:0 0 24px rgba(240,199,94,.35)}
-.btn.ghost{background:transparent;color:#fff;border-color:var(--blue);box-shadow:0 0 20px rgba(226,184,94,.25)}
+.btn.ghost{background:transparent;color:#fff;border-color:var(--blue);box-shadow:none}
 .btn:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 
 /* nav */
@@ -94,9 +94,12 @@ nav .links a.btn{min-height:42px;padding:0 18px;color:var(--limeink)}
 @media(max-width:480px){.tag{display:none}}
 
 /* tagline strip */
-.strip{background:var(--card);border-block:1px solid var(--line);padding-block:18px}
-.strip .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 42px;font:800 italic clamp(20px,2.4vw,28px)/1.2 "Exo 2",sans-serif;color:#fff}
-.strip span:last-child{color:var(--lime)}
+/* giant type band: the three words as big as the screen allows; gold only on the last one */
+.strip{background:var(--deep);border-block:1px solid var(--line);padding-block:clamp(28px,5vw,64px);overflow:hidden}
+.strip .wrap{display:flex;flex-direction:column;align-items:flex-start;gap:0;font:800 italic clamp(46px,13.5vw,196px)/.86 "Exo 2",sans-serif;letter-spacing:-.035em;padding-inline:4px 10px;text-transform:uppercase;color:var(--silver)}
+.strip span{display:block;white-space:nowrap}
+.strip span:nth-child(2){align-self:center;color:transparent;-webkit-text-stroke:2px rgba(233,228,216,.55);letter-spacing:.01em}
+.strip span:last-child{align-self:flex-end;color:var(--lime);text-shadow:0 0 40px rgba(240,199,94,.25)}
 
 /* problem band */
 .dark{background:linear-gradient(180deg,#0b0a07,#050505)}
