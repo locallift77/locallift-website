@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Synchronicity Solutions · AI automation for small businesses">
 <meta name="twitter:image" content="https://synchronicitysolutions.co/img/og-synchronicity.jpg">
-<meta name="claude:search" content="Marketing website for Synchronicity Solutions LeadFlow by Synchronicity Solutions, a monthly service for small local service businesses that answers missed calls with an AI receptionist, answers every inquiry instantly, prices jobs from the owner's price list, collects job details, follows up and alerts the owner when a customer is ready to book. Visitors read how it works, try a revenue calculator, see pricing and FAQs, and request a demo. Dark navy landing page with electric blue and lime green, a glowing horizon and a phone mock-up.">
+<meta name="claude:search" content="Marketing website for Synchronicity Solutions LeadFlow by Synchronicity Solutions, a monthly service for small local service businesses that answers missed calls with an AI receptionist, answers every inquiry instantly, prices jobs from the owner's price list, collects job details, follows up and alerts the owner when a customer is ready to book. Visitors read how it works, try a revenue calculator, see pricing and FAQs, and request a demo. Dark landing page with gold accents that opens with full-screen scenes of the Lead Inbox app as you scroll.">
 <meta name="description" content="Every inquiry answered in seconds. Synchronicity Solutions LeadFlow answers your missed calls, replies to every inquiry, prices each job and tells you who is ready to book, for small local service businesses. Free 15-minute demo, then custom plans from $149/month.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,700;1,800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
@@ -62,36 +62,7 @@ nav .links a:hover{color:#fff}
 nav .links a.btn{min-height:42px;padding:0 18px;color:var(--limeink)}
 @media(max-width:760px){nav .links a:not(.btn){display:none}}
 
-/* hero with glowing horizon */
-.hero{position:relative;overflow:hidden;background:
- radial-gradient(120% 60% at 50% 118%,rgba(226,184,94,.0) 58%,rgba(226,184,94,.55) 60.5%,rgba(60,42,10,.9) 62%,#050403 75%),
- radial-gradient(60% 50% at 80% 30%,rgba(226,184,94,.14),transparent 70%),var(--deep)}
-.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:center}
-@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
-.brand{display:block;width:100%;max-width:620px;margin:0 0 22px -1%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 12%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 12%,#000 86%,transparent);mask-composite:intersect}
-.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 14px}
 .small{font-size:14px;color:var(--soft)}
-.stage{position:relative;display:grid;place-items:center;padding:20px 0 40px}
-.pin{position:absolute;width:18px;height:24px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:3px solid var(--blue);box-shadow:0 0 14px var(--blue)}
-.pin.p1{left:6%;bottom:14%}.pin.p2{right:4%;top:22%}.pin.p3{right:14%;bottom:6%;border-color:var(--lime);box-shadow:0 0 14px var(--lime)}
-.phone{position:relative;width:min(320px,80vw);aspect-ratio:9/17;border-radius:44px;background:linear-gradient(160deg,#3a362e,#1a1814);padding:11px;box-shadow:0 0 0 2px rgba(226,184,94,.5),0 0 50px rgba(226,184,94,.35)}
-.screen{height:100%;border-radius:34px;background:#080705;overflow:hidden;display:flex;flex-direction:column}
-.notch{width:38%;height:22px;border-radius:0 0 14px 14px;background:#1a1814;margin:0 auto}
-.app{padding:14px 13px 0;display:flex;flex-direction:column;gap:10px;font-size:13.5px;line-height:1.35}
-.apphead{display:flex;justify-content:space-between;font-weight:700;font-size:14px}
-.msg{background:var(--card2);border-radius:14px;padding:10px 12px;border:1px solid var(--line)}
-.msg b{display:block;font-size:13px}
-.msg .t{color:var(--soft);font-size:13px}
-.msg.out{background:linear-gradient(135deg,#d9a94a,#f0c75e);color:#1a1205;border-color:transparent;margin-left:18px}
-.msg.out .t{color:#3a2a08}
-.msg.hot{background:var(--lime);color:var(--limeink);border-color:transparent;box-shadow:0 0 22px rgba(240,199,94,.45)}
-.msg.hot .t{color:#3a2a08}
-.pop{opacity:0;transform:translateY(10px);animation:pop .5s ease forwards}
-.pop:nth-child(2){animation-delay:.4s}.pop:nth-child(3){animation-delay:1.3s}.pop:nth-child(4){animation-delay:2.2s}.pop:nth-child(5){animation-delay:3.1s}.pop:nth-child(6){animation-delay:4s}
-@keyframes pop{to{opacity:1;transform:none}}
-.tag{position:absolute;background:#fff;color:#050505;font-weight:700;font-size:14px;padding:8px 12px;border-radius:10px}
-.tag.a{left:0;top:2%}.tag.b{right:0;bottom:3%;background:var(--lime);color:var(--limeink)}
-@media(max-width:480px){.tag{display:none}}
 
 /* tagline strip */
 /* giant type band: the three words as big as the screen allows; gold only on the last one */
@@ -209,6 +180,8 @@ footer img{height:64px;width:auto;margin-bottom:6px}
 </style>
 <script src="/js/status.js" defer></script>
 <script src="/js/reviews.js" defer></script>
+<link rel="stylesheet" href="css/cinema.css">
+<script src="js/cinema.js" defer></script>
 </head>
 <body>
 
@@ -229,37 +202,77 @@ footer img{height:64px;width:auto;margin-bottom:6px}
  </div>
 </nav>
 
-<header class="band hero" id="top">
- <div class="wrap">
-  <div>
-   <img class="brand" src="img/logo-color.jpg" alt="Synchronicity Solutions: Automate. Optimize. Grow." width="1245" height="318">
-   <h1>Your calls answered. Every inquiry replied to. Every job priced. Even at 9pm on a Saturday.</h1>
-   <p class="lead">Synchronicity Solutions is the front office a small business can't afford to hire. An AI receptionist answers the calls you miss. Every inquiry gets a reply in seconds. Quiet customers get followed up. Each job is priced from your own price list, and customers can book a time online. You just do the work.</p>
-   <div class="ctas">
-    <a class="btn js-try" href="#contact">Try it as a customer</a>
-    <a class="btn ghost js-demo" href="#contact">Book a 15-minute demo</a>
+<header class="cx" id="top">
+ <section class="cx-scene cx-hero" style="--h:230vh" aria-labelledby="cx1">
+  <div class="cx-stage">
+   <div class="cx-glow" style="--gy:85%"></div>
+   <div class="cx-copy">
+    <span class="cx-tag">For local service businesses</span>
+    <h1 id="cx1">Every customer,<br><em>answered.</em></h1>
+    <p class="cx-sub">Your calls answered. Every inquiry replied to in seconds. Every job priced. Even at 9pm on a Saturday, so you can get back to the work.</p>
+    <div class="cx-ctas">
+     <a class="btn js-try" href="#contact">Try it as a customer</a>
+     <a class="btn ghost js-demo" href="#contact">Book a 15-minute demo</a>
+    </div>
+    <p class="small">For cleaners, painters, landscapers, handymen, plumbers, roofers, deck builders and any business that quotes before it books · Free 15-minute demo · custom plans from $149/month · month to month · set up within days</p>
    </div>
-   <p class="small">For cleaners, painters, landscapers, handymen, plumbers, roofers, deck builders and any business that quotes before it books · Free 15-minute demo · custom plans from $149/month · month to month · set up within days</p>
+   <div class="cx-screen"><div class="cx-shot"><img src="img/cinema/desktop.jpg" width="1600" height="822" alt="The Lead Inbox on a computer: people to call, booked jobs, a monthly goal ring, money coming in and the next 7 days"></div></div>
   </div>
-  <div class="stage" aria-label="Phone showing Synchronicity Solutions handling a new inquiry and pricing the job">
-   <i class="pin p1"></i><i class="pin p2"></i><i class="pin p3"></i>
-   <div class="phone">
-    <div class="screen">
-     <div class="notch"></div>
-     <div class="app">
-      <div class="apphead"><span>Inbox</span><span>9:14 PM</span></div>
-      <div class="msg pop"><b>New inquiry · Jenna P.</b><span class="t">"Can you extend our deck? About 12 by 16, composite, 4 steps."</span></div>
-      <div class="msg out pop"><b>Auto-reply sent · 4 sec</b><span class="t">Thanks Jenna! A few quick questions about the job →</span></div>
-      <div class="msg pop"><b>🤖 Job priced from your price list</b><span class="t">192 sq ft · composite · 4 steps · $9,625 · ready to send</span></div>
-      <div class="msg hot pop"><b>READY TO BOOK: Jenna P.</b><span class="t">Call now: (555) 010-4471</span></div>
-      <div class="msg pop"><b>7:00 AM summary</b><span class="t">3 new leads · 2 being followed up · 1 to call today</span></div>
-     </div>
+ </section>
+
+ <section class="cx-scene" style="--h:210vh" aria-labelledby="cx2">
+  <div class="cx-stage">
+   <div class="cx-glow" style="--gx:72%;--gy:55%"></div>
+   <div class="cx-word" aria-hidden="true">CALLS CALLS</div>
+   <div class="cx-split">
+    <div class="cx-copy">
+     <span class="cx-tag">Missed calls</span>
+     <h2 id="cx2">A missed call<br>isn't a <em>lost job.</em></h2>
+     <p class="cx-sub">When you can't pick up, the Receptionist answers in your business name. The details land on your list, ready for you to call back.</p>
+    </div>
+    <div class="cx-art">
+     <div class="cx-phone cx-rise"><img src="img/cinema/phone-list.jpg" width="520" height="1125" loading="lazy" alt="The Lead Inbox on a phone: Call these people, with a missed call marked Overdue at the top"></div>
+     <div class="cx-chip cx-c1" aria-hidden="true">Missed call · <b>answered</b></div>
+     <div class="cx-chip cx-c2" aria-hidden="true"><b>3</b> people to call</div>
+     <p class="cx-note cx-c3">Example data</p>
     </div>
    </div>
-   <div class="tag a">You were asleep</div>
-   <div class="tag b">She was answered</div>
   </div>
- </div>
+ </section>
+
+ <section class="cx-scene" style="--h:210vh" aria-labelledby="cx3">
+  <div class="cx-stage">
+   <div class="cx-glow" style="--gx:30%;--gy:50%"></div>
+   <div class="cx-word" aria-hidden="true">LEADS LEADS</div>
+   <div class="cx-split rev">
+    <div class="cx-art">
+     <div class="cx-fan">
+      <div class="cx-phone a"><img src="img/cinema/phone-lead.jpg" width="520" height="1125" loading="lazy" alt="A lead on a phone: Sofia is ready to book, with Call, Text and Email buttons"></div>
+      <div class="cx-phone b"><img src="img/cinema/phone-call.jpg" width="520" height="1125" loading="lazy" alt="After a call: How did the call with Sofia go? Booked the job, Talked, Left a voicemail, No answer"></div>
+     </div>
+    </div>
+    <div class="cx-copy">
+     <span class="cx-tag">Know who to call first</span>
+     <h2 id="cx3">One list.<br><em>One tap.</em></h2>
+     <p class="cx-sub">The people ready to book sit at the top. After each call, one tap says how it went, and the follow-ups take care of the rest.</p>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="cx-scene" style="--h:210vh" aria-labelledby="cx4">
+  <div class="cx-stage">
+   <div class="cx-glow" style="--gy:65%"></div>
+   <div class="cx-word" aria-hidden="true">GROWTH GROWTH</div>
+   <div class="cx-dash">
+    <span class="cx-tag">Your month at a glance</span>
+    <h2 id="cx4">Watch the month <em>add up.</em></h2>
+    <p class="cx-sub">Your goal, the money coming in and the week's booked jobs, all on one screen. Your customers stay in your own Google account.</p>
+    <div class="cx-board"><div class="cx-shot"><img src="img/cinema/dashboard.jpg" width="1600" height="468" loading="lazy" alt="The dashboard: people to call, new leads, booked jobs, earned this month, a monthly goal ring, a money chart and the next 7 days"></div></div>
+    <p class="cx-note">Example data</p>
+   </div>
+  </div>
+ </section>
 </header>
 
 <div class="strip"><div class="wrap"><span>Automate.</span><span>Optimize.</span><span>Grow.</span></div></div>
