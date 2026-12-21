@@ -20,6 +20,7 @@ p,li{color:var(--soft)}a{color:#f0c75e}b{color:var(--ink)}
 .toc li{break-inside:avoid}
 .foot{margin-top:48px;font-size:14px;border-top:1px solid #3d3320;padding-top:16px}
 @media(max-width:560px){.toc{columns:1}h1{font-size:32px}}
+@media print{html,body{background:#fff!important;color:#000!important}*{color:#000!important;background:transparent!important;box-shadow:none!important;text-shadow:none!important}nav,.btn,button,#chatBtn,.skip,.cta{display:none!important}a{text-decoration:underline}a[href^="http"]:after{content:" (" attr(href) ")";font-size:90%}h2,h3{break-after:avoid}p,li{orphans:3;widows:3}}
 </style>
 </head>
 <body>
