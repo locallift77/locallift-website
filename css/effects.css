@@ -1,0 +1,37 @@
+/* Small finishing effects in our colors (home page). Light CSS only, no libraries.
+   People who turn on "reduce motion" get the same look standing still. */
+@property --fx-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+
+/* 1. A slow gold shine across the headline's gold word */
+.cx h1 em, .cx h2 em {
+  background: linear-gradient(100deg, #f0c75e 0%, #f0c75e 38%, #fff4d1 48%, #f0c75e 58%, #f0c75e 100%);
+  background-size: 250% 100%; background-position: 100% 0;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: #f0c75e;
+  text-shadow: none; filter: drop-shadow(0 0 28px rgba(240,199,94,.35));
+  animation: fx-shine 6s ease-in-out 1.2s infinite;
+}
+@keyframes fx-shine { 0% { background-position: 100% 0; } 45%, 100% { background-position: 0% 0; } }
+
+/* 2. "Book a demo" buttons: a soft gold light travels around the edge */
+.btn.js-demo:not(.ghost) {
+  border: 2px solid transparent;
+  background: linear-gradient(#f0c75e, #f0c75e) padding-box,
+    conic-gradient(from var(--fx-a), #c9a24a 0deg, #fff4d1 40deg, #c9a24a 90deg, #8a6d2a 200deg, #c9a24a 360deg) border-box;
+  animation: fx-spin 4s linear infinite, fx-breathe 4s ease-in-out infinite;
+}
+@keyframes fx-spin { to { --fx-a: 360deg; } }
+@keyframes fx-breathe { 0%, 100% { box-shadow: 0 0 18px rgba(240,199,94,.25); } 50% { box-shadow: 0 0 34px rgba(240,199,94,.45); } }
+
+/* 3. The "Start here" pricing card: a gentle gold glow drifting behind it */
+.plan.main { position: relative; isolation: isolate; overflow: hidden; border-color: rgba(240,199,94,.35); }
+.plan.main::before {
+  content: ""; position: absolute; z-index: -1; inset: -40%;
+  background: radial-gradient(closest-side, rgba(240,199,94,.16), rgba(240,199,94,0) 70%);
+  animation: fx-drift 14s ease-in-out infinite alternate; pointer-events: none;
+}
+@keyframes fx-drift { 0% { transform: translate(-18%, -12%); } 100% { transform: translate(18%, 14%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cx h1 em, .cx h2 em, .btn.js-demo:not(.ghost), .plan.main::before { animation: none; }
+  .cx h1 em, .cx h2 em { background-position: 50% 0; }
+}
