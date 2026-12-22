@@ -1,0 +1,25 @@
+# Synchronicity Solutions
+
+> Synchronicity Solutions (part of Thaelor Group) sets up LeadFlow, a monthly service for small local service businesses (1 to 30 people) that quote before they book: cleaning, painting, landscaping, handyman, plumbing, roofing, decks and remodeling. It answers missed calls with an automated phone receptionist, replies to every inquiry in seconds, follows up, prices each job from the owner's own price list, and shows the owner who is ready to book.
+
+What it does:
+- Receptionist: answers missed and after-hours calls in the business's name, takes the caller's details and books a call-back inside the owner's hours.
+- Instant replies and follow-ups to every inquiry from the quote form (on the website, Facebook, Google Business Profile or a text link), sent from the business's own email.
+- Lead Inbox app (phone and computer): who to call, booked jobs and money coming in.
+- Quote Builder: prices each job from the owner's price list (labor, materials, add-ons, discounts), shows the owner their profit, and lets them change the quote on site.
+- Online booking with text reminders, invoices, review requests, weekly posts and ads the owner approves.
+
+Pricing: a free 15-minute demo first. Custom plans from $149/month (the Receptionist on its own); each added part raises the price. Month to month, cancel by email with 10 days' notice. The price is sent in writing before anything is charged.
+
+Customer data stays in each business's own Google account.
+
+## Pages
+- [Home](https://synchronicitysolutions.co/): what it does, pricing and common questions
+- [See how it works](https://synchronicitysolutions.co/tour.html): a walk-through of the system
+- [Try it as a customer](https://synchronicitysolutions.co/demo/): a live demo
+- [Free Business Check-Up](https://synchronicitysolutions.co/check-up.html): a 5-minute chat that estimates what missed calls and slow replies cost a business
+- [One-page overview](https://synchronicitysolutions.co/one-pager.html)
+- [Book a free 15-minute demo](https://calendly.com/thaelorgroup/15min)
+- [Privacy](https://synchronicitysolutions.co/privacy.html), [Terms](https://synchronicitysolutions.co/terms.html), [Refunds and cancellations](https://synchronicitysolutions.co/refunds.html)
+
+Contact: marquanhelms@synchronicitysolutions.co
