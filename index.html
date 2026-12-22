@@ -590,6 +590,7 @@ document.getElementById('cform').addEventListener('submit', async e => {
   const f = e.target, err = document.getElementById('c-err'), btn = document.getElementById('c-btn');
   const d = Object.fromEntries(new FormData(f).entries());
   err.textContent = '';
+  if (window.SS_FROM) d.message = (d.message ? d.message + '\n\n' : '') + 'Came from: ' + window.SS_FROM; // our own campaign link (js/extras.js)
   if (!d.name.trim()) { err.textContent = 'Please enter your name.'; return; }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim()) && d.phone.replace(/\D/g, '').length < 10) {
     err.textContent = 'Please enter your email (or a phone number) so we can reach you.'; return;
@@ -711,5 +712,6 @@ calc();
   t.onclick = function () { window.scrollTo({ top: 0 }); var f = document.querySelector('nav a'); if (f) f.focus({ preventScroll: true }); };
 })();
 </script>
+<script src="js/extras.js"></script>
 </body>
 </html>
