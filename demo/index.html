@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://script.google.com https://*.googleusercontent.com https://calendly.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://script.google.com https://calendly.com https://checkout.stripe.com https://buy.stripe.com; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://script.google.com https://*.googleusercontent.com https://calendly.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://script.google.com https://calendly.com https://checkout.stripe.com https://buy.stripe.com; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Try LeadFlow as a customer · Synchronicity Solutions</title>
@@ -30,6 +30,7 @@ ol li{margin:4px 0}
 .note{font-size:14px;color:var(--soft);border-left:3px solid var(--gold);padding:6px 12px;margin:0 0 20px}
 .frame{background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
 iframe{display:block;width:100%;height:900px;border:0}
+.gate{padding:40px 24px;text-align:center;background:#0f0d09;color:#f3eee2;min-height:260px}.gate p{margin:0 auto 18px;max-width:440px;line-height:1.55;color:#f3eee2}.gate .btn{border:0;cursor:pointer;font:inherit}
 .alt{font-size:14px;color:var(--soft);text-align:center;margin:12px 0 0}
 .alt a{color:var(--gold)}
 .next{margin-top:34px;text-align:center}
@@ -54,7 +55,10 @@ footer a{color:var(--soft)}
   <li>Answer its quick questions. The business owner would now get a "ready to book" alert.</li>
  </ol>
  <p class="note"><strong>Brightside Home Cleaning is a made-up demo business.</strong> Nobody will call you, and your details are only used to send you the demo emails.</p>
- <div class="frame"><iframe id="form" title="Brightside Home Cleaning demo quote form" loading="eager"></iframe></div>
+ <div class="frame" id="frame"><div class="gate" id="gate">
+  <p><b>The demo form is hosted by Google.</b> It loads only when you tap the button, so nothing from Google runs on this page before then.</p>
+  <button type="button" class="btn" id="load">Show the demo form</button>
+ </div></div>
  <p class="alt">Form not showing? <a id="open" href="#" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
  <div class="next">
   <p>Like what you saw? It can work like this for your business.</p>
@@ -66,7 +70,11 @@ footer a{color:var(--soft)}
 <script>
 // The demo LeadFlow web app (Leadflow DEMO sheet). Change it here if you redeploy with a new link.
 const FORM_URL = 'https://script.google.com/macros/s/AKfycbyOqTSxxpg_knAxvxHsFAB2YiW3OL3iZ-7WNn8Ear1nZJHqyZMLsZygqW6S5msKqoTC/exec';
-document.getElementById('form').src = FORM_URL;
+document.getElementById('load').onclick = function () {
+  const f = document.createElement('iframe');
+  f.id = 'form'; f.title = 'Brightside Home Cleaning demo quote form'; f.src = FORM_URL;
+  const box = document.getElementById('frame'); box.innerHTML = ''; box.appendChild(f); f.focus();
+};
 document.getElementById('open').href = FORM_URL;
 </script>
 </body>
