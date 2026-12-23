@@ -84,7 +84,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
  <h2>Signup starts with a free demo</h2>
  <p class="sub">There is no free trial. First we show you the whole system working for a business like yours on a free 15-minute call, and you can try the live demo yourself. Then we build your Custom plan and email you your price in writing with a personal signup link.</p>
  <p style="margin:16px 0 0;display:flex;gap:10px;flex-wrap:wrap"><a class="btn js-demo" href="#">Book my free demo</a> <a class="btn ghost" href="demo/">Try the live demo</a></p>
- <p class="custom" style="margin-top:16px">Custom plans start at <b>$149/month</b> for the AI Receptionist alone, and each part you add raises the price. Month to month, cancel with 10 days' notice. Already have a Plan Confirmation email? Use the signup link in it.</p>
+ <p class="custom" style="margin-top:16px">Custom plans start at <b>$199/month</b> for the Lead Inbox app and the AI Receptionist, and each part you add raises the price. Month to month, cancel with 10 days' notice. Already have a Plan Confirmation email? Use the signup link in it.</p>
  <p class="err" id="err0" role="alert"></p>
 </section>
 
@@ -207,6 +207,7 @@ async function loadOffer() {
     }
     $('oPlan').textContent = o.plan + ' plan';
     $('oPrice').textContent = money(o.price);
+    if (o.once) { const n = document.createElement('div'); n.className = 'small'; n.textContent = 'Plus ' + money(o.once) + ' once, for your website build, paid with your first month. You buy and own your domain name.'; $('oPrice').parentNode.after(n); }
     const li = [];
     String(o.includes || '').split(/\n|;|•|,/).map(x => x.trim()).filter(Boolean).forEach(x => li.push(x.charAt(0).toUpperCase() + x.slice(1)));
     if (o.minutes) li.push(o.minutes + ' Receptionist call minutes a month (extra minutes ' + money(o.extraMinute) + ' each, only after we email you)');
