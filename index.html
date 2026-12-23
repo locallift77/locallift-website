@@ -156,6 +156,7 @@ label.pb-row:hover{background:rgba(240,199,94,.06)}
 label.pb-row input{accent-color:#f0c75e;width:18px;height:18px;margin:2px 10px 0 0;flex:none}
 label.pb-row span{flex:1}
 label.pb-row input:focus-visible{outline:2px solid #f0c75e;outline-offset:2px}
+.pb-g{margin:12px 0 2px;font-size:.85rem;font-weight:600;color:#f0c75e}
 .pb-note{font-size:.8rem;color:#b3a98f;margin:8px 0 0}
 .pb-from{font-style:normal;font-size:.45em;color:#b3a98f;margin-right:6px;vertical-align:middle}
 ul.ticks{padding:0;list-style:none;margin:18px 0 0}
@@ -740,24 +741,26 @@ calc();
 /* Plan builder: prices match HQ's Price list tab. Every plan starts at $199 (Lead Inbox app $50 + AI Receptionist $149). */
 (function () {
   var START = 199, ADD = [
-    ['Instant replies and follow-ups', 'every quote request answered in seconds', 99],
-    ['Crew', 'job board, time clock and shift schedule', 60],
-    ['Money', 'money in, expenses, profit and loss', 29],
-    ['Online booking', 'customers pick a time, with text reminders', 49],
-    ['Quote Builder and invoices', 'price jobs from your own price list', 39],
+    ['Receptionist add-ons'],
     ['Missed-call texts', 'a text to you and the caller for every missed call', 39],
-    ['Website chat', 'answers website visitors for you', 39],
-    ['Synchronicity Solutions AI', 'prices a job from the customer\'s first message', 49],
-    ['Review requests', 'a Google review request after every job', 49],
-    ['Weekly posts and re-booking emails', 'social posts written for you', 59],
-    ['Blog articles and video scripts', 'help you show up on Google', 79],
-    ['Ads written for you', 'ad spend stays on your own card', 149],
-    ['Website calendar', 'holiday hours, specials and events on your site', 19],
+    ['Online booking', 'customers pick an open time on your calendar, with text reminders', 49],
+    ['Extra call minutes', 'each 100 minutes a month, past the 100 included', 30],
+    ['Leads and jobs'],
+    ['Instant replies and follow-ups', 'every quote request answered in seconds, then followed up', 99],
+    ['Quotes and invoices', 'Quote Builder, invoices and AI pricing from the customer\'s first message', 88],
+    ['Your team and money'],
+    ['Crew and money', 'job board, time clock, shift schedule, expenses, profit and loss', 89],
+    ['Your website'],
+    ['Website tools', 'website chat and the website calendar (holiday hours, specials, events)', 58],
     ['Extra location or form', 'each one', 39],
-    ['Extra call minutes', 'each 100 minutes a month', 30]
+    ['Marketing'],
+    ['Reviews and social', 'Google review requests, weekly posts and re-booking emails', 108],
+    ['Blog articles and video scripts', 'help you show up on Google', 79],
+    ['Ads written for you', 'ad spend stays on your own card', 149]
   ];
   var list = document.getElementById('pbList'); if (!list) return;
   ADD.forEach(function (a, i) {
+    if (a.length === 1) { var h = document.createElement('p'); h.className = 'pb-g'; h.textContent = a[0]; list.appendChild(h); return; }
     var l = document.createElement('label'); l.className = 'pb-row';
     l.innerHTML = '<input type="checkbox" data-p="' + a[2] + '" id="pb' + i + '"><span><b style="color:#f3eee2;font-weight:600">' + a[0] + '</b>: ' + a[1] + '</span><b>+$' + a[2] + '</b>';
     list.appendChild(l);
