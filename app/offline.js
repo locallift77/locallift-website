@@ -148,12 +148,12 @@
   function bar(force) {
     var b = el('offBar'); if (!b) return;
     var snap = json('snap'), q = queue().length, h = '';
-    if (q && !PRIV && navigator.onLine) h = '<div><b>' + q + ' change' + (q > 1 ? 's' : '') + ' made offline</b><br><span class="muted">Enter your PIN to send ' + (q > 1 ? 'them' : 'it') + '.</span></div><input id="offBarPin" class="opin" type="password" inputmode="numeric" maxlength="8" placeholder="PIN" aria-label="PIN"><button class="btn" id="offBarGo">Send</button>';
+    if (q && !PRIV && navigator.onLine) h = '<div><b>' + q + ' change' + (q > 1 ? 's' : '') + ' made offline</b><br><span class="muted">Enter your password (or PIN) to send ' + (q > 1 ? 'them' : 'it') + '.</span></div><input id="offBarPin" class="opin" type="password" autocomplete="current-password" maxlength="128" placeholder="Password or PIN" aria-label="Password or PIN"><button class="btn" id="offBarGo">Send</button>';
     else if (snap && (force || !navigator.onLine) && el('off').classList.contains('hide')) h = '<div><b>📴 No connection?</b><br><span class="muted">Your leads from ' + esc(ago(snap.at)) + ' are on this device.</span></div><button class="btn" id="offBarOpen">Open offline</button>';
     b.innerHTML = h; b.classList.toggle('hide', !h);
     if (el('offBarOpen')) el('offBarOpen').onclick = openOffline;
     if (el('offBarGo')) el('offBarGo').onclick = function () {
-      var p = el('offBarPin').value.replace(/\D/g, '');
+      var p = el('offBarPin').value; // a password or an older PIN, exactly as typed
       tryPin(p).then(function () { flush(); }, function (er) { el('offBarPin').value = ''; alert(er.message); });
     };
   }
@@ -163,12 +163,12 @@
   function tryPin(pin) {
     var keys = json('keys');
     if (!keys) return Promise.reject(new Error('Offline mode isn\'t on for this device.'));
-    if (String(pin).length < 4) return Promise.reject(new Error('Enter your PIN.'));
+    if (String(pin).length < 4) return Promise.reject(new Error('Enter your password (or PIN).'));
     return pinBits(pin).then(function (bits) { return unlock(bits, keys); }).then(function (p) { PRIV = p; put('tries', null); }, function () {
       var n = (Number(get('tries')) || 0) + 1;
-      if (n >= MAX_TRIES) { wipe(); throw new Error('Too many wrong PINs. The offline copy on this device was deleted. Your leads are safe in your lead sheet.'); }
+      if (n >= MAX_TRIES) { wipe(); throw new Error('Too many wrong tries. The offline copy on this device was deleted. Your leads are safe in your lead sheet.'); }
       put('tries', String(n));
-      throw new Error('That PIN isn\'t right. ' + (MAX_TRIES - n) + ' tries left before the offline copy is deleted.');
+      throw new Error('That isn\'t right. ' + (MAX_TRIES - n) + ' tries left before the offline copy is deleted.');
     });
   }
   function loadCopy() {
@@ -234,12 +234,12 @@
     if (PRIV && SNAP) { S.view = 'list'; render(); return; }
     var snap = json('snap');
     o.innerHTML = '<div class="ocenter"><div class="ocard"><div style="font-size:40px">📴</div><h1>' + esc(snap && snap.who ? 'Hi ' + snap.who : 'Offline') + '</h1>' +
-      '<p class="muted">Your leads from ' + esc(snap ? ago(snap.at) : '') + '. Enter your PIN to open them.</p>' +
-      '<input id="oPin" class="opin big" type="password" inputmode="numeric" maxlength="8" placeholder="••••" aria-label="PIN"><div class="oerr" id="oErr"></div>' +
+      '<p class="muted">Your leads from ' + esc(snap ? ago(snap.at) : '') + '. Enter your password (or PIN) to open them.</p>' +
+      '<input id="oPin" class="opin big" type="password" autocomplete="current-password" maxlength="128" placeholder="Password or PIN" aria-label="Password or PIN"><div class="oerr" id="oErr"></div>' +
       '<button class="btn wide" id="oGo">Open</button><button class="obtn wide" id="oLive">Back to the live inbox</button></div></div>';
     var go = function () {
       var b = el('oGo'); b.disabled = true; b.textContent = 'Opening…';
-      tryPin(el('oPin').value.replace(/\D/g, '')).then(loadCopy).then(function () { render(); window.scrollTo(0, 0); }, function (er) {
+      tryPin(el('oPin').value).then(loadCopy).then(function () { render(); window.scrollTo(0, 0); }, function (er) {
         b.disabled = false; b.textContent = 'Open'; el('oPin').value = ''; el('oErr').textContent = er.message;
         if (!json('snap')) setTimeout(close, 2500);
       });
@@ -415,7 +415,7 @@
         '.orow{display:flex;justify-content:space-between;gap:12px;padding:4px 0;font-size:15px}.orow span{color:#a89f8c}.orow b{text-align:right}' +
         '.oqrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 0}.oqrow .oin{margin:2px 0}.oqty{max-width:90px;text-align:right}.oqrow input[type=checkbox]{width:22px;height:22px}' +
         '.ofab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));border:0;border-radius:99px;padding:14px 20px;font:inherit;font-weight:700;background:var(--oacc);color:#111}' +
-        '.wide{width:100%;display:block;margin:6px 0}.oerr{color:#dc2626;min-height:20px;font-size:14px}.opin{font:inherit;padding:9px;border-radius:10px;border:1px solid var(--oline);width:90px;background:var(--obg);color:inherit}.opin.big{width:100%;font-size:24px;text-align:center;letter-spacing:.3em;margin:10px 0}' +
+        '.wide{width:100%;display:block;margin:6px 0}.oerr{color:#dc2626;min-height:20px;font-size:14px}.opin{font:inherit;padding:9px;border-radius:10px;border:1px solid var(--oline);width:150px;background:var(--obg);color:inherit}.opin.big{width:100%;font-size:20px;text-align:center;letter-spacing:.08em;margin:10px 0}' +
         '.ocenter{min-height:100%;display:grid;place-items:center;padding:24px}.ocard{background:var(--ocard);border:1px solid var(--oline);border-radius:22px;padding:26px 22px;max-width:400px;width:100%;text-align:center}.ocard h1{font-size:22px;margin:8px 0 4px}' +
         '.oflash{background:#dcfce7;color:#14532d;padding:8px 14px;font-size:14.5px}' +
         '#offBar{display:flex;gap:10px;align-items:center;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;background:#fef3c7;color:#111;font-size:14.5px}#offBar div{flex:1;line-height:1.3}#offBar .muted{color:#555!important}';
