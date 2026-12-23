@@ -207,6 +207,7 @@ async function loadOffer() {
     }
     $('oPlan').textContent = o.plan + ' plan';
     $('oPrice').textContent = money(o.price);
+    if (o.once) { const n = document.createElement('div'); n.className = 'small'; n.textContent = 'Plus ' + money(o.once) + ' once, for your website build, paid with your first month. You buy and own your domain name.'; $('oPrice').parentNode.after(n); }
     const li = [];
     String(o.includes || '').split(/\n|;|•|,/).map(x => x.trim()).filter(Boolean).forEach(x => li.push(x.charAt(0).toUpperCase() + x.slice(1)));
     if (o.minutes) li.push(o.minutes + ' Receptionist call minutes a month (extra minutes ' + money(o.extraMinute) + ' each, only after we email you)');
