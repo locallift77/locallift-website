@@ -521,6 +521,7 @@ footer img{height:64px;width:auto;margin-bottom:6px}
      <p class="pb-h">Add what you need</p>
      <div id="pbList"></div>
      <div class="pb-row total" aria-live="polite"><span>Your estimate</span><b>$<span id="pbTotal2">199</span>/mo</b></div>
+     <div class="pb-row" id="pbOnce" style="display:none" aria-live="polite"><span>Plus, paid once</span><b>$<span id="pbOnceN">0</span></b></div>
      <p class="pb-note">An estimate. Your exact price comes in writing after your demo. No discounts, no bundles: each part adds its own price.</p>
     </div>
     <ul class="ticks">
@@ -756,17 +757,20 @@ calc();
     ['Marketing'],
     ['Reviews and social', 'Google review requests, weekly posts and re-booking emails', 108],
     ['Blog articles and video scripts', 'help you show up on Google', 79],
-    ['Ads written for you', 'ad spend stays on your own card', 149]
+    ['Ads written for you', 'ad spend stays on your own card', 149],
+    ['One-time purchase'],
+    ['Website built for you', 'a fast, mobile-friendly website with your quote form built in. Paid once, yours to keep', 750, 'once']
   ];
   var list = document.getElementById('pbList'); if (!list) return;
   ADD.forEach(function (a, i) {
     if (a.length === 1) { var h = document.createElement('p'); h.className = 'pb-g'; h.textContent = a[0]; list.appendChild(h); return; }
     var l = document.createElement('label'); l.className = 'pb-row';
-    l.innerHTML = '<input type="checkbox" data-p="' + a[2] + '" id="pb' + i + '"><span><b style="color:#f3eee2;font-weight:600">' + a[0] + '</b>: ' + a[1] + '</span><b>+$' + a[2] + '</b>';
+    l.innerHTML = '<input type="checkbox" data-p="' + a[2] + '"' + (a[3] ? ' data-once="1"' : '') + ' id="pb' + i + '"><span><b style="color:#f3eee2;font-weight:600">' + a[0] + '</b>: ' + a[1] + '</span><b>' + (a[3] ? '$' + a[2] + ' once' : '+$' + a[2]) + '</b>';
     list.appendChild(l);
   });
   function sum() {
-    var t = START; list.querySelectorAll('input:checked').forEach(function (c) { t += Number(c.getAttribute('data-p')); });
+    var t = START, once = 0; list.querySelectorAll('input:checked').forEach(function (c) { if (c.getAttribute('data-once')) once += Number(c.getAttribute('data-p')); else t += Number(c.getAttribute('data-p')); });
+    var o = document.getElementById('pbOnce'); o.style.display = once ? '' : 'none'; document.getElementById('pbOnceN').textContent = once;
     document.getElementById('pbTotal').textContent = t; document.getElementById('pbTotal2').textContent = t;
     document.querySelector('.pb-from').style.display = t === START ? '' : 'none';
   }
