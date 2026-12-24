@@ -105,6 +105,7 @@ ol{text-align:left;padding-left:22px}
 
   if (!url) { $('nolink').classList.remove('hide'); return; }
   $('app').classList.remove('hide');
+  store('ss_ours', '1'); // this is one of our own devices: js/traffic.js doesn't count it as a website visitor
   var key = url.split('k=')[1];
 
   // 2. Open it, signed in if this device already has a session.
