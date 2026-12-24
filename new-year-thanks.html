@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://script.google.com https://*.googleusercontent.com https://calendly.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://script.google.com https://calendly.com https://checkout.stripe.com https://buy.stripe.com; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Congratulations, you're entered · Synchronicity Solutions</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/favicon-synchronicity.png">
+<link href="/css/fonts.css" rel="stylesheet">
+<style>
+:root{--bg:#050505;--card:#0f0d09;--line:#2e2716;--ink:#f3eee2;--soft:#b3a98f;--gold:#f0c75e}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 480px at 50% -120px,rgba(240,199,94,.16),transparent 70%) no-repeat var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif}
+main,.top,footer{max-width:1000px;margin:0 auto;padding-inline:22px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:20px}
+.top img{display:block;height:auto;max-width:170px}
+a{color:var(--gold)}
+h1,h2{font-family:"Exo 2",sans-serif;font-style:italic;font-weight:800;color:#fff;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(40px,8vw,76px);line-height:1;margin:0 0 20px}
+h1 em{color:var(--gold)}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.1;margin:0 0 14px}
+h3{font-size:17px;margin:0 0 4px;color:#fff}
+p{margin:0 0 14px}
+.hero{padding-block:clamp(36px,7vw,80px) clamp(32px,5vw,56px)}
+.tag{color:var(--gold);font-weight:700;margin:0 0 14px}
+.lead{font-size:20px;color:var(--soft);max-width:640px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border:0;border-radius:999px;background:var(--gold);color:#1a1205;font:700 17px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}.btn:disabled{opacity:.6;cursor:default}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+section{padding-block:clamp(28px,5vw,48px);border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 44px;margin-top:22px}
+.grid p,li{color:var(--soft)}.grid p{margin:0}
+.steps{padding-left:22px;margin:0}.steps li{padding-left:6px;margin-bottom:12px}.steps b,.fine b{color:var(--ink)}
+.fine{padding-left:20px;margin:0}.fine li{margin-bottom:9px}
+form,.done{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,34px);margin-top:22px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.wide{grid-column:1/-1}
+label{display:block;font-weight:600;margin-bottom:6px}label span{color:var(--soft);font-weight:400}
+input,textarea{width:100%;min-height:48px;padding:12px 14px;border:1px solid #6b5d3c;border-radius:12px;background:#050505;color:var(--ink);font:inherit}
+textarea{min-height:110px;resize:vertical}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;min-height:0}
+.note{font-size:14px;color:var(--soft);margin:12px 0 0}.err{color:#ffb4a2;margin:10px 0 0}.err:empty{display:none}
+.done:focus{outline:0}[hidden]{display:none!important}
+footer{border-top:1px solid var(--line);padding-block:26px 40px;font-size:14px;color:var(--soft)}
+@media(max-width:680px){.grid,form{grid-template-columns:minmax(0,1fr)}.btn{width:100%;justify-content:center}.top .home{font-size:15px}}
+</style>
+<script src="/js/status.js" defer></script>
+</head>
+<body>
+<div class="top"><a href="/"><img src="img/logo-nav.png" alt="Synchronicity Solutions home" width="170" height="45"></a><a class="home" href="/tour.html">See how it works</a></div>
+<main>
+<div class="hero">
+ <p class="tag">The Fresh Start Giveaway</p>
+ <h1 id="h" tabindex="-1" style="outline:0">Congratulations,<br><em>you're entered!</em></h1>
+ <p class="lead">Thank you for signing up for the Fresh Start Giveaway. Your business is on the list for a chance to win one free month of Synchronicity Solutions.</p>
+ <p class="lead"><b style="color:var(--ink)">Winners will be announced February 1st at 12 PM Eastern.</b> We'll email you either way.</p>
+ <p style="color:var(--soft);max-width:640px">You entered a giveaway. You haven't signed up for a plan, and you won't be charged anything.</p>
+</div>
+<section>
+ <h2>What happens next</h2>
+ <ol class="steps">
+  <li><b>Check your email.</b> A confirmation is on its way. If you don't see it in a few minutes, look in your spam folder.</li>
+  <li><b>January 31:</b> entries close. It's one entry per business, so you're all set.</li>
+  <li><b>February 1:</b> we draw two West Michigan businesses at random. Winners get an email at 12 PM Eastern, and we'll email everyone else that day too.</li>
+ </ol>
+</section>
+<section>
+ <h2>While you wait</h2>
+ <p style="color:var(--soft);max-width:640px">See what your customers would see, or take a look at how it all works. Neither one changes your chances in the drawing.</p>
+ <p><a class="btn" href="/demo/">Try the live demo</a></p>
+ <p><a href="/tour.html">See how it works</a></p>
+</section>
+</main>
+<footer>Synchronicity Solutions, a Thaelor Group brand · 840 Jackson St #1004, Grand Haven, MI 49417<br><a href="mailto:marquanhelms@synchronicitysolutions.co">marquanhelms@synchronicitysolutions.co</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></footer>
+<script>document.getElementById('h').focus({ preventScroll: true });</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Synchronicity Solutions
 
-> Synchronicity Solutions (part of Thaelor Group) sets up LeadFlow, a monthly service for small local service businesses (1 to 30 people) that quote before they book: cleaning, painting, landscaping, handyman, plumbing, roofing, decks and remodeling. It answers missed calls with an automated phone receptionist, replies to every inquiry in seconds, follows up, prices each job from the owner's own price list, and shows the owner who is ready to book.
+> Synchronicity Solutions (part of Thaelor Group) sets up LeadFlow, a monthly service for any kind of small local business (about 1 to 30 people) that takes calls, inquiries or bookings. Examples: cleaning, painting, landscaping, handyman, plumbing, roofing, decks and remodeling, salons and barbershops. It answers missed calls with an automated phone receptionist, replies to every inquiry in seconds, follows up, prices each job from the owner's own price list, and shows the owner who is ready to book.
 
 What it does:
 - Receptionist: answers missed and after-hours calls in the business's name, takes the caller's details and books a call-back inside the owner's hours.
