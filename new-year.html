@@ -6,10 +6,10 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>New Year Event: one free month for two businesses · Synchronicity Solutions</title>
-<meta name="description" content="We're giving two local service businesses one month of Synchronicity Solutions free. No card, no obligation. Enter the drawing by January 31.">
+<meta name="description" content="We're giving two West Michigan service businesses one month of Synchronicity Solutions free. No card, no obligation. Enter the drawing by January 31.">
 <link rel="canonical" href="https://synchronicitysolutions.co/new-year.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="One free month for two local businesses">
+<meta property="og:title" content="One free month for two West Michigan businesses">
 <meta property="og:description" content="Calls answered, inquiries replied to, jobs priced and booked. Free for one month. No card, no obligation. Enter the drawing by January 31.">
 <meta property="og:url" content="https://synchronicitysolutions.co/new-year.html">
 <meta property="og:image" content="https://synchronicitysolutions.co/img/og-new-year.jpg">
@@ -61,7 +61,7 @@ footer{border-top:1px solid var(--line);padding-block:26px 40px;font-size:14px;c
 <div class="hero">
  <p class="tag">New Year Event</p>
  <h1>One month free.<br><em>Two businesses.</em></h1>
- <p class="lead">We'll set up our whole system for two local service businesses and run it free for a month. No card and no obligation. If more than two businesses enter, we draw the two at random, so everyone has a fair chance.</p>
+ <p class="lead">We'll set up our whole system for two West Michigan service businesses and run it free for a month. No card and no obligation. If more than two businesses enter, we draw the two at random, so everyone has a fair chance.</p>
  <p class="lead" style="font-size:17px"><b style="color:#f3eee2">Enter by Sunday, January 31, 2027.</b> We announce the winners by the end of Monday, February 1.</p>
  <p style="margin-top:26px"><a class="btn" href="#apply" id="topBtn">Enter the drawing</a></p>
 </div>
@@ -94,7 +94,7 @@ footer{border-top:1px solid var(--line);padding-block:26px 40px;font-size:14px;c
  <ul class="fine">
   <li><b>No card needed.</b> Nothing renews or charges you on its own. If you want to stay, we'll agree a plan and price in writing first. Plans start at $199 a month.</li>
   <li><b>What we hope for:</b> your honest feedback each week and on a short call at the end. It's private, it doesn't affect your chance in the drawing, and you don't have to post a review.</li>
-  <li><b>Who can enter:</b> service businesses in the US that quote or book jobs, such as cleaning, landscaping, painting, plumbing, HVAC, roofing, salons and barbershops.</li>
+  <li><b>Who can enter:</b> West Michigan service businesses that quote or book jobs, such as cleaning, landscaping, painting, plumbing, HVAC, roofing, salons and barbershops.</li>
   <li><b>Not included:</b> what you pay an ad platform to run ads, domain names and building a new website.</li>
   <li><b>Text messages:</b> phone carriers have to approve each business first, usually 1 to 3 weeks, so booking texts may start partway through your month.</li>
   <li>The free month is covered by our <a href="terms.html#new-year">Terms of Service</a>.</li>
@@ -105,7 +105,7 @@ footer{border-top:1px solid var(--line);padding-block:26px 40px;font-size:14px;c
  <h2>Drawing rules</h2>
  <ul class="fine">
   <li><b>Free to enter.</b> No purchase or payment is needed, and buying from us doesn't improve your chances.</li>
-  <li><b>Who can enter:</b> service businesses operating in the US, entered by an owner or someone allowed to act for the business who is 18 or older. One entry per business. Our owners, our staff, their households and businesses they own can't win.</li>
+  <li><b>Who can enter:</b> service businesses based in West Michigan (Allegan, Barry, Ionia, Kalamazoo, Kent, Mason, Montcalm, Muskegon, Newaygo, Oceana, Ottawa or Van Buren County), entered by an owner or someone allowed to act for the business who is 18 or older. One entry per business. Our owners, our staff, their households and businesses they own can't win.</li>
   <li><b>When:</b> entries open when this page goes up and close Sunday, January 31, 2027 at 11:59 pm Eastern. Enter with the form on this page.</li>
   <li><b>The draw:</b> on Monday, February 1, 2027 we pick two businesses at random from all eligible entries. Your odds depend on how many businesses enter.</li>
   <li><b>The prize:</b> two prizes, each one month of the service described above, worth about $813 at our regular prices. It can't be swapped for cash or passed to another business. Any taxes on it are the winner's to pay.</li>
@@ -124,7 +124,7 @@ footer{border-top:1px solid var(--line);padding-block:26px 40px;font-size:14px;c
   <div><label for="e">Email</label><input id="e" name="email" type="email" autocomplete="email" required maxlength="200"></div>
   <div><label for="p">Phone <span>(optional)</span></label><input id="p" name="phone" type="tel" autocomplete="tel" maxlength="40"></div>
   <div><label for="k">What kind of work do you do?</label><input id="k" name="kind" required maxlength="120" placeholder="e.g. house cleaning"></div>
-  <div><label for="t">City and state</label><input id="t" name="city" autocomplete="address-level2" required maxlength="120"></div>
+  <div><label for="t">City</label><input id="t" name="city" autocomplete="address-level2" required maxlength="120"></div>
   <div class="wide"><label for="m">What would help you most right now? <span>(optional)</span></label><textarea id="m" name="message" maxlength="1200" placeholder="e.g. I miss calls while I'm on jobs"></textarea></div>
   <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
   <div class="wide"><button class="btn" type="submit" id="b">Enter the drawing</button>
@@ -151,7 +151,7 @@ $('f').addEventListener('submit', async ev => {
   if (!d.company.trim()) return need('c', 'Please enter your business name.');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim())) return need('e', 'Please enter your email so we can reply to you.');
   if (!d.kind.trim()) return need('k', 'Please tell us what kind of work you do.');
-  if (!d.city.trim()) return need('t', 'Please enter your city and state.');
+  if (!d.city.trim()) return need('t', 'Please enter your city.');
   const message = 'NEW YEAR DRAWING entry\nWork: ' + d.kind + '\nCity: ' + d.city + (d.message.trim() ? '\n\n' + d.message.trim() : '') + (window.SS_FROM ? '\n\nCame from: ' + window.SS_FROM : '');
   b.disabled = true; b.textContent = 'Sending…';
   try {
