@@ -71,6 +71,10 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 .hidden{display:none}
 @media(max-width:640px){.plans,.grid,.sigbox{grid-template-columns:1fr}.doc{padding:16px}}
 </style>
+<script>
+// Never run inside another website's frame, where someone could trick you into tapping things you can't see.
+if (window.top !== window.self) { window.stop(); document.documentElement.innerHTML = '<body style="background:#050505;color:#f3eee2;font:17px/1.5 system-ui,sans-serif;padding:24px">For your safety, open this page on its own: <a style="color:#f0c75e" target="_blank" rel="noopener" href="https://synchronicitysolutions.co' + location.pathname + '">synchronicitysolutions.co</a></body>'; throw new Error('framed'); }
+</script>
 <script src="/js/status.js" defer></script>
 <script src="/js/reviews.js" defer></script>
 </head>
@@ -170,6 +174,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 </main>
 
 <script>
+if (window.top !== window.self) throw new Error('framed');
 /* ===== Edit these ===== */
 const CONFIG = {
   bookingUrl: 'https://calendly.com/thaelorgroup/15min',   // free 15-minute demo

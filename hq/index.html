@@ -78,9 +78,15 @@ ol{text-align:left;padding-left:22px}
 </div>
 
 <script>
+// Never run inside another website's frame, where someone could trick you into tapping things you can't see.
+if (window.top !== window.self) { window.stop(); document.documentElement.innerHTML = '<body style="background:#050505;color:#f3eee2;font:17px/1.5 system-ui,sans-serif;padding:24px">For your safety, open this page on its own: <a style="color:#f0c75e" target="_blank" rel="noopener" href="https://synchronicitysolutions.co' + location.pathname + '">synchronicitysolutions.co</a></body>'; throw new Error('framed'); }
+</script>
+<script>
+if (window.top !== window.self) throw new Error('framed');
 (function () {
   var URL_KEY = 'hqapp_url', SESS_KEY = 'hqapp_session';
-  var VALID = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]{20,}\/exec\?view=owner&k=[\w-]{32}$/;
+  // Only our own HQ opens here. Any other Google link could be a copy made to steal a PIN. (If HQ ever gets a new web app link, change it here too.)
+  var VALID = /^https:\/\/script\.google\.com\/macros\/s\/AKfycbyxy96XJXRfvXE3WrWD5ei_wBE7VhmZlfn1mjmvIdEhE7jopmtkarysCGhL_Yuq1f-d\/exec\?view=owner&k=[\w-]{32}$/;
   var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
   function store(k, v) { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) { /* private mode */ } }
