@@ -77,8 +77,13 @@ ol{text-align:left;padding-left:22px}
   </div>
 </div>
 
+<script>
+// Never run inside another website's frame, where someone could trick you into tapping things you can't see.
+if (window.top !== window.self) { window.stop(); document.documentElement.innerHTML = '<body style="background:#050505;color:#f3eee2;font:17px/1.5 system-ui,sans-serif;padding:24px">For your safety, open this page on its own: <a style="color:#f0c75e" target="_blank" rel="noopener" href="https://synchronicitysolutions.co' + location.pathname + '">synchronicitysolutions.co</a></body>'; throw new Error('framed'); }
+</script>
 <script src="offline.js"></script>
 <script>
+if (window.top !== window.self) throw new Error('framed');
 (function () {
   var URL_KEY = 'leadinbox_url', SESS_KEY = 'leadinbox_session';
   var VALID = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]{20,}\/exec\?view=inbox&k=[\w-]{32}$/;
@@ -93,6 +98,11 @@ ol{text-align:left;padding-left:22px}
   try { fromHash = decodeURIComponent(location.hash.slice(1)); } catch (e) { fromHash = ''; }
   var url = VALID.test(fromHash) ? fromHash : '';
   var saved = read(URL_KEY);
+  // A link to a different Lead Inbox than the one on this device: ask first, because it could be a copy made to steal a password.
+  if (url && saved && VALID.test(saved) && url.split('/exec')[0] !== saved.split('/exec')[0] &&
+      !window.confirm('This link opens a different Lead Inbox from the one saved on this device.\n\nOnly continue if you were expecting it. If not, tap Cancel to keep yours.')) {
+    url = ''; try { history.replaceState(null, '', location.pathname); } catch (e) { /* ok */ }
+  }
   if (url && url !== saved) { store(URL_KEY, url); store(SESS_KEY, null); }
   if (!url && saved && VALID.test(saved)) url = saved;
 

@@ -49,6 +49,10 @@ ol.t li{margin:0 0 8px}
 ol.t+.btn{margin-top:10px}
 .hide{display:none}
 </style>
+<script>
+// Never run inside another website's frame, where someone could trick you into tapping things you can't see.
+if (window.top !== window.self) { window.stop(); document.documentElement.innerHTML = '<body style="background:#050505;color:#f3eee2;font:17px/1.5 system-ui,sans-serif;padding:24px">For your safety, open this page on its own: <a style="color:#f0c75e" target="_blank" rel="noopener" href="https://synchronicitysolutions.co' + location.pathname + '">synchronicitysolutions.co</a></body>'; throw new Error('framed'); }
+</script>
 <script src="/js/status.js" defer></script>
 </head>
 <body>
@@ -60,6 +64,7 @@ ol.t+.btn{margin-top:10px}
   <div id="app"></div>
 </main>
 <script>
+if (window.top !== window.self) throw new Error('framed');
 const CONFIG = { api: 'https://script.google.com/macros/s/AKfycbyxy96XJXRfvXE3WrWD5ei_wBE7VhmZlfn1mjmvIdEhE7jopmtkarysCGhL_Yuq1f-d/exec' };
 const C = new URLSearchParams(location.search).get('c') || '';
 const $ = s => document.querySelector(s);
