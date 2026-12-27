@@ -537,7 +537,7 @@ footer img{height:64px;width:auto;margin-bottom:6px}
      <div class="pb-row" aria-live="polite"><span>Setup, paid once</span><b>$<span id="pbSetup">490</span></b></div>
      <div class="pb-row" id="pbOnce" style="display:none" aria-live="polite"><span>Website build, paid once</span><b>$<span id="pbOnceN">0</span></b></div>
      <div class="pb-row" aria-live="polite"><span>Due when you start (first month and one-time fees)</span><b>$<span id="pbFirst">689</span></b></div>
-     <p class="pb-note">Setup is $490 for the starting plan, $1,490 with up to 5 added parts and $2,990 with more. Extra minutes, extra locations and the website build don't count as parts. We build and test it all for you.</p>
+     <p class="pb-note">Setup is $490 for the starting plan, $990 with 1 or 2 added parts, $1,490 with 3 to 5 and $2,990 with more. Extra minutes, extra locations and the website build don't count as parts. We build and test it all for you.</p>
      <p class="pb-note">An estimate. Your exact price comes in writing after your demo. No discounts, no bundles: each part adds its own price.</p>
     </div>
     <ul class="ticks">
@@ -787,7 +787,7 @@ calc();
   });
   function sum() {
     var t = START, once = 0; list.querySelectorAll('input:checked').forEach(function (c) { t += Number(c.getAttribute('data-p')); once += Number(c.getAttribute('data-once') || 0); });
-    var parts = list.querySelectorAll('input[data-part]:checked').length, setup = !parts ? 490 : parts <= 5 ? 1490 : 2990, us = function (n) { return n.toLocaleString('en-US'); };
+    var parts = list.querySelectorAll('input[data-part]:checked').length, setup = !parts ? 490 : parts <= 2 ? 990 : parts <= 5 ? 1490 : 2990, us = function (n) { return n.toLocaleString('en-US'); };
     var o = document.getElementById('pbOnce'); o.style.display = once ? '' : 'none'; document.getElementById('pbOnceN').textContent = us(once);
     document.getElementById('pbSetup').textContent = document.getElementById('pbSetup0').textContent = us(setup); document.getElementById('pbFirst').textContent = us(t + setup + once);
     document.getElementById('pbTotal').textContent = t; document.getElementById('pbTotal2').textContent = t;
