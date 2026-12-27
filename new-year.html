@@ -84,8 +84,8 @@ footer{border-top:1px solid var(--line);padding-block:26px 40px;font-size:14px;c
 <section>
  <h2>How it works</h2>
  <ol class="steps">
-  <li><b>Enter below by January 31.</b> It's free and takes about two minutes.</li>
-  <li><b>We draw two businesses on February 1.</b> Everyone who entered by January 31 is on the list. The draw is random. If only one or two eligible businesses enter, they each get the free month. Winners get an email at 12 PM Eastern, and we'll email everyone else that day too.</li>
+  <li><b>Enter below by January 31.</b> It's free and takes about two minutes. Then tap the button in the email we send you, so we know it's really you.</li>
+  <li><b>We draw two businesses on February 1.</b> Everyone who entered and confirmed by January 31 is on the list. The draw is random. If only one or two eligible businesses enter, they each get the free month. Winners get an email at 12 PM Eastern, and we'll email everyone else that day too.</li>
   <li><b>Winners tell us about their business.</b> You fill out a short setup form and choose what you want to try.</li>
   <li><b>You meet with our founder.</b> We go over your setup together on a 30-minute call. You approve your messages before anything turns on.</li>
   <li><b>You use it for a month.</b> Your month starts the day it goes live. We check in once a week and fix what isn't right.</li>
@@ -111,7 +111,7 @@ footer{border-top:1px solid var(--line);padding-block:26px 40px;font-size:14px;c
  <ul class="fine">
   <li><b>Free to enter.</b> No purchase or payment is needed, and buying from us doesn't improve your chances.</li>
   <li><b>Who can enter:</b> any kind of business based in West Michigan (Allegan, Barry, Ionia, Kalamazoo, Kent, Mason, Montcalm, Muskegon, Newaygo, Oceana, Ottawa or Van Buren County), entered by an owner or someone allowed to act for the business who is 18 or older. One entry per business: a second entry with the same business name, email or phone isn't counted. Our owners, our staff, their households and businesses they own can't win.</li>
-  <li><b>When:</b> entries open when this page goes up and close Sunday, January 31, 2027 at 11:59 pm Eastern. Enter with the form on this page.</li>
+  <li><b>When:</b> entries open when this page goes up and close Sunday, January 31, 2027 at 11:59 pm Eastern. Enter with the form on this page, then tap the button in the email we send you. Your entry counts once you've confirmed your email, by the same deadline.</li>
   <li><b>The draw:</b> on the morning of Monday, February 1, 2027 we pick two businesses at random from all eligible entries. Your odds depend on how many businesses enter.</li>
   <li><b>The prize:</b> two prizes, each one month of the service described above, worth up to about $1,000 at our regular prices, depending on the parts you choose. It can't be swapped for cash or passed to another business. Any taxes on it are the winner's to pay.</li>
   <li><b>Winners:</b> we email them on February 1, 2027 at 12 PM Eastern. To start, a winner fills out the setup form and meets with us. If a winner doesn't reply within 5 days, says no or isn't eligible, we draw another business. We only name a winner publicly if they say yes.</li>
@@ -163,7 +163,7 @@ $('f').addEventListener('submit', async ev => {
     const res = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'inquiry', name: d.name, company: d.company, email: d.email, phone: d.phone, message, website: d.website }) });
     const r = await res.json();
     if (!r.ok) throw new Error(r.error || 'Something went wrong.');
-    location.href = '/new-year-thanks.html';
+    location.href = r.confirm ? '/new-year-confirm.html' : '/new-year-thanks.html';
   } catch (x) {
     err.textContent = (x.message && !/fetch|network|json/i.test(x.message) ? x.message : 'We couldn\'t send that.') + ' You can also email ' + EMAIL + '.';
   } finally { b.disabled = false; b.textContent = 'Enter the giveaway'; }
