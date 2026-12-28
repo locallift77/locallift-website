@@ -9,7 +9,7 @@ What it does:
 - Quote Builder: prices each job from the owner's price list (labor, materials, add-ons, discounts), shows the owner their profit, and lets them change the quote on site.
 - Online booking with text reminders, invoices, review requests, weekly posts and ads the owner approves.
 
-Pricing: a free 15-minute demo first. Custom plans from $149/month (the Receptionist on its own); each added part raises the price. Month to month, cancel by email with 10 days' notice. The price is sent in writing before anything is charged.
+Pricing: a free 15-minute demo first. Custom plans from $199 every 30 days (the Lead Inbox app and the AI Receptionist) plus one-time setup from $490; each added part raises the price. The first payment covers the first 45 days after setup is finished. No long-term contract, cancel by email with 10 days' notice. The price is sent in writing before anything is charged.
 
 Customer data stays in each business's own Google account.
 
