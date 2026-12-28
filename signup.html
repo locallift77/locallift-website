@@ -88,11 +88,11 @@ if (window.top !== window.self) { window.stop(); document.documentElement.innerH
  <h2>Signup starts with a free demo</h2>
  <p class="sub">Apart from our <a href="new-year.html">Fresh Start Giveaway</a>, there is no free trial. First we show you the whole system working for a business like yours on a free 15-minute call, and you can try the live demo yourself. Then we build your Custom plan and email you your price in writing with a personal signup link.</p>
  <p style="margin:16px 0 0;display:flex;gap:10px;flex-wrap:wrap"><a class="btn js-demo" href="#">Book my free demo</a> <a class="btn ghost" href="demo/">Try the live demo</a></p>
- <p class="custom" style="margin-top:16px">Custom plans start at <b>$199/month</b> for the Lead Inbox app and the AI Receptionist, and each part you add raises the price. Month to month, cancel with 10 days' notice. Already have a Plan Confirmation email? Use the signup link in it.</p>
+ <p class="custom" style="margin-top:16px">Custom plans start at <b>$199 every 30 days</b> for the Lead Inbox app and the AI Receptionist, plus a one-time setup fee from $490, and each part you add raises the price. No long-term contract, cancel with 10 days' notice. Already have a Plan Confirmation email? Use the signup link in it.</p>
  <p class="err" id="err0" role="alert"></p>
 </section>
 
-<p class="lead hidden" id="lead">Check your plan, fill in your business details and sign your agreement online. It takes about 5 minutes. Right after you sign, you pay your first month, and then we book your 30-minute setup call.</p>
+<p class="lead hidden" id="lead">Check your plan, fill in your business details and sign your agreement online. It takes about 5 minutes. Right after you sign, you make your first payment, and then we book your 30-minute setup call.</p>
 
 <form id="f" class="hidden" novalidate>
 <section class="step">
@@ -100,12 +100,12 @@ if (window.top !== window.self) { window.stop(); document.documentElement.innerH
  <p class="sub">This is the plan in your Plan Confirmation. If anything is wrong, reply to that email before you sign.</p>
  <div class="plans one">
   <div class="plan sel">
-   <span class="tag">Month to month</span><br><b id="oPlan">Custom</b>
-   <div class="price"><span id="oPrice"></span> <small>/ month</small></div>
+   <span class="tag">No long-term contract</span><br><b id="oPlan">Custom</b>
+   <div class="price"><span id="oPrice"></span> <small>/ 30 days</small></div>
    <ul id="oList"></ul>
   </div>
  </div>
- <p class="custom">Billed monthly in advance through Stripe, starting with your first month right after you sign. It renews each month until you cancel, by email or from your billing link.</p>
+ <p class="custom" id="billing">You pay through Stripe right after you sign. Your first payment covers setup and your first 45 days after setup is finished. Your next payment is 45 days after setup is finished, then every 30 days until you cancel, by email or from your billing link.</p>
 </section>
 
 <section class="step">
@@ -146,7 +146,7 @@ if (window.top !== window.self) { window.stop(); document.documentElement.innerH
  <fieldset id="signArea" disabled style="border:0;padding:0;margin:18px 0 0">
   <div class="checks">
    <label><input type="checkbox" id="agree"> <span>I have read and agree to the Synchronicity Solutions Service Agreement above and the <a href="terms.html" target="_blank">Terms of Service</a>.</span></label>
-   <label><input type="checkbox" id="autoRenew"> <span id="renewText">I agree to pay the monthly fee shown above, starting now with my first month, and I understand my plan renews automatically each month until I cancel.</span></label>
+   <label><input type="checkbox" id="autoRenew"> <span id="renewText">I agree to pay the plan price and any one-time fee shown above now, then the plan price again 45 days after my setup is finished and every 30 days after that. I understand my plan renews automatically until I cancel.</span></label>
    <label><input type="checkbox" id="esign"> <span>I agree to sign electronically and to receive the agreement and notices by email. My typed name below is my legal signature.</span></label>
    <label><input type="checkbox" id="authority"> <span>I am authorized to sign this agreement for the business named above.</span></label>
    <label><input type="checkbox" id="ownWork"> <span>I understand Synchronicity Solutions provides software and support only. My business alone does and is responsible for the work we do for our customers, our employees, partners and subcontractors, and our reviews, and Synchronicity Solutions does not promise any number of leads, bookings or sales.</span></label>
@@ -164,7 +164,7 @@ if (window.top !== window.self) { window.stop(); document.documentElement.innerH
 <section class="step done hidden" id="done" tabindex="-1">
  <p class="big">Signed! One last step: your first payment.</p>
  <p>Agreement <code id="agrId"></code>. A copy is on its way to <b id="agrEmail"></b>.</p>
- <p id="payWrap"><a class="btn" id="payBtn" href="#">Pay my first month</a></p>
+ <p id="payWrap"><a class="btn" id="payBtn" href="#">Make my first payment</a></p>
  <p id="payNone" class="hidden">We'll email you your secure payment link within 1 business day.</p>
  <p style="color:var(--soft);font-size:14.5px">Payment is through Stripe. Once it goes through, we'll email you within 1 business day to book your 30-minute setup call. Questions? <a class="js-mail" href="#">Email us</a>.</p>
 </section>
@@ -212,7 +212,11 @@ async function loadOffer() {
     }
     $('oPlan').textContent = o.plan + ' plan';
     $('oPrice').textContent = money(o.price);
-    if (o.once) { const n = document.createElement('div'); n.className = 'small'; n.textContent = 'Plus ' + money(o.once) + ' once, for your website build, paid with your first month. You buy and own your domain name.'; $('oPrice').parentNode.after(n); }
+    if (o.once) { const n = document.createElement('div'); n.className = 'small'; n.textContent = 'Plus ' + money(o.once) + ' once, for ' + (o.onceFor || 'your website build') + ', paid with your first payment.' + (!o.onceFor || /website/.test(o.onceFor) ? ' You buy and own your domain name.' : ''); $('oPrice').parentNode.after(n); }
+    if (o.live) { // changing plan: no setup period, the new price runs every 30 days from today
+      $('billing').textContent = 'You pay the new price through Stripe right after you sign, then every 30 days until you cancel, by email or from your billing link.';
+      $('renewText').textContent = 'I agree to pay the plan price and any one-time fee shown above now, then the plan price every 30 days. I understand my plan renews automatically until I cancel.';
+    }
     const li = [];
     String(o.includes || '').split(/\n|;|•|,/).map(x => x.trim()).filter(Boolean).forEach(x => li.push(x.charAt(0).toUpperCase() + x.slice(1)));
     if (o.minutes) li.push(o.minutes + ' Receptionist call minutes a month (extra minutes ' + money(o.extraMinute) + ' each, only after we email you)');
