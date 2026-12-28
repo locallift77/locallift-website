@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://script.google.com https://*.googleusercontent.com https://calendly.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://script.google.com https://calendly.com https://checkout.stripe.com https://buy.stripe.com; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A sample for your business · Synchronicity Solutions</title>
+<meta name="description" content="Tap through a sample of the instant reply your customers could get.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="A sample for your business">
+<meta property="og:description" content="Tap through it as a customer. Nothing is sent or saved.">
+<meta property="og:image" content="https://synchronicitysolutions.co/img/og-synchronicity.jpg">
+<link rel="icon" href="img/favicon-synchronicity.png">
+<link href="/css/fonts.css" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050505;--card:#0f0d09;--line:#2e2716;--ink:#f3eee2;--soft:#b3a98f;--gold:#f0c75e}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(800px 460px at 50% 0,rgba(240,199,94,.1),transparent 70%) no-repeat var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-wrap:anywhere}
+.note{background:var(--gold);color:#1a1205;text-align:center;font-size:15px;font-weight:600;padding:10px 18px}
+header,main,footer{max-width:600px;margin:0 auto;padding-inline:20px}
+header{padding-block:18px 6px}header img{display:block;width:150px;height:auto}
+h1{font:italic 800 clamp(29px,7.6vw,42px)/1.1 "Exo 2",sans-serif;letter-spacing:-.02em;color:#fff;margin:22px 0 8px;text-wrap:balance}
+h2{font:italic 800 24px/1.2 "Exo 2",sans-serif;color:#fff;margin:0 0 4px;outline:0}
+.soft{color:var(--soft);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 20px;margin:18px 0}
+fieldset{border:0;padding:0;margin:0 0 20px}legend{font-weight:700;padding:0;margin-bottom:10px}
+.o{display:flex;gap:9px;flex-wrap:wrap}
+button{font:inherit;color:inherit;cursor:pointer}
+.o button{min-height:48px;padding:8px 17px;border-radius:14px;border:1px solid #6b5d3c;background:transparent;text-align:left}
+.o button[aria-pressed=true]{background:#2a2110;border-color:var(--gold);color:var(--gold);font-weight:700}
+.cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;border:0;border-radius:99px;background:var(--gold);color:#1a1205;font-weight:700;font-size:18px;text-decoration:none;padding:8px 20px;text-align:center}
+.cta.ghost{background:transparent;color:var(--ink);border:1px solid #6b5d3c;margin-top:12px}
+.small{font-size:14px;color:var(--soft);margin:12px 0 0;text-align:center}
+.m{max-width:86%;padding:13px 16px;border-radius:18px;margin:0 0 12px;white-space:pre-line}
+.me{margin-left:auto;background:#262015}.us{background:var(--gold);color:#1a1205;font-weight:500}
+.al{display:flex;gap:14px;align-items:center}.al b{display:block}.al span{color:var(--soft);font-size:15px}
+.al i{flex:none;width:48px;height:48px;border-radius:13px;background:var(--gold);color:#1a1205;display:grid;place-items:center;font:italic 800 28px "Exo 2",sans-serif}
+.in{animation:in .4s ease-out both}@keyframes in{from{opacity:0;transform:translateY(16px)}}
+.back{background:none;border:0;padding:12px 0;color:var(--soft);text-decoration:underline;min-height:44px}
+a{color:var(--gold)}a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+footer{font-size:13.5px;color:var(--soft);padding-block:18px 26px;margin-top:20px;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){.in{animation:none}}
+</style>
+<script src="/js/status.js" defer></script>
+</head>
+<body>
+<div class="note" id="note">This is a sample made by Synchronicity Solutions. Nothing you tap is sent or saved.</div>
+<header><a href="/"><img src="img/logo-nav.png" alt="Synchronicity Solutions" width="150" height="39"></a></header>
+<main>
+ <noscript><p>This sample needs JavaScript. You can <a href="https://calendly.com/thaelorgroup/15min">book a free 15-minute call</a> instead.</p></noscript>
+ <h1 id="h"></h1>
+ <p class="soft">Pretend you're the customer. Tap an answer to each question and see what comes back.</p>
+ <section class="card" id="form" aria-labelledby="fh">
+  <h2 id="fh" tabindex="-1"></h2><p class="soft">Sample questions. We'd use yours.</p>
+  <fieldset><legend>What do you need?</legend><div class="o" id="o0"></div></fieldset>
+  <fieldset><legend>How soon?</legend><div class="o" id="o1"></div></fieldset>
+  <button class="cta" id="go" type="button">Send my request</button>
+ </section>
+ <section id="res" hidden>
+  <div class="card"><h2 id="rh" tabindex="-1">Your customer hears back in seconds</h2><p class="soft">By email, even while you're busy or closed.</p>
+   <div aria-live="polite"><p class="m me" id="m0"></p><p class="m us in" id="m1" hidden></p></div></div>
+  <div class="card in" id="al" hidden><h2>And you see it on your phone</h2><p class="soft">Every inquiry in one app, with the details already collected.</p>
+   <div class="al"><i aria-hidden="true">S</i><div><b>New inquiry</b><span id="as"></span></div></div></div>
+  <div id="end" class="in" hidden>
+   <a class="cta" href="https://calendly.com/thaelorgroup/15min?utm_source=sample">Book my free 15-minute demo</a>
+   <a class="cta ghost" href="estimate.html?src=sample">See what slow replies could cost</a>
+   <p class="small">No obligation. We'd set it up with your own questions, prices and wording.</p>
+   <button class="back" id="again" type="button">Try it again</button>
+  </div>
+ </section>
+</main>
+<footer>Synchronicity Solutions, a Thaelor Group brand<br>840 Jackson St #1004, Grand Haven, MI 49417 · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></footer>
+<script>
+{
+// Link shape: sample.html#painting/Name-Of-Business. The part after # never leaves the visitor's phone, so no business names are stored here or logged.
+const $ = id => document.getElementById(id), WHEN = ['As soon as possible', 'This month', 'Just looking'];
+const T = {
+ any: [['A price', 'An appointment', 'A question answered'], 'What are you looking for, and is there a day that works best?'],
+ cleaning: [['Regular cleaning', 'One-time deep clean', 'Move-in or move-out'], 'About how big is the home, and is there a day that works best?'],
+ carpet: [['Carpet cleaning', 'Upholstery', 'Tile and grout'], 'How many rooms is it, and is there a day that works best?'],
+ painting: [['Interior painting', 'Exterior painting', 'Cabinets'], 'About how many rooms or what size is the project, and do you have photos you could send?'],
+ lawn: [['Weekly mowing', 'Spring or fall cleanup', 'Landscaping project'], 'What is the address, and about how big is the yard?'],
+ roofing: [['Roof repair', 'New roof', 'Siding or gutters'], 'What is the address, and is anything leaking right now?'],
+ plumbing: [['A leak or clog', 'Water heater', 'Heating or cooling'], 'What is the address, and is water or heat off right now?'],
+ handyman: [['A small repair', 'A list of odd jobs', 'Something installed'], 'What needs doing, and do you have a photo you could send?']
+};
+let name, trade, pick, timers = [];
+function read() {
+  let raw = ''; try { raw = decodeURIComponent(location.hash.slice(1)); } catch (e) { /* a broken link shows the plain sample */ }
+  const i = raw.indexOf('/'), k = i < 0 ? '' : raw.slice(0, i);
+  trade = Object.prototype.hasOwnProperty.call(T, k) ? k : 'any';
+  name = (i < 0 ? '' : raw.slice(i + 1)).replace(/-/g, ' ').replace(/[^A-Za-z0-9 &'’]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40);
+  $('note').textContent = name ? 'A sample made for ' + name + ' by Synchronicity Solutions. It isn\'t their website, and nothing you tap is sent or saved.' : 'This is a sample made by Synchronicity Solutions. Nothing you tap is sent or saved.';
+  $('h').textContent = name ? 'What a customer of ' + name + ' could see' : 'What your customers could see';
+  $('fh').textContent = name ? 'Ask ' + name + ' for a quote' : 'Ask for a quote';
+  start();
+}
+function start() {
+  timers.forEach(clearTimeout); timers = []; pick = [T[trade][0][0], WHEN[0]];
+  [T[trade][0], WHEN].forEach((list, n) => { const box = $('o' + n); box.textContent = ''; list.forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.setAttribute('aria-pressed', String(t === pick[n]));
+    b.onclick = () => { pick[n] = t; [...box.children].forEach(c => c.setAttribute('aria-pressed', String(c === b))); }; box.append(b); }); });
+  $('form').hidden = false; $('res').hidden = $('m1').hidden = $('al').hidden = $('end').hidden = true;
+}
+$('go').onclick = () => {
+  $('form').hidden = true; $('res').hidden = false; $('m1').hidden = $('al').hidden = $('end').hidden = true;
+  $('m0').textContent = pick[0] + '. ' + pick[1] + '.';
+  $('m1').textContent = 'Hi! Thanks for reaching out' + (name ? ' to ' + name : '') + '. We got your request.\n\n' + T[trade][1] + '\n\nReply here and we\'ll take it from there.';
+  $('as').textContent = pick[0] + ' · ' + pick[1];
+  $('rh').focus(); $('rh').scrollIntoView({ block: 'center' });
+  timers = [['m1', 1200], ['al', 2800], ['end', 3600]].map(([id, ms]) => setTimeout(() => { $(id).hidden = false; }, ms));
+};
+$('again').onclick = () => { start(); $('fh').focus(); };
+addEventListener('hashchange', read); read();
+}
+</script>
+<script src="/js/traffic.js" defer></script>
+</body>
+</html>
