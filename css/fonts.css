@@ -104,6 +104,7 @@
 .sslogo .ssm i::after{background-image:url(../img/s-g-edge.webp);animation:none}
 .sslogo .ssm .sv,.sslogo .ssm .sv::before{animation-name:ss-zb}.sslogo .ssm .sv::before{background-image:url(../img/s-s-fill.webp);animation-name:ss-fb}.sslogo .ssm .sv::after{background-image:url(../img/s-s-edge.webp)}
 .sslogo .ssm .up{animation-name:ss-za,ss-fo}.sslogo .ssm .up{animation-duration:3s,3s}
+.sslogo.rest .ssm i,.sslogo.rest .ssm i::before{animation-play-state:paused}
 .sslogo .ssw{display:block}.sslogo .ssw span{display:block;background:linear-gradient(180deg,#fff,#cfc8b8);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.12em}
 .sslogo .ssw span+span{background-image:linear-gradient(180deg,#ffe49a,#d9a640)}
 @media(max-width:430px){.sslogo{font-size:14px}nav .logo .sslogo{margin-left:6px}}
