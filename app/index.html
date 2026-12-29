@@ -13,8 +13,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Lead Inbox">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png?v=2">
+<link rel="icon" href="icon-192.png?v=2">
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;color-scheme:dark;background:#050505;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#f3eee2}
@@ -41,7 +41,7 @@ ol{text-align:left;padding-left:22px}
 <body>
 <div class="app hide" id="app" role="main">
   <div class="bar hide" id="installBar">
-    <img src="icon-192.png" alt="">
+    <img src="icon-192.png?v=2" alt="">
     <div><b>Install Lead Inbox</b><br><span class="muted" id="installWhy">Opens like an app, with its own icon.</span></div>
     <button class="btn" id="installBtn">Install</button>
     <button class="x" id="installHide" aria-label="Not now">✕</button>
@@ -51,7 +51,7 @@ ol{text-align:left;padding-left:22px}
 
 <div class="center hide" id="nolink" role="main">
   <div class="card">
-    <img src="icon-192.png" alt="">
+    <img src="icon-192.png?v=2" alt="">
     <h1>Lead Inbox</h1>
     <p class="muted">Every customer inquiry in one place, with one-tap calling and reminders, on your phone and computer.</p>
     <p><b>To open yours:</b></p>
@@ -124,7 +124,7 @@ if (window.top !== window.self) throw new Error('framed');
     return '';
   }
   var t = sessionFor();
-  $('frame').src = url + '&app=1' + (t ? '&s=' + encodeURIComponent(t) : '');
+  $('frame').src = url + '&app=1' + (standalone ? '&inst=1' : '') + (t ? '&s=' + encodeURIComponent(t) : '');
   // Offline mode (offline.js): your leads, locked with your PIN on this device, for when there's no signal.
   if (window.LeadInboxOffline) window.LeadInboxOffline.init(key, $('frame'));
 
@@ -138,15 +138,17 @@ if (window.top !== window.self) throw new Error('framed');
   });
 
   // 4. Offer to install, unless it already is.
+  // Opened from its own icon: it's installed, so remember that and never ask again on this device.
+  if (standalone) store('leadinbox_installed', '1');
   if (standalone || read('leadinbox_noinstall')) return;
   var deferred = null;
   function showBar(why) { $('installWhy').textContent = why; $('installBar').classList.remove('hide'); }
   if (ios) showBar('Put it on your home screen.');
   window.addEventListener('beforeinstallprompt', function (e) {
-    e.preventDefault(); deferred = e;
+    e.preventDefault(); deferred = e; store('leadinbox_installed', null); // the browser only offers this when it isn't installed (or was removed)
     showBar(/Android|Mobile/.test(navigator.userAgent) ? 'Put it on your home screen.' : 'Open it in its own window, like a program.');
   });
-  window.addEventListener('appinstalled', function () { $('installBar').classList.add('hide'); });
+  window.addEventListener('appinstalled', function () { store('leadinbox_installed', '1'); $('installBar').classList.add('hide'); });
   $('installBtn').onclick = function () {
     if (deferred) { deferred.prompt(); deferred.userChoice.then(function () { deferred = null; $('installBar').classList.add('hide'); }); return; }
     if (ios) { $('iosHelp').classList.remove('hide'); return; }
@@ -156,7 +158,7 @@ if (window.top !== window.self) throw new Error('framed');
   $('iosHelp').onclick = function (e) { if (e.target === this) this.classList.add('hide'); };
   $('installHide').onclick = function () { store('leadinbox_noinstall', '1'); $('installBar').classList.add('hide'); };
   // Chrome only offers installing after a moment; if it never does, still show how.
-  setTimeout(function () { if (!deferred && !ios) showBar('Opens like an app, with its own icon.'); }, 4000);
+  setTimeout(function () { if (!deferred && !ios && !read('leadinbox_installed')) showBar('Opens like an app, with its own icon.'); }, 4000);
 })();
 </script>
 </body>

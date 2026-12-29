@@ -132,15 +132,17 @@ if (window.top !== window.self) throw new Error('framed');
   });
 
   // 4. Offer to install, unless it already is.
+  // Opened from its own icon: it's installed, so remember that and never ask again on this device.
+  if (standalone) store('hqapp_installed', '1');
   if (standalone || read('hqapp_noinstall')) return;
   var deferred = null;
   function showBar(why) { $('installWhy').textContent = why; $('installBar').classList.remove('hide'); }
   if (ios) showBar('Put it on your home screen.');
   window.addEventListener('beforeinstallprompt', function (e) {
-    e.preventDefault(); deferred = e;
+    e.preventDefault(); deferred = e; store('hqapp_installed', null); // the browser only offers this when it isn't installed (or was removed)
     showBar(/Android|Mobile/.test(navigator.userAgent) ? 'Put it on your home screen.' : 'Open it in its own window, like a program.');
   });
-  window.addEventListener('appinstalled', function () { $('installBar').classList.add('hide'); });
+  window.addEventListener('appinstalled', function () { store('hqapp_installed', '1'); $('installBar').classList.add('hide'); });
   $('installBtn').onclick = function () {
     if (deferred) { deferred.prompt(); deferred.userChoice.then(function () { deferred = null; $('installBar').classList.add('hide'); }); return; }
     if (ios) { $('iosHelp').classList.remove('hide'); return; }
@@ -150,7 +152,7 @@ if (window.top !== window.self) throw new Error('framed');
   $('iosHelp').onclick = function (e) { if (e.target === this) this.classList.add('hide'); };
   $('installHide').onclick = function () { store('hqapp_noinstall', '1'); $('installBar').classList.add('hide'); };
   // Chrome only offers installing after a moment; if it never does, still show how.
-  setTimeout(function () { if (!deferred && !ios) showBar('Opens like an app, with its own icon.'); }, 4000);
+  setTimeout(function () { if (!deferred && !ios && !read('hqapp_installed')) showBar('Opens like an app, with its own icon.'); }, 4000);
 })();
 </script>
 </body>
