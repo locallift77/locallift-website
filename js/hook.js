@@ -55,7 +55,7 @@
         o.appendChild(m);
         var k = el('a', 'btn ghost', 'See it live in 15 minutes'); k.href = BOOK; k.target = '_blank'; k.rel = 'noopener'; o.appendChild(k);
         add(el('p', 'hk-n', 'Goes to Marquan, the owner: ' + MAIL)).style.textAlign = 'center';
-        var n = el('a', 'hk-l', 'What if they call instead?'); n.href = '#calls'; add(n);
+        var n = el('a', 'hk-l', 'What if they call instead?'); n.href = 'receptionist.html'; add(n);
       }]
     ]);
   }
