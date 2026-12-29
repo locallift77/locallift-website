@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://script.google.com https://*.googleusercontent.com https://calendly.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://script.google.com https://calendly.com https://checkout.stripe.com https://buy.stripe.com; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What's holding your business back? · Synchronicity Solutions</title>
+<meta name="description" content="Answer ten quick questions to see what stage your business is in, what is slowing it down and what to fix first.">
+<link rel="canonical" href="https://synchronicitysolutions.co/roadmap.html">
+<meta property="og:url" content="https://synchronicitysolutions.co/roadmap.html">
+<meta property="og:title" content="What's holding your business back?">
+<meta property="og:description" content="Answer ten quick questions to see what stage your business is in, what is slowing it down and what to fix first.">
+<meta property="og:image" content="https://synchronicitysolutions.co/img/og-synchronicity.jpg">
+<link rel="icon" href="img/favicon-synchronicity.png">
+<link href="/css/fonts.css" rel="stylesheet">
+<script src="/js/logo.js" defer></script>
+<style>
+:root{--bg:#050505;--card:#0f0d09;--line:#2e2716;--ink:#f3eee2;--soft:#b3a98f;--gold:#f0c75e}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:radial-gradient(800px 460px at 50% 104%,rgba(240,199,94,.13),transparent 70%) no-repeat var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif}
+header,main,footer{width:100%;max-width:600px;margin:0 auto;padding-inline:20px}
+header{padding-block:18px 14px;display:flex;justify-content:space-between;align-items:center}header img{display:block;width:150px;height:auto}
+#n{font-size:15px;color:var(--soft)}
+.bar{height:4px;background:var(--line)}.bar i{display:block;height:100%;width:10%;background:var(--gold);transition:width .25s}
+main{flex:1;padding-block:clamp(24px,6vh,56px) 36px}
+h1{font:italic 800 clamp(29px,7.8vw,42px)/1.08 "Exo 2",sans-serif;letter-spacing:-.02em;color:#fff;margin:0 0 8px;text-wrap:balance;outline:0}
+.sub{color:var(--soft);margin:0 0 22px}
+.opts{display:grid;gap:11px}
+button{font:inherit;color:inherit;cursor:pointer}
+.o{min-height:58px;padding:13px 20px;text-align:left;font-weight:600;font-size:18px;background:var(--card);border:1px solid #6b5d3c;border-radius:14px}
+@media(hover:hover){.o:hover{border-color:var(--gold)}}.o:active{background:#1b160b}
+.own{display:flex;gap:10px;margin-top:2px}.own label{flex:1;position:relative;display:block}.own span{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:var(--soft)}
+.own input{width:100%;min-height:58px;padding:0 14px 0 34px;border:1px solid #6b5d3c;border-radius:14px;background:#050505;color:var(--ink);font:inherit}
+.own button{min-height:58px;padding:0 24px;border:1px solid var(--gold);border-radius:14px;background:transparent;color:var(--gold);font-weight:700}
+.back{background:none;border:0;padding:12px 0;margin-top:14px;color:var(--soft);text-decoration:underline;min-height:44px}
+.big{font:italic 800 clamp(54px,17vw,92px)/1 "Exo 2",sans-serif;letter-spacing:-.03em;color:var(--gold);margin:4px 0 6px}
+.math,.time{border-top:1px solid var(--line);padding-block:20px;margin:22px 0 0}
+.math p,.time p{margin:0 0 12px}.math p:last-child,.time p:last-child{margin:0}
+.chance{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 12px}.chance button{min-height:44px;padding:0 17px;border-radius:99px;border:1px solid #6b5d3c;background:transparent}.chance button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1a1205;font-weight:700}
+.time b{color:#fff;font-size:20px}.soft{color:var(--soft)}
+.cta{display:flex;align-items:center;justify-content:center;min-height:58px;border-radius:99px;background:var(--gold);color:#1a1205;font-weight:700;font-size:18px;text-decoration:none;margin:8px 0 12px;padding:0 20px;text-align:center}
+.small{font-size:14px;color:var(--soft);margin:0}
+a{color:var(--gold)}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+footer{font-size:13.5px;color:var(--soft);padding-block:18px 26px;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+
+.heard{margin:0 0 14px;padding-left:14px;border-left:2px solid var(--gold);color:var(--soft);animation:in .35s both}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.q{font:italic 800 clamp(24px,6.4vw,34px)/1.12 "Exo 2",sans-serif;letter-spacing:-.015em;color:#fff;margin:0 0 18px;text-wrap:balance;outline:0}
+#ask.first .q{font-size:clamp(20px,5.4vw,26px);margin-top:30px}
+h2{font:italic 800 clamp(24px,6.4vw,32px)/1.12 "Exo 2",sans-serif;letter-spacing:-.015em;color:#fff;margin:0 0 14px;text-wrap:balance}
+section{border-top:1px solid var(--line);margin-top:34px;padding-top:30px}
+.lab{margin:0 0 8px;color:var(--gold);font-weight:700}
+.story{font-size:19px;margin:16px 0 0}
+.road{list-style:none;margin:28px 0 0;padding:0}
+.road li{position:relative;padding:0 0 22px 54px;min-height:58px}
+.road li::before{content:"";position:absolute;left:17px;top:36px;bottom:0;width:2px;background:var(--line)}.road li:last-child::before{display:none}.road li:last-child{padding-bottom:0}
+.road .ok::before{background:var(--gold)}
+.dot{position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid #6b5d3c;color:var(--soft);font-weight:700}
+.ok .dot{border-color:var(--gold);color:var(--gold)}.now .dot{background:var(--gold);border-color:var(--gold);color:#1a1205;box-shadow:0 0 0 7px rgba(240,199,94,.16)}
+.road b{display:block;color:var(--soft);font-weight:600;line-height:1.35;padding-top:6px}.road small{font-size:15px;color:var(--soft)}.now b{color:#fff;font-size:20px;padding-top:4px}.now small,.ok small{color:var(--gold)}
+.leak{margin:0 0 20px}.leak b{display:block;color:#fff;font-size:18px}.leak:last-child{margin:0}
+.first-fix{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 22px}.first-fix h2{font-size:24px}.first-fix p{margin:0}
+.price{margin:18px 0 0}.price b{font:italic 800 34px/1 "Exo 2",sans-serif;color:#fff}
+form.send{display:grid;gap:12px}.send label{display:grid;gap:6px;font-weight:600}.send label span{font-weight:400;color:var(--soft)}.send input:not(.hp){min-height:54px;padding:0 16px;border:1px solid #6b5d3c;border-radius:14px;background:#050505;color:var(--ink);font:inherit;width:100%}
+.hp{position:absolute;left:-9999px}
+.send .cta{border:0;width:100%;margin:6px 0 0}.send .cta:disabled{opacity:.6}
+.price{line-height:1.5}#pnote{margin-top:6px}#book{margin-top:22px}
+.ghost{background:transparent;border:1px solid var(--gold);color:var(--gold)}
+.err{color:#ffb4a8;margin:0}.err:empty{display:none}
+.more{display:inline-flex;align-items:center;min-height:44px}
+.acts{display:flex;gap:24px;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){.heard{animation:none}}
+@media print{:root{--ink:#111;--soft:#444;--gold:#7a5a00;--card:#fff;--line:#ccc}body{background:#fff}h1,h2,.now b,.leak b,.price b{color:#111}.bar,#send,.cta,.acts,.more,header #n{display:none!important}section{break-inside:avoid}}
+</style>
+<script src="/js/status.js" defer></script>
+</head>
+<body>
+<header><span class="sslogo" role="img" aria-label="Synchronicity Solutions"><span class="ssm" aria-hidden="true"><i></i><i class="sv"></i><i class="up"></i></span><span class="ssw" aria-hidden="true"><span>YNCHRONICITY</span><span>OLUTIONS</span></span></span><span id="n">1 of 10</span></header>
+<div class="bar" aria-hidden="true"><i id="fill"></i></div>
+<main>
+ <noscript><p>This page needs JavaScript. You can <a href="https://calendly.com/thaelorgroup/15min">book a free 15-minute call</a> instead.</p></noscript>
+ <div id="ask" class="first">
+  <div id="intro"><h1>What's holding your business back?</h1><p class="sub">Ten quick taps show you what stage you're in, what's slowing you down and what to fix first. It takes about 90 seconds, and you see the answer without signing up.</p></div>
+  <p class="heard" id="heard" hidden></p>
+  <h2 class="q" id="q" tabindex="-1"></h2><div class="opts" id="opts"></div><button class="back" id="back" type="button" hidden>Back</button>
+ </div>
+ <div id="out" hidden>
+  <p class="lab" id="lab"></p><h1 id="oh" tabindex="-1"></h1>
+  <p class="story" id="story"></p>
+  <ol class="road" id="road"></ol>
+  <section><h2 id="lh"></h2><div id="leaks"></div></section>
+  <section id="goal"><h2 id="gh"></h2><p id="gp" style="margin:0"></p></section>
+  <section><div class="first-fix"><h2>Do this first. It's free.</h2><p id="free"></p></div></section>
+  <section><h2 id="fh"></h2><p id="fix" style="margin:0"></p><p class="price" id="price"></p><p class="small" id="pnote"></p><a class="more" id="more"></a></section>
+  <section id="send">
+   <div id="sform"><h2>Go through your roadmap with us</h2><p class="sub">Send us your answers and we'll come to the call knowing where you're stuck. It's free, and we'll tell you if we aren't a fit.</p>
+   <form class="send" id="f" novalidate>
+    <label>Your name<input name="name" autocomplete="name" maxlength="100"></label>
+    <label><span style="color:var(--ink);font-weight:600">Business name <span>(optional)</span></span><input name="company" autocomplete="organization" maxlength="150"></label>
+    <label>Email<input name="email" type="email" autocomplete="email" maxlength="200"></label>
+    <label><span style="color:var(--ink);font-weight:600">Phone <span>(optional)</span></span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="err" id="err" role="alert"></p>
+    <button class="cta" id="go">Send my roadmap</button>
+    <p class="small">We'll use this to reply about your roadmap and your demo. See our <a href="privacy.html">Privacy Policy</a>.</p>
+   </form></div>
+   <div id="done" hidden tabindex="-1" style="outline:0"><h2>We've got your roadmap</h2><p class="sub">Check your email. We just wrote back, the same way we'd write back to your customers. You can also pick a time now.</p></div>
+   <a class="cta ghost book" id="book" href="https://calendly.com/thaelorgroup/15min">Pick a time for a free 15-minute call</a>
+  </section>
+  <p class="small" style="margin-top:24px">Your stage comes from the answers you tapped. It's a starting point, not a promise of results. Your answers stay on this page unless you send them to us.</p>
+  <div class="acts"><button class="back" id="save" type="button">Save or print this</button><button class="back" id="again" type="button">Start over</button></div>
+ </div>
+</main>
+<footer>Synchronicity Solutions, a Thaelor Group brand<br>Mailing address: 840 Jackson St #1004, Grand Haven, MI 49417 · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></footer>
+<script>
+{
+const API = 'https://script.google.com/macros/s/AKfycbynHcjNM2nMoLGyNzw7PGZdUCwew0FHwtxUwwmttaEampU85j4n7wZHts0YR6ReSzYL/exec'; // the same place our contact form goes (js/site.js)
+const $ = id => document.getElementById(id), usd = n => '$' + n.toLocaleString('en-US');
+// Each answer: [what they tap, how much it slows them down (0 = fine), what we say back on the next question]
+const Q = [
+ { k: 'biz', n: 'Business', q: 'What kind of business do you run?', o: [
+  ['Home or field services', 0, 'Got it. You\'re often out on a job when customers reach out.'], ['Salon, spa or fitness', 1, 'Got it. You\'re often with a client when the next one reaches out.'],
+  ['Shop, food or events', 2, 'Got it. You\'re often serving one customer when the next one reaches out.'], ['Office or professional', 3, 'Got it. You\'re often in a meeting when the next client reaches out.'], ['Something else', 4, 'Got it. We work with every kind of business.']] },
+ { k: 'miss', n: 'Calls while busy', q: 'You\'re busy and the phone rings. What usually happens?', o: [
+  ['Someone else answers it', 0, 'Good. Many owners don\'t have that.'], ['I call back the same day', 1, 'You make the time. That takes effort.'], ['I call back when I get a chance', 2, 'You can\'t do two things at once.'], ['Honestly, some never get a call back', 3, 'Thanks for being honest. That helps us help you.']] },
+ { k: 'night', n: 'Messages at 9 PM', q: 'A new customer writes at 9 PM. When do they hear back?', o: [
+  ['Within minutes, automatically', 0, 'Nice. You already have that covered.'], ['That night, from my phone', 1, 'So your evening isn\'t really off.'], ['The next day', 2, 'That\'s fair. You need your evenings.'], ['It depends. Some get buried', 3, 'It happens when messages come from everywhere.']] },
+ { k: 'track', n: 'Keeps track in', q: 'Where do you keep track of who contacted you?', o: [
+  ['One app or system', 0, 'Good. Everything in one place.'], ['A notebook or spreadsheet', 1, 'That works, as long as you\'re near it.'], ['My texts and call history', 2, 'So finding someone means a lot of scrolling.'], ['Mostly in my head', 3, 'That\'s a lot to carry around.']] },
+ { k: 'quiet', n: 'Gone quiet after a price', q: 'You give someone a price and they go quiet. What do you do?', o: [
+  ['I follow up every time', 0, 'That\'s a strong habit.'], ['I follow up when I remember', 1, 'It\'s easy to forget on a full day.'], ['I wait to hear from them', 2, 'Nobody likes feeling pushy.']] },
+ { k: 'paper', n: 'Paperwork a week', q: 'How many hours a week go to quotes, invoices and scheduling?', s: 'Count evenings and weekends too.', o: [
+  ['Almost none', 0, 'Good. That time is yours.'], ['About 2 hours', 1, 'That\'s manageable.'], ['About 5 hours', 2, 'That\'s 260 hours a year.'], ['10 hours or more', 3, 'That\'s at least 520 hours a year.']] },
+ { k: 'look', n: 'Found online', q: 'Someone looks up your business online. What do they find?', o: [
+  ['A website that brings me inquiries', 0, 'Good. It\'s doing its job.'], ['A website that needs work', 1, 'You\'re not alone. It\'s easy to put off.'], ['A social page or a listing', 2, 'So they see you, but not the whole story.'], ['Not much', 3, 'So right now they have to take your word for it.']] },
+ { k: 'back', n: 'Past customers and reviews', q: 'How often do you ask for reviews or check in with past customers?', o: [
+  ['After every job or visit', 0, 'That\'s rare. Keep doing it.'], ['Now and then', 1, 'You know it works. It just slips.'], ['Almost never', 2, 'Most owners mean to and run out of day.']] },
+ { k: 'fresh', n: 'New customers', q: 'How are new customers coming in right now?', o: [
+  ['Steady. I\'m close to full', 0, 'That\'s a good place to be.'], ['It comes in waves', 1, 'Hard to plan around.'], ['Mostly word of mouth', 2, 'People like your work enough to talk about it.'], ['Slower than I\'d like', 3, 'Okay. Let\'s see why.']] },
+ { k: 'goal', n: 'Would fix first', q: 'Last one. If you could fix one thing tomorrow, what would it be?', o: [
+  ['Never miss a customer', 1], ['Keep everyone straight', 2], ['Get my evenings back', 3], ['Look better online', 4], ['Bring past customers back', 4.5], ['Get more customers', 5]] }
+];
+const STAGE = [null,
+ { t: 'Everything runs through you', s: 'You\'re good at what you do, so people want you. But they reach out while you\'re busy with somebody else. By the time you\'re free, you\'re catching up, and some of them may have already called the next name on the list.',
+   free: 'Change your voicemail tonight so it says when you\'ll call back. Then block the same 15 minutes every day to do it. People wait more easily when they know when they\'ll hear from you.',
+   why: 'more customers won\'t help much while some of them can\'t get through to you.', f: 'How we\'d fix it: the AI Receptionist', p: 'It answers when you can\'t, takes down what they need and books a call-back. It writes back to messages in seconds, day or night. You see it all in one app.', u: 'receptionist.html', l: 'See the AI Receptionist', add: null },
+ { t: 'Busy, but customers slip away', s: 'You get back to people. It\'s what happens after that gets away from you. Somebody asks for a price, you answer, they go quiet, and the day moves on. A week later you remember them, or you don\'t.',
+   free: 'Write every open quote on one list with a date next to it. Every Friday, send each person who went quiet one friendly line: "Still thinking it over? Happy to answer anything."',
+   why: 'more people coming in just means more people to lose track of.', f: 'How we\'d fix it: LeadFlow', p: 'Every customer goes into one app on your phone. It follows up by email when they go quiet and shows you who to call first.', u: 'leadflow.html', l: 'See how LeadFlow works', add: null },
+ { t: 'The second shift', s: 'Customers get answered and work gets booked. Then the day ends and your second shift starts: quotes, invoices and next week\'s schedule. The better business gets, the later you\'re up.',
+   free: 'Write down the five things people ask you to price most, and what you charge for each. Quoting from a list is quicker than working it out from scratch every time.',
+   why: 'more work also means more paperwork at the end of the day.', f: 'How we\'d fix it: Jobs and Money', p: 'Quotes come from your own prices, invoices take one tap, and the schedule and your numbers live in the same app.', u: 'jobs-and-money.html', l: 'See Jobs and Money', add: ['Jobs and Money', 129, 490] },
+ { t: 'The best-kept secret', s: 'Inside, your business runs well. From the outside, it\'s hard to tell. People who know you come back. People who don\'t know you yet look you up and can\'t see how good you are.',
+   why: 'people look you up before they decide, so what they find comes first.' },
+ { t: 'Ready for more', s: 'You answer people, you follow up, the paperwork is handled and people can find you. The things that slow most owners down aren\'t what\'s slowing you. What\'s left is deciding how much you want to grow.',
+   free: 'Ask your next ten new customers how they found you and write it down. Put your time into the answer you hear most.',
+   f: 'How we\'d help: Ads', p: 'We write new ads for your business every month, for free posts and paid ads. You approve each one, and you choose what you spend.', u: 'ads.html', l: 'See Ads', add: ['Ads', 199, 490] }];
+const SITE = { free: 'Look up your business on your phone the way a customer would. Fix the first thing that\'s wrong or missing, even if it\'s just your hours.', f: 'How we\'d fix it: your website', p: 'We build it, host it and keep it up to date. Your quote form is built in, so a visitor can become a customer in a minute.', u: 'websites.html', l: 'See Websites', add: ['Website', 99, 1490] };
+const MARK = { s: 'People can find you, and the ones who try you are glad they did. Then they go home, and that\'s the end of it. Nobody asks for the review, and nothing brings them back until they happen to think of you.', free: 'Send your last five customers a short thank-you and ask each of them for a review. Ask everyone the same way.', f: 'How we\'d fix it: Marketing', p: 'We ask for the reviews, write the posts and remind past customers when it\'s time to come back. You check it and tap Approve.', u: 'marketing.html', l: 'See Marketing', add: ['Marketing', 149, 490] };
+const BASE = 299, BASE_SETUP = 790; // AI Receptionist: in every plan (checked against HQ by tests/plantest.js)
+const LEAK = { // what their answer costs them, in plain words: [stage, title, line]
+ miss: { 2: [1, 'Call-backs wait until you\'re free', 'You said you call back when you get a chance. On a full day, that chance comes late.'], 3: [1, 'Some callers never hear from you', 'You said some never get a call back. Each of them wanted to talk to you.'] },
+ night: { 2: [1, 'After hours, nobody answers', 'You said a 9 PM message waits until the next day. That gives them all evening to ask someone else.'], 3: [1, 'Messages get buried', 'You said it depends on the day. Your customers can\'t tell a busy day from a no.'] },
+ track: { 2: [2, 'Your customer list is your phone history', 'You said you use texts and call history. Every new message pushes the last customer further down.'], 3: [2, 'You\'re carrying the list in your head', 'You said it\'s mostly in your head. That means you can never fully switch off.'] },
+ quiet: { 1: [2, 'Follow-up depends on your memory', 'You said you follow up when you remember. The busy weeks are when it slips.'], 2: [2, 'Quiet customers stay quiet', 'You said you wait to hear from them. Some of them just got busy and needed a nudge.'] },
+ paper: { 2: [3, 'About 260 hours a year on paperwork', 'You said about 5 hours a week. Over a year that\'s more than six 40-hour weeks.'], 3: [3, 'At least 520 hours a year on paperwork', 'You said 10 hours or more a week. Over a year that\'s 13 full 40-hour weeks.'] },
+ look: { 1: [4, 'Your website isn\'t helping you', 'You said it needs work. It may be the first thing a new customer sees.'], 2: [4, 'There\'s no home base online', 'You said people find a social page or a listing. It can\'t answer their questions or take a request the way your own site can.'], 3: [4, 'People can\'t check you out', 'You said there isn\'t much to find. Someone who hears your name has nothing to look at.'] },
+ back: { 1: [4, 'Reviews only happen now and then', 'You said you ask sometimes. The people who loved your work would often say so if you asked.'], 2: [4, 'Happy customers go home quiet', 'You said you almost never ask or check in. They already trust you, and they may not think to come back on their own.'] },
+ fresh: { 1: [5, 'Work comes in waves', 'You said it comes and goes. That makes it hard to plan your weeks.'], 2: [5, 'You depend on word of mouth', 'You said that\'s where most customers come from. It\'s the best kind of customer, but you can\'t turn it up when it\'s slow.'], 3: [5, 'New customers are slow', 'You said it\'s slower than you\'d like. You have room for more.'] }
+};
+let a = {}, at = 0, stage = 0, R = null, heard = '';
+const src = (new URLSearchParams(location.search).get('src') || '').replace(/[^\w-]/g, '').slice(0, 20);
+
+/** The first thing that's leaking decides the stage: fixing a later one first wouldn't help much. */
+function place(a) {
+ const bad = [null, a.miss === 3 || a.night === 3 || a.miss + a.night >= 4, a.track === 3 || a.quiet === 2 || (a.track === 2 && a.quiet > 0), a.paper >= 2, a.look >= 2 || a.back === 2 || (a.look === 1 && a.back === 1)];
+ return { stage: [1, 2, 3, 4].find(i => bad[i]) || 5, bad };
+}
+function pick(i) { const x = Q[at]; a[x.k] = x.o[i][1]; a['_' + x.k] = x.o[i][0]; heard = x.o[i][2] || ''; at++; at < Q.length ? ask(true) : result(); }
+function ask(focus) {
+ const x = Q[at], box = $('opts');
+ $('out').hidden = true; $('ask').hidden = false; $('ask').className = at ? '' : 'first'; $('intro').hidden = !!at;
+ $('n').textContent = (at + 1) + ' of ' + Q.length; $('fill').style.width = (at + 1) / Q.length * 100 + '%';
+ const h = $('heard'); h.hidden = !at || !heard; h.textContent = heard; if (!h.hidden) { h.style.animation = 'none'; h.offsetWidth; h.style.animation = ''; }
+ $('q').textContent = x.q; box.textContent = ''; $('back').hidden = !at;
+ if (x.s) { const p = document.createElement('p'); p.className = 'sub'; p.style.margin = '-8px 0 6px'; p.textContent = x.s; box.append(p); }
+ x.o.forEach((o, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'o'; b.textContent = o[0]; b.onclick = () => pick(i); box.append(b); });
+ scrollTo(0, 0); if (focus) $('q').focus({ preventScroll: true });
+}
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+function result() {
+ const p = place(a); stage = p.stage; const S = STAGE[stage];
+ R = stage === 4 ? Object.assign({}, S, a.look >= 2 || (a.look === 1 && a.back < 2) ? SITE : MARK) : S;
+ $('ask').hidden = true; $('out').hidden = false; $('n').textContent = 'Your roadmap'; $('fill').style.width = '100%';
+ $('lab').textContent = 'You\'re at stage ' + stage + ' of 5'; $('oh').textContent = R.t; $('story').textContent = R.s;
+ const road = $('road'); road.textContent = '';
+ for (let i = 1; i < 6; i++) {
+  const now = i === stage, fine = i < stage || (i > stage && i < 5 && !p.bad[i]), li = el('li', now ? 'now' : i < stage ? 'ok' : ''), d = el('span', 'dot', i < stage ? '✓' : String(i));
+  d.setAttribute('aria-hidden', 'true'); li.append(d, el('b', '', STAGE[i].t), el('small', '', now ? 'You are here' : i < stage ? 'You\'re past this one' : i === stage + 1 ? 'Your next stage' : fine ? 'Already in good shape' : 'Later'));
+  if (now) li.setAttribute('aria-current', 'step'); road.append(li);
+ }
+ const all = Object.keys(LEAK).map(k => LEAK[k][a[k]]).filter(Boolean), here = all.filter(l => l[0] === stage), later = all.filter(l => l[0] > stage), small = all.filter(l => l[0] < stage), leaks = here.concat(later, small).slice(0, 3);
+ $('lh').textContent = !leaks.length || (stage === 5 && !here.length) ? 'Nothing big is slowing you down' : stage === 5 ? 'What\'s left to work on' : 'What\'s keeping you at stage ' + stage;
+ const box = $('leaks'); box.textContent = '';
+ if (!leaks.length) box.append(el('p', 'soft', 'You\'re answering, following up and easy to find, and new customers are steady. You may not need us right now, and that\'s a good thing.'));
+ leaks.forEach((l, i) => { const part = l => l[0] === stage ? '' : l[0] > stage ? 'Coming up next' : 'Small things worth fixing'; if (part(l) && (!i || part(l) !== part(leaks[i - 1]))) box.append(el('p', 'lab', part(l))); const x = el('div', 'leak'); x.append(el('b', '', l[1]), el('span', 'soft', l[2])); box.append(x); });
+ const g = Math.floor(a.goal), want = '"' + a._goal + '"';
+ $('gh').textContent = g === stage ? 'You already knew' : g > stage ? 'You said ' + want : 'One more thing you said';
+ $('gp').textContent = g === stage ? 'You said the one thing you\'d fix is ' + want + '. ' + (leaks.length ? 'Your answers point to the same place.' : 'With the rest in good shape, that\'s the right next step.')
+  : g > stage ? 'You can get there. It\'s stage ' + g + ' on your roadmap. We\'d fix stage ' + stage + ' first, because ' + S.why
+  : 'You\'d fix ' + want + ' first. Your other answers say you mostly have that handled, so tell us what still bothers you about it.';
+ $('free').textContent = R.free; $('fh').textContent = R.f; $('fix').textContent = R.p; $('more').textContent = R.l; $('more').href = R.u;
+ const add = R.add, total = BASE + (add ? add[1] : 0), setup = BASE_SETUP + (add ? add[2] : 0);
+ $('price').innerHTML = '<b>' + usd(total) + '</b> every 30 days, plus ' + usd(setup) + ' setup, paid once.';
+ $('pnote').textContent = add ? 'That\'s the AI Receptionist, which is in every plan (' + usd(BASE) + ', ' + usd(BASE_SETUP) + ' setup), plus ' + add[0] + ' (' + usd(add[1]) + ', ' + usd(add[2]) + ' setup).' : stage === 1 ? 'LeadFlow, the app, comes with it.' : 'LeadFlow comes with the AI Receptionist, which is in every plan.';
+ $('book').href = 'https://calendly.com/thaelorgroup/15min?utm_source=' + (src || 'roadmap') + '&utm_content=stage-' + stage;
+ $('sform').hidden = false; $('done').hidden = true;
+ scrollTo(0, 0); $('oh').focus({ preventScroll: true });
+}
+$('f').onsubmit = async e => {
+ e.preventDefault(); const d = Object.fromEntries(new FormData(e.target).entries()), err = $('err'), b = $('go'); err.textContent = '';
+ if (!d.name.trim()) { err.textContent = 'Please enter your name.'; return; }
+ if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim())) { err.textContent = 'Please enter your email so we can write back.'; return; }
+ d.message = 'Roadmap quiz: stage ' + stage + ' (' + STAGE[stage].t + '). ' + R.f.replace(/^.*?: /, 'Points to: ') + '\n' + Q.map(x => x.n + ': ' + a['_' + x.k]).join('\n') + (src ? '\nCame from: ' + src : '');
+ b.disabled = true; b.textContent = 'Sending…';
+ try {
+  const r = await (await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action: 'inquiry' }, d)) })).json();
+  if (!r.ok) throw new Error(r.error || '');
+  $('sform').hidden = true; $('done').hidden = false; $('done').focus();
+ } catch (x) { err.textContent = (x.message && !/fetch|network|json|load/i.test(x.message) ? x.message : 'We couldn\'t send that.') + ' You can also email marquanhelms@synchronicitysolutions.co.'; }
+ b.disabled = false; b.textContent = 'Send my roadmap';
+};
+$('back').onclick = () => { at--; heard = at ? (Q[at - 1].o.find(o => o[0] === a['_' + Q[at - 1].k]) || [])[2] || '' : ''; ask(true); };
+$('again').onclick = () => { a = {}; at = 0; heard = ''; ask(true); };
+$('save').onclick = () => print();
+ask(false);
+}
+</script>
+<script src="/js/traffic.js" defer></script>
+</body>
+</html>
