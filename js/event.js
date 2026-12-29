@@ -1,5 +1,5 @@
 /* Fresh Start Giveaway welcome screen (home page only): fireworks whose sparks spell the new year, then the sign-up button.
-   Shows once per visit (sessionStorage, gone when the tab closes; no cookies, nothing sent anywhere) and stops by itself
+   Opens when they scroll to the giveaway part, once per visit (sessionStorage, gone when the tab closes; no cookies, nothing sent anywhere) and stops by itself
    when entries close at the end of January 31, 2027. People who ask their device for less motion get a still picture.
    To take it off early, delete the js/event.js line in index.html. */
 (function () {
@@ -156,5 +156,10 @@
   d.querySelector('.ev-x').onclick = d.querySelector('.ev-no').onclick = function () { d.close(); };
 
   var fonts = document.fonts && document.fonts.load ? Promise.race([document.fonts.load('italic 800 100px "Exo 2"', '2027'), new Promise(function (r) { setTimeout(r, 900); })]) : Promise.resolve();
-  fonts.then(open, open);
+  // On the home page the opening story comes first; this opens when they scroll down to the giveaway.
+  var spot = document.getElementById('hkPlay') && document.getElementById('new-year');
+  if (spot && window.IntersectionObserver) {
+    var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); open(); } }, { rootMargin: '0px 0px -45% 0px' });
+    io.observe(spot);
+  } else fonts.then(open, open);
 })();
