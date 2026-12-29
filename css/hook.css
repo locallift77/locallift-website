@@ -38,7 +38,7 @@
 .nx:hover::after{transform:translateY(2px) rotate(45deg)}
 .cx-stage .nx{position:relative;z-index:3}
 @media(max-width:860px){
- .hk{place-items:start center;padding-top:22px}.hk-in{grid-template-columns:minmax(0,1fr);gap:20px;text-align:center}.hk-sub{display:none}.hk-ny{display:none}
+ .hk{place-items:start center;padding-top:22px}.hk-in{grid-template-columns:minmax(0,1fr);gap:20px;text-align:center}.hk-sub{font-size:16px;margin:10px auto 0}.hk-ny{display:none}
  .hk h1{font-size:clamp(35px,10.4vw,58px)}.hk h1 .cx-h1tag{font-size:11px;margin-bottom:10px}
  .hk-ny.b{display:block;text-align:center;margin:12px 0 0}
  .chap{height:46svh}.chap-t{font-size:clamp(50px,14vw,90px)}
