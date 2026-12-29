@@ -325,7 +325,7 @@
     o.innerHTML = head('Add a lead') + '<div class="owrap"><div class="ocardx">' +
       '<label>Name<input id="aN" class="oin" autocomplete="off"></label><label>Phone<input id="aP" class="oin" type="tel"></label>' +
       '<label>Email<input id="aE" class="oin" type="email"></label><label>What job?<input id="aS" class="oin"></label>' +
-      '<label>How did they reach you?<select id="aH" class="oin"><option value="call">Phone call</option><option value="walkin">Walk-in</option><option value="referral">Referral</option><option value="social">Social media</option><option value="other">Other</option></select></label>' +
+      '<label>How did they reach you?<select id="aH" class="oin"><option value="call">Phone call</option><option value="walkin">Walk-in</option><option value="referral">Referral</option><option value="event">Met at an event</option><option value="social">Social media</option><option value="other">Other</option></select></label>' +
       '<label>Note<textarea id="aO" class="oin" rows="2"></textarea></label><div class="oerr" id="aErr"></div>' +
       '<button class="btn wide" id="aGo">Add lead</button><p class="muted" style="font-size:13px">Saved to your lead sheet when you\'re back online. No email goes to them.</p></div></div>';
     bindHead();
