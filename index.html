@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="Synchronicity Solutions · AI automation for small businesses">
 <meta name="twitter:image" content="https://synchronicitysolutions.co/img/og-synchronicity.jpg">
 <meta name="claude:search" content="Marketing website for Synchronicity Solutions LeadFlow by Synchronicity Solutions, a monthly service for small local businesses that answers missed calls with an AI receptionist, answers every inquiry instantly, prices jobs from the owner's price list, collects job details, follows up and alerts the owner when a customer is ready to book. Visitors read how it works, try a revenue calculator, see pricing and FAQs, and request a demo. Clean dark landing page with gold accents over a softly moving gold-lit sky; it opens with full-screen scenes of the Lead Inbox app and has full-screen chapter titles between sections.">
-<meta name="description" content="Missed calls answered, every inquiry replied to in seconds and each job priced from your own price list. For cleaning and trade businesses. Free 15-minute demo.">
+<meta name="description" content="Missed calls answered, every inquiry replied to in seconds and each job priced from your own price list. For any local business. Free 15-minute demo.">
 <link href="/css/fonts.css" rel="stylesheet">
 <link rel="icon" href="img/favicon-synchronicity.png">
 <link rel="canonical" href="https://synchronicitysolutions.co/">
@@ -234,8 +234,10 @@ footer img{height:64px;width:auto;margin-bottom:6px}
 <link rel="stylesheet" href="css/cinema.css">
 <link rel="stylesheet" href="css/clean.css">
 <link rel="stylesheet" href="css/effects.css">
+<link rel="stylesheet" href="css/hook.css">
 <script src="js/cinema.js" defer></script>
 <script src="js/sky.js" defer></script>
+<script src="js/hook.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -256,24 +258,43 @@ footer img{height:64px;width:auto;margin-bottom:6px}
 </nav>
 
 <header class="cx" id="top">
+ <section class="hk" aria-labelledby="hk1">
+  <div class="hk-in">
+   <div>
+    <h1 id="hk1"><span class="cx-tag cx-h1tag">AI receptionist and more for any local business</span> <span class="cx-h1big">It's 9:14 PM.<br>A customer just wrote to you. <em>Who answers?</em></span></h1>
+    <p class="hk-sub">You're off the clock. They're ready to buy. What happens next is up to you.</p>
+    <p class="hk-ny js-ny"><a href="new-year.html">The Fresh Start Giveaway: win one free month</a></p>
+   </div>
+   <div class="hk-card">
+    <div class="hk-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    <div id="hkPlay" aria-live="polite">
+     <p class="hk-t">9:14 PM · from your website</p>
+     <p class="hk-m them">Hi! Do you have anything open this week? And about how much is it?</p>
+     <noscript><p class="hk-q">We answer in seconds, from your business name.</p><div class="hk-o"><a class="btn" href="/demo/">Try it as a customer</a></div></noscript>
+    </div>
+    <p class="hk-n" id="hkNote" hidden>An example. Nothing you tap or type here is sent or saved.</p>
+   </div>
+   <p class="hk-ny b js-ny"><a href="new-year.html">The Fresh Start Giveaway: win one free month</a></p>
+  </div>
+ </section>
+
  <section class="cx-scene cx-hero" style="--h:230vh" aria-labelledby="cx1">
   <div class="cx-stage">
    <div class="cx-glow" style="--gy:85%"></div>
    <div class="cx-copy">
-    <h1 id="cx1"><span class="cx-tag cx-h1tag">AI receptionist and more for any local business</span> <span class="cx-h1big">Every customer,<br><em>answered.</em></span></h1>
+    <h2 id="cx1" class="cx-h1big">Every customer,<br><em>answered.</em></h2>
     <p class="cx-sub">Your calls answered. Every inquiry replied to in seconds. Every job priced. Even at 9pm on a Saturday, so you can get back to the work.</p>
     <div class="cx-ctas">
      <a class="btn js-try" href="#contact">Try it as a customer</a>
      <a class="btn ghost js-demo" href="#contact">Book a 15-minute demo</a>
     </div>
-    <p class="js-ny" style="margin:0 auto 10px"><a href="new-year.html" style="color:#f0c75e;font-weight:700">The Fresh Start Giveaway: win one free month</a></p>
     <p class="small">For any business that takes calls, inquiries or bookings, from cleaners, landscapers and plumbers to salons and shops · Free 15-minute demo · custom plans from $199 every 30 days plus one-time setup from $490 · no long-term contract · set up within days</p>
    </div>
    <div class="cx-screen"><div class="cx-shot"><img src="img/cinema/desktop.jpg" width="1600" height="822" alt="The Lead Inbox on a computer: people to call, booked jobs, a monthly goal ring, money coming in and the next 7 days"></div></div>
   </div>
  </section>
 
- <section class="cx-scene" style="--h:210vh" aria-labelledby="cx2">
+ <section class="cx-scene" style="--h:210vh" id="calls" aria-labelledby="cx2">
   <div class="cx-stage">
    <div class="cx-glow" style="--gx:72%;--gy:55%"></div>
    <div class="cx-word" aria-hidden="true">CALLS CALLS</div>
@@ -282,6 +303,7 @@ footer img{height:64px;width:auto;margin-bottom:6px}
      <span class="cx-tag">Missed calls</span>
      <h2 id="cx2">A missed call<br>isn't a <em>lost job.</em></h2>
      <p class="cx-sub">When you can't pick up, the Receptionist answers in your business name. The details land on your list, ready for you to call back.</p>
+     <a class="nx" href="#first">So who do you call first?</a>
     </div>
     <div class="cx-art">
      <div class="cx-phone cx-rise"><img src="img/cinema/phone-list.jpg" width="520" height="1125" loading="lazy" alt="The Lead Inbox on a phone: Call these people, with a missed call marked Overdue at the top"></div>
@@ -293,7 +315,7 @@ footer img{height:64px;width:auto;margin-bottom:6px}
   </div>
  </section>
 
- <section class="cx-scene" style="--h:210vh" aria-labelledby="cx3">
+ <section class="cx-scene" style="--h:210vh" id="first" aria-labelledby="cx3">
   <div class="cx-stage">
    <div class="cx-glow" style="--gx:30%;--gy:50%"></div>
    <div class="cx-word" aria-hidden="true">LEADS LEADS</div>
@@ -308,12 +330,13 @@ footer img{height:64px;width:auto;margin-bottom:6px}
      <span class="cx-tag">Know who to call first</span>
      <h2 id="cx3">One list.<br><em>One tap.</em></h2>
      <p class="cx-sub">The people ready to book sit at the top. After each call, one tap says how it went, and the follow-ups take care of the rest.</p>
+     <a class="nx" href="#month">And what does that add up to?</a>
     </div>
    </div>
   </div>
  </section>
 
- <section class="cx-scene" style="--h:210vh" aria-labelledby="cx4">
+ <section class="cx-scene" style="--h:210vh" id="month" aria-labelledby="cx4">
   <div class="cx-stage">
    <div class="cx-glow" style="--gy:65%"></div>
    <div class="cx-word" aria-hidden="true">GROWTH GROWTH</div>
@@ -331,7 +354,7 @@ footer img{height:64px;width:auto;margin-bottom:6px}
 
 <div class="strip"><div class="wrap"><span>Automate.</span><span>Optimize.</span><span>Grow.</span></div></div>
 
-<!-- Fresh Start Giveaway: delete this section, the hero line (js-ny) and the js/event.js line after the February 1 draw -->
+<!-- Fresh Start Giveaway: delete this section, the two hero lines (js-ny) and the js/event.js line after the February 1 draw -->
 <section class="band" id="new-year">
  <div class="wrap">
   <div class="plan main">
@@ -354,10 +377,11 @@ footer img{height:64px;width:auto;margin-bottom:6px}
    <div><h3>Books the job</h3><p>Customers pick a time online from your open times, and your Google Calendar stays clear of clashes. You confirm with one tap, and they get a confirmation and a reminder by email, and by text if they ask for one.</p></div>
    <div><h3>Brings customers back</h3><p>After every job, your customer is asked for a Google review. Each week you get social posts written for you to approve, and past customers get a friendly "time for your next visit?" email.</p></div>
   </div>
+  <a class="nx" href="#why">So why do good businesses still lose customers?</a>
  </div>
 </section>
 
-<section class="band dark">
+<section class="band dark" id="why">
  <div class="wrap">
   <h2>Most lost jobs aren't lost to price. <span class="hl">They're lost to silence.</span></h2>
   <p class="lead">Customers send the same request to three or four businesses and usually book whoever answers first. When you're on a ladder, under a sink or behind a mower, that isn't you.</p>
@@ -366,6 +390,7 @@ footer img{height:64px;width:auto;margin-bottom:6px}
    <div><h3>Nobody follows up twice</h3><p>"Send me details" emails go unanswered and the lead quietly disappears.</p></div>
    <div><h3>Leads live everywhere</h3><p>Website form, Facebook, email, sticky notes. Nothing tells you who is close to booking.</p></div>
   </div>
+  <a class="nx" href="#how">Here's how we fix all three</a>
  </div>
 </section>
 
@@ -382,10 +407,11 @@ footer img{height:64px;width:auto;margin-bottom:6px}
    <li><h3>Follow up</h3><p>No answer? Polite reminders go out after 1 day and 3 days. If they reply by email, reminders stop.</p></li>
    <li><h3>Ready to book</h3><p>You get an alert with every job detail and their phone number, plus a morning summary.</p></li>
   </ol>
+  <a class="nx" href="#leads">What do you see on your phone?</a>
  </div>
 </section>
 
-<section class="band" style="padding-top:0">
+<section class="band" id="leads" style="padding-top:0">
  <div class="wrap split">
   <div>
    <h2>See every lead and where it stands</h2>
@@ -408,6 +434,7 @@ footer img{height:64px;width:auto;margin-bottom:6px}
   </div>
  </div>
  <p class="small wrap" style="margin-top:10px">Example data for illustration.</p>
+ <div class="wrap"><a class="nx" href="#receptionist">What if they call instead?</a></div>
 </section>
 
 <div class="chap" aria-hidden="true"><div class="chap-in"><p class="chap-n">02</p><p class="chap-t">Receptionist</p><p class="chap-s">Never miss a call again.</p></div></div>
@@ -442,6 +469,7 @@ footer img{height:64px;width:auto;margin-bottom:6px}
   </div>
  </div>
  <p class="small wrap" style="margin-top:10px">Example call for illustration.</p>
+ <div class="wrap"><a class="nx" href="#quotes">They want a price. Now what?</a></div>
 </section>
 
 <div class="chap" aria-hidden="true"><div class="chap-in"><p class="chap-n">03</p><p class="chap-t">Quotes</p><p class="chap-s">The price is ready before you call back.</p></div></div>
@@ -476,6 +504,7 @@ footer img{height:64px;width:auto;margin-bottom:6px}
   </div>
  </div>
  <p class="small wrap" style="margin-top:10px">Example quote for illustration.</p>
+ <div class="wrap"><a class="nx" href="#calculator">What is all this worth to you?</a></div>
 </section>
 
 <section class="band" id="calculator" style="padding-top:0">
@@ -496,6 +525,7 @@ footer img{height:64px;width:auto;margin-bottom:6px}
     <p id="pays" style="font-weight:700;margin:0"></p>
    </div>
   </div>
+  <a class="nx" href="#pricing">Okay, what does it cost?</a>
  </div>
 </section>
 
@@ -556,6 +586,7 @@ footer img{height:64px;width:auto;margin-bottom:6px}
    <p><b>Coming later:</b> text-message replies to new inquiries, as an optional add-on once customers ask for it. (Booking confirmations and reminders by text are already included.)</p>
    <p><b>Billing:</b> the demo is free. Your Custom plan is billed in advance through Stripe. You pay the one-time setup fee and your first payment when you sign up. The next payment is 45 days after setup is finished, then every 30 days. The plan renews until you cancel, by email or from your billing link. Full details in our <a href="terms.html">Terms of Service</a>.</p>
   </div>
+  <a class="nx" href="#faq">Still wondering about something?</a>
  </div>
 </section>
 
@@ -564,6 +595,7 @@ footer img{height:64px;width:auto;margin-bottom:6px}
  <div class="wrap">
   <h2>Questions owners ask</h2>
   <div id="faqs"></div>
+  <a class="nx" href="#contact">Didn't see your question? Ask us</a>
  </div>
 </section>
 
@@ -598,7 +630,7 @@ footer img{height:64px;width:auto;margin-bottom:6px}
 </main>
 <footer class="band">
  <div class="wrap">
-  <div><img src="img/logo-white.png" alt="Synchronicity Solutions" width="190" height="72"><br><span id="addr"></span><br><a href="mailto:marquanhelms@synchronicitysolutions.co">marquanhelms@synchronicitysolutions.co</a></div>
+  <div><img src="img/logo-white.png" alt="Synchronicity Solutions" width="190" height="72"><br>Mailing address: <span id="addr"></span><br><a href="mailto:marquanhelms@synchronicitysolutions.co">marquanhelms@synchronicitysolutions.co</a></div>
   <div><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="refunds.html">Refunds</a> · <a href="one-pager.html">One-page overview</a> · <a href="tour.html">See how it works</a> · <a href="#pricing">Pricing</a> · <a href="#faq">FAQ</a></div>
   <div>© <span id="yr"></span> Thaelor Group<br><span style="opacity:.75">Synchronicity Solutions is a Thaelor Group brand</span></div>
  </div>

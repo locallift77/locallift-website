@@ -32,6 +32,7 @@
   document.head.appendChild(css);
 
   var btn = el('button', 'position:fixed;right:18px;bottom:18px;z-index:9998;border:0;border-radius:999px;background:' + GOLD + ';color:#1a1205;font-weight:800;font-size:15px;padding:14px 18px;box-shadow:0 8px 30px rgba(0,0,0,.45);cursor:pointer;display:flex;align-items:center;gap:9px', null);
+  btn.classList.add('cku'); // hidden while the opening story is on screen (css/hook.css)
   var ICON = (document.currentScript && document.currentScript.src ? document.currentScript.src.replace(/js\/checkup\.js.*$/, '') : '/') + 'img/syncsense-icon.png';
   function icon(px) { var i = el('img', 'width:' + px + 'px;height:' + px + 'px;border-radius:50%;flex:none;display:block;box-shadow:0 0 10px rgba(226,184,94,.45)'); i.src = ICON; i.alt = ''; return i; }
   btn.style.padding = '7px 18px 7px 7px'; btn.style.background = '#000'; btn.style.color = GOLD; btn.style.border = '1px solid ' + GOLD;
@@ -110,7 +111,7 @@
         if (st.ready) drawForm(); else drawInput();
       }).catch(function () {
         t.remove(); st.chat.pop(); save();
-        bubble('assistant', 'Sorry, I couldn\'t reach our office just now. Please try again in a moment.');
+        bubble('assistant', 'Sorry, I couldn\'t reach us just now. Please try again in a moment.');
         send.disabled = false; ta.disabled = false; ta.value = text;
       });
     };
@@ -147,7 +148,7 @@
         .then(function (r) {
           if (!r.ok) { err.textContent = r.error || 'Something went wrong.'; ok.disabled = false; ok.textContent = 'Get my breakdown'; return; }
           st.done = { summary: r.summary || '', booking: r.booking || BOOKING }; st.progress = 100; st.chat = []; save(); drawChat(); // the chat is now in our records: this browser keeps only the thank-you
-        }).catch(function () { err.textContent = 'Couldn\'t reach our office. Please try again.'; ok.disabled = false; ok.textContent = 'Get my breakdown'; });
+        }).catch(function () { err.textContent = 'Couldn\'t reach us. Please try again.'; ok.disabled = false; ok.textContent = 'Get my breakdown'; });
     };
   }
   function drawDone() {
