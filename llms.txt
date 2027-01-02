@@ -19,6 +19,7 @@ Customer data stays in each business's own Google account.
 - [Try it as a customer](https://synchronicitysolutions.co/demo/): a live demo
 - [Free Business Check-Up](https://synchronicitysolutions.co/check-up.html): a 5-minute chat that estimates what missed calls and slow replies cost a business
 - [Free roadmap quiz](https://synchronicitysolutions.co/roadmap.html): ten quick questions that show what stage a business is in and what to fix first
+- [About us](https://synchronicitysolutions.co/about.html): who runs Synchronicity Solutions and what clients can hold us to
 - [Free estimate](https://synchronicitysolutions.co/estimate.html): four taps to estimate the money and hours a business loses in a year
 - [One-page overview](https://synchronicitysolutions.co/one-pager.html)
 - [Book a free 15-minute demo](https://calendly.com/thaelorgroup/15min)
