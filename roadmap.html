@@ -213,7 +213,7 @@ function result() {
   : 'You\'d fix ' + want + ' first. Your other answers say you mostly have that handled, so tell us what still bothers you about it.';
  $('free').textContent = R.free; $('fh').textContent = R.f; $('fix').textContent = R.p; $('more').textContent = R.l; $('more').href = R.u;
  const add = R.add;
- $('price').innerHTML = 'Starts at <b>' + usd(BASE) + '</b> every 30 days, plus a one-time setup fee.';
+ $('price').innerHTML = 'Starts at <b>' + usd(BASE) + '</b> every 30 days, plus a one-time setup fee based on the services you choose.';
  $('pnote').textContent = add ? 'The AI Receptionist is in every plan. Add ' + add + ' and we\'ll give you your exact price in writing after your demo.' : stage === 1 ? 'LeadFlow, the app, comes with it.' : 'LeadFlow comes with the AI Receptionist, which is in every plan.';
  $('book').href = 'https://calendly.com/thaelorgroup/15min?utm_source=' + (src || 'roadmap') + '&utm_content=stage-' + stage;
  $('sform').hidden = false; $('done').hidden = true;
