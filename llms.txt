@@ -1,10 +1,10 @@
 # Synchronicity Solutions
 
-> Synchronicity Solutions (part of Thaelor Group) sets up LeadFlow, a monthly service for any kind of small local business (about 1 to 30 people) that takes calls, inquiries or bookings. Examples: cleaning, painting, landscaping, handyman, plumbing, roofing, decks and remodeling, salons and barbershops. It answers missed calls with an automated phone receptionist, replies to every inquiry in seconds, follows up, prices each job from the owner's own price list, and shows the owner who is ready to book.
+> Synchronicity Solutions (part of Thaelor Group) sets up LeadFlow, a monthly service for any kind of small local business (about 1 to 30 people) that takes calls, messages or bookings. Examples: cleaning, painting, landscaping, handyman, plumbing, roofing, decks and remodeling, salons and barbershops. It answers missed calls with an automated phone receptionist, answers every message in seconds, follows up, prices each job from the owner's own price list, and shows the owner who is ready to book.
 
 What it does:
 - Receptionist: answers missed and after-hours calls in the business's name, takes the caller's details and books a call-back inside the owner's hours.
-- Instant replies and follow-ups to every inquiry from the quote form (on the website, Facebook, Google Business Profile or a text link), sent from the business's own email.
+- Instant replies and follow-ups to every message from the quote form (on the website, Facebook, Google Business Profile or a text link), sent from the business's own email.
 - Lead Inbox app (phone and computer): who to call, booked jobs and money coming in.
 - Quote Builder: prices each job from the owner's price list (labor, materials, add-ons, discounts), shows the owner their profit, and lets them change the quote on site.
 - Online booking with text reminders, invoices, review requests, weekly posts and ads the owner approves.

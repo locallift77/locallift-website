@@ -67,7 +67,7 @@ footer{font-size:13.5px;color:var(--soft);padding-block:18px 26px;border-top:1px
   <div class="time" id="time"></div>
   <div class="time"><p id="tip"></p>
   <a class="cta book" id="book" href="https://calendly.com/thaelorgroup/15min">Book my free 15-minute call</a>
-  <p class="small">We'll go through your numbers and tell you what we can help with and what it would cost. No obligation.</p></div>
+  <p class="small">We'll go through your numbers and tell you what we can help with and what it would cost. You don't have to buy anything.</p></div>
   <p class="small" style="margin-top:20px">This is an estimate from the answers you tapped. It isn't a promise of results. Your answers stay on this page and aren't saved.</p>
   <button class="back" id="again" type="button">Start over</button>
  </div>
@@ -79,7 +79,7 @@ const $ = id => document.getElementById(id), usd = n => '$' + Math.round(n).toLo
 const Q = [
  { k: 'job', q: "What's a typical job or sale worth to you?", s: 'A rough guess is fine.', own: true, o: [['About $50', 50], ['About $150', 150], ['About $400', 400], ['About $1,000', 1000], ['About $3,000', 3000]] },
  { k: 'miss', q: 'How many calls or messages go unanswered in a week?', s: 'Count missed calls nobody returned and messages that got buried.', o: [['None', 0], ['About 2', 2], ['About 5', 5], ['About 10', 10], ["I'm not sure", -1]] },
- { k: 'speed', q: 'How fast do you usually reply to a new inquiry?', s: 'Think of one that comes in while you\'re busy.', o: [['Within a few minutes', 0], ['Later the same day', 1], ['The next day', 2], ['It depends, some slip by', 3]] },
+ { k: 'speed', q: 'How fast do you usually answer a new message?', s: 'Think of one that comes in while you\'re busy.', o: [['Within a few minutes', 0], ['Later the same day', 1], ['The next day', 2], ['It depends, some slip by', 3]] },
  { k: 'hrs', q: 'How many hours a week go to quotes, invoices and scheduling?', s: 'Include evenings and weekends.', o: [['Almost none', 0], ['About 2 hours', 2], ['About 5 hours', 5], ['About 10 hours', 10], ['About 15 hours', 15]] }
 ];
 let a = {}, at = 0, chance = 4;
@@ -119,7 +119,7 @@ function result() {
   $('time').hidden = !a.hrs;
   $('time').innerHTML = a.hrs ? '<p><b>Plus ' + y + ' hours a year on paperwork</b></p><p class="soft">' + a.hrs + ' hours a week × 52 weeks. That\'s ' + (w % 1 ? w.toFixed(1) : w) + ' full 40-hour weeks.</p>' : '';
   if (none) $('time').innerHTML = $('time').innerHTML.replace('Plus ', '');
-  $('tip').textContent = a.speed ? 'You said replies can wait until ' + ['', 'later in the day', 'the next day', 'you get to them'][a.speed] + '. We answer form inquiries in seconds and follow up when people go quiet, so that\'s where we\'d start.'
+  $('tip').textContent = a.speed ? 'You said replies can wait until ' + ['', 'later in the day', 'the next day', 'you get to them'][a.speed] + '. We answer messages in seconds and check in when people go quiet, so that\'s where we\'d start.'
     : a.hrs >= 5 ? 'You already reply fast, so we\'d start with the paperwork: quotes from your own price list, invoices and scheduling in one app.'
     : 'You already reply fast. On a call we can look at what else is worth fixing, and we\'ll tell you if we aren\'t a fit.';
   scrollTo(0, 0); $('oh').focus({ preventScroll: true });
