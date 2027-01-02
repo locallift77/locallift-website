@@ -67,3 +67,10 @@ main>.band{padding-block:clamp(56px,7vw,110px)}.cut{padding-top:0!important}
 .vid{margin:0}.vid video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:20px;border:1px solid rgba(240,199,94,.28);background:#000}.vid figcaption{margin-top:10px;font-size:13.5px;color:var(--soft)}
 @media(max-width:820px){.pr{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.day li{grid-template-columns:minmax(0,1fr);gap:0}}
+
+/* top bar: breathing room at the screen edges; the Check-Up bubble steps aside while the phone menu is open */
+@media(max-width:1280px){nav .wrap{padding-inline:clamp(12px,2vw,20px)}}
+@media(max-width:400px){nav .wrap{padding-inline:8px;gap:8px}nav .beta{padding-inline:6px!important;margin-left:6px!important}}
+body:has(nav.open) .cku{display:none!important}
+@media(max-width:388px){nav .wrap{gap:6px}nav .logo .sslogo{margin-left:2px;font-size:12.5px}nav .links a.btn{padding:0 10px;font-size:13.5px}nav .beta{font-size:9px!important;padding:3px 5px!important}nav .menu{width:40px}}
+@media(max-width:350px){nav:not(.open) .links a.btn{display:none}nav:not(.open) .menu{margin-left:auto}}
