@@ -9,7 +9,7 @@ What it does:
 - Quote Builder: prices each job from the owner's price list (labor, materials, add-ons, discounts), shows the owner their profit, and lets them change the quote on site.
 - Online booking with text reminders, invoices, review requests, weekly posts and ads the owner approves.
 
-Pricing: a free 15-minute demo first. Custom plans from $199 every 30 days (the Lead Inbox app and the AI Receptionist) plus one-time setup from $490; each added part raises the price. The first payment covers the first 45 days after setup is finished. No long-term contract, cancel by email with 10 days' notice. The price is sent in writing before anything is charged.
+Pricing: a free 15-minute demo first. Plans from $299 every 30 days (the Lead Inbox app and the AI Receptionist) plus one-time setup from $790; each added part raises the price. The first payment covers the first 45 days after setup is finished. No long-term contract, cancel by email with 10 days' notice. The price is sent in writing before anything is charged.
 
 Customer data stays in each business's own Google account.
 
@@ -20,6 +20,9 @@ Customer data stays in each business's own Google account.
 - [Free Business Check-Up](https://synchronicitysolutions.co/check-up.html): a 5-minute chat that estimates what missed calls and slow replies cost a business
 - [Free roadmap quiz](https://synchronicitysolutions.co/roadmap.html): ten quick questions that show what stage a business is in and what to fix first
 - [About us](https://synchronicitysolutions.co/about.html): who runs Synchronicity Solutions and what clients can hold us to
+- [Who it's for](https://synchronicitysolutions.co/businesses.html): any kind of business, with examples for [home services](https://synchronicitysolutions.co/home-services.html), [appointments](https://synchronicitysolutions.co/appointments.html) and [shops](https://synchronicitysolutions.co/shops.html)
+- [How we compare](https://synchronicitysolutions.co/compare.html): next to doing it yourself, hiring, an answering service or separate apps
+- [What it works with](https://synchronicitysolutions.co/works-with.html): Gmail, Google Calendar, Google Business Profile, your website, your own payment link
 - [Free estimate](https://synchronicitysolutions.co/estimate.html): four taps to estimate the money and hours a business loses in a year
 - [One-page overview](https://synchronicitysolutions.co/one-pager.html)
 - [Book a free 15-minute demo](https://calendly.com/thaelorgroup/15min)
