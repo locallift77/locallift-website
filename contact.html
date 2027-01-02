@@ -43,6 +43,7 @@
   <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Menu"><i></i></button>
   <a class="logo" href="/"><span class="sslogo" role="img" aria-label="Synchronicity Solutions"><span class="ssm" aria-hidden="true"><i></i><i class="sv"></i><i class="up"></i></span><span class="ssw" aria-hidden="true"><span>YNCHRONICITY</span><span>OLUTIONS</span></span></span><span class="beta" style="flex:none;font:700 11px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#f0c75e;border:1px solid #f0c75e;border-radius:99px;padding:4px 7px;margin-left:8px">Beta</span><span class="by">a Thaelor Group<br>brand</span></a>
   <div class="links" id="navLinks">
+   <a href="/">Home</a>
    <details class="svc"><summary>Services</summary>
     <div>
      <a href="receptionist.html">AI Receptionist<small>Answers your customers when you can't.</small></a>
@@ -100,6 +101,13 @@
 
 <button class="totop" id="toTop" type="button" tabindex="-1" aria-hidden="true">Back to top</button>
 <script src="js/site.js"></script>
+<script>
+(function () { // the package they picked on the pricing page
+  var N = { jobs: 'Jobs and Money', website: 'Website', marketing: 'Marketing', ads: 'Ads', min: 'more call minutes', loc: 'another location or form', daily: 'an ad a day', more: '10 more ads' }, m = document.getElementById('c-msg');
+  var got = (new URLSearchParams(location.search).get('add') || '').split(',').filter(function (k) { return Object.prototype.hasOwnProperty.call(N, k); }).map(function (k) { return N[k]; });
+  if (got.length && m && !m.value) m.value = "I'd like a price for: AI Receptionist, " + got.join(', ') + '.';
+})();
+</script>
 <script src="js/checkup.js" async></script>
 <script src="js/extras.js"></script>
 <script src="/js/traffic.js" defer></script>

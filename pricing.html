@@ -6,11 +6,11 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pricing · Synchronicity Solutions</title>
-<meta name="description" content="Five packages, one simple price each. Start at $299 every 30 days, plus one-time setup from $790. Free demo first. No long-term contract.">
+<meta name="description" content="Plans start at $299 every 30 days, plus a one-time setup fee. Your price and setup fee depend on the services you choose. Free demo first. No long-term contract.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Synchronicity Solutions">
 <meta property="og:title" content="Pricing · Synchronicity Solutions">
-<meta property="og:description" content="Five packages, one simple price each. Start at $299 every 30 days, plus one-time setup from $790. Free demo first. No long-term contract.">
+<meta property="og:description" content="Plans start at $299 every 30 days, plus a one-time setup fee. Your price and setup fee depend on the services you choose. Free demo first. No long-term contract.">
 <meta property="og:url" content="https://synchronicitysolutions.co/pricing.html">
 <meta property="og:image" content="https://synchronicitysolutions.co/img/og-synchronicity.jpg">
 <meta property="og:image:width" content="1200">
@@ -43,6 +43,7 @@
   <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Menu"><i></i></button>
   <a class="logo" href="/"><span class="sslogo" role="img" aria-label="Synchronicity Solutions"><span class="ssm" aria-hidden="true"><i></i><i class="sv"></i><i class="up"></i></span><span class="ssw" aria-hidden="true"><span>YNCHRONICITY</span><span>OLUTIONS</span></span></span><span class="beta" style="flex:none;font:700 11px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#f0c75e;border:1px solid #f0c75e;border-radius:99px;padding:4px 7px;margin-left:8px">Beta</span><span class="by">a Thaelor Group<br>brand</span></a>
   <div class="links" id="navLinks">
+   <a href="/">Home</a>
    <details class="svc"><summary>Services</summary>
     <div>
      <a href="receptionist.html">AI Receptionist<small>Answers your customers when you can't.</small></a>
@@ -65,7 +66,7 @@
 <section class="band" id="pricing">
  <div class="wrap">
   <h1>Pick the help you need.</h1>
-  <p class="lead">Each package has everything in it. Every package has one price every 30 days and one setup fee, paid once, because we build and test it all for you. Start with a free demo and see it work first. No long-term contract, and your customer list is always yours.</p>
+  <p class="lead">Plans start at $299 every 30 days, plus a setup fee you pay once. Your price and setup fee depend on the services you choose: pick only what you need, and you get your exact price in writing before you pay anything. Start with a free demo and see it work first. No long-term contract, and your customer list is always yours.</p>
   <div class="price two">
    <div class="plan main">
     <div class="rec">Start here</div>
@@ -84,29 +85,26 @@
    <div class="plan">
     <div class="rec" style="background:transparent;color:var(--ink);border:1px solid var(--line)">After your demo</div>
     <h3>Your plan</h3>
-    <div class="amt"><em class="pb-from">From </em>$<strong id="pbTotal" class="pb-n">299</strong><span> / 30 days</span></div>
-    <div class="offer">Plus one-time setup: $<span id="pbSetup0">790</span></div>
+    <div class="amt"><em class="pb-from">Starts at </em>$<strong class="pb-n">299</strong><span> / 30 days</span></div>
+    <div class="offer">Plus a one-time setup fee, based on the services you choose</div>
     <div class="pb" aria-label="Build your plan">
      <div id="pbList"></div>
-     <div class="pb-row total" aria-live="polite"><span>Your estimate, every 30 days</span><b>$<span id="pbTotal2">299</span></b></div>
-     <div class="pb-row" aria-live="polite"><span>Setup, paid once</span><b>$<span id="pbSetup">790</span></b></div>
-     <div class="pb-row" aria-live="polite"><span>Due when you start (setup and first payment)</span><b>$<span id="pbFirst">1,089</span></b></div>
-     <p class="pb-note">What you pay at the start covers setup and your first 45 days once it's running, <b style="color:#f3eee2">with up to 100 call minutes and 300 texts a month included</b>. More calls are $30 for each extra 100 minutes a month, and only if you say yes. There's no separate phone or AI bill, and no other account to put a card on. Your next payment is on day 45, then every 30 days.</p>
-     <p class="pb-note">Setup is paid once for each package you pick. It covers building it, connecting it to your business and testing it with you.</p>
-     <p class="pb-note">This is an estimate. You get your exact price in writing after your demo.</p>
-    </div>
+     <p class="pb-sum" id="pbSum" aria-live="polite"></p>
+     <p class="pb-note">What you pay at the start covers setup and your first 45 days once it's running, <b style="color:#f3eee2">with up to 100 call minutes and 300 texts a month included</b>. You can add more calls later, and only if you say yes. There's no separate phone or AI bill, and no other account to put a card on. Your next payment is on day 45, then every 30 days.</p>
+     <p class="pb-note">Setup is paid once, and the amount depends on the services you choose. So does how long setup takes. The fee covers building it, connecting it to your business and testing it with you.</p>
+         </div>
     <ul class="ticks">
      <li>One price covers everything in your packages: your call minutes, text reminders, AI and the ads we write for you. The only extra is Receptionist minutes past your plan's amount, and only after we email you. Ad spend is separate and is paid from your own ad account, within the budget you approve</li>
      <li>We send your price in writing. You sign online, pay setup and your first payment, and we set it all up for you on a 30-minute call</li>
      <li>No long-term contract. Cancel by email with 10 days' notice</li>
     </ul>
-    <a class="btn ghost js-demo" href="contact.html">Book a demo to get your price</a>
+    <a class="btn" id="pbGo" href="contact.html">Get my price</a>
    </div>
   </div>
   <div class="needs">
    <p><b>What you need:</b> a Google account (free Gmail is fine to start) and 30 minutes for a setup call. We handle the rest.</p>
    <p><b>Built for:</b> any kind of business with about 1 to 30 people that takes calls, inquiries or bookings. Cleaning, painting, landscaping, plumbing, roofing, salons and barbershops are just a few examples. Your form asks the questions for your kind of work.</p>
-   <p><b>Receptionist minutes:</b> your plan includes a set number of call minutes each month, and they reset on the 1st. We email you at 80% and when they're used up; extra minutes are $0.30 each, only after that email. Or reply "pause" and pay nothing extra.</p>
+   <p><b>Receptionist minutes:</b> your plan includes a set number of call minutes each month, and they reset on the 1st. We email you at 80% and when they're used up; extra minutes are charged at the price in your written plan, only after that email. Or reply "pause" and pay nothing extra.</p>
    <p><b>Coming later:</b> text-message replies to new inquiries, as an optional add-on once customers ask for it. (Booking confirmations and reminders by text are already included.)</p>
    <p><b>Billing:</b> the demo is free. Your plan is billed in advance through Stripe. You pay the one-time setup fee and your first payment when you sign up. The next payment is 45 days after setup is finished, then every 30 days. The plan renews until you cancel, by email or from your billing link. Full details in our <a href="terms.html">Terms of Service</a>.</p>
   </div>
@@ -125,7 +123,7 @@
    <div class="out" aria-live="polite">
     <div><div class="big" id="gain"></div><div>extra revenue per month, on your numbers</div></div>
     <div class="barrow"><span>Extra revenue</span><div class="track"><div class="fill" id="b1" style="background:var(--teal)"></div></div></div>
-    <div class="barrow"><span>Plans from $299</span><div class="track"><div class="fill" id="b2" style="background:var(--claret)"></div></div></div>
+    <div class="barrow"><span>Plans start at $299</span><div class="track"><div class="fill" id="b2" style="background:var(--claret)"></div></div></div>
     <p id="pays" style="font-weight:700;margin:0"></p>
    </div>
   </div>
@@ -145,29 +143,30 @@
 <script src="js/checkup.js" async></script>
 <script src="js/extras.js"></script>
 <script>
-/* Packages: name, price every 30 days, setup paid once, one line, what's in it, and choices or extras (id, words, extra price). Must match HQ's Price list. */
+/* Packages: name, one line, what's in it, and choices or extras (id, words). Only the starting price is shown: the owner asked for no other prices on the site. */
 (function () {
   var P = [
-    ['AI Receptionist', 299, 790, 'Answers your customers when you can\'t.', ['Answers missed calls in your business name (100 minutes a month)', 'Replies to every message and quote request in seconds', 'Follows up with customers who go quiet', 'Books them on your calendar, with text reminders (300 a month)', 'The Lead Inbox app: every customer on your phone'], [['min', 'Need more calls? Add 100 minutes', 30]]],
-    ['Jobs and Money', 129, 490, 'Prices the work, sends the bill and runs the crew.', ['Quotes worked out from your own price list', 'Invoices with your own payment link', 'Job board, time clock and shift schedule', 'Expenses, profit and loss'], []],
-    ['Website', 99, 1490, 'A website that brings customers to you.', ['A fast website, built for you', 'Your quote form built in', 'Chat that greets visitors and takes their details', 'Your holiday hours, specials and events', 'Hosting and small updates'], [['loc', 'Another location or form', 39]]],
-    ['Marketing', 149, 490, 'Keeps your name out there and brings customers back.', ['Google review requests after every job', 'Social posts written every week', '"Time for your next visit?" emails', 'Blog articles and video scripts'], []],
-    ['Ads', 199, 490, 'New ads written for you every month.', ['About 12 ads a month', 'You approve every one before it runs', 'You set the ad budget and pay it on your own ad account'], [['daily', 'Make it an ad a day (about 30)', 200], ['more', 'Add 10 more ads', 99]]]
+    ['AI Receptionist', 'Answers your customers when you can\'t.', ['Answers missed calls in your business name (100 minutes a month)', 'Replies to every message and quote request in seconds', 'Follows up with customers who go quiet', 'Books them on your calendar, with text reminders (300 a month)', 'The Lead Inbox app: every customer on your phone'], [['min', 'Need more calls? Add 100 minutes']]],
+    ['Jobs and Money', 'Prices the work, sends the bill and runs the crew.', ['Quotes worked out from your own price list', 'Invoices with your own payment link', 'Job board, time clock and shift schedule', 'Expenses, profit and loss'], []],
+    ['Website', 'A website that brings customers to you.', ['A fast website, built for you', 'Your quote form built in', 'Chat that greets visitors and takes their details', 'Your holiday hours, specials and events', 'Hosting and small updates'], [['loc', 'Another location or form']]],
+    ['Marketing', 'Keeps your name out there and brings customers back.', ['Google review requests after every job', 'Social posts written every week', '"Time for your next visit?" emails', 'Blog articles and video scripts'], []],
+    ['Ads', 'New ads written for you every month.', ['About 12 ads a month', 'You approve every one before it runs', 'You set the ad budget and pay it on your own ad account'], [['daily', 'Make it an ad a day (about 30)'], ['more', 'Add 10 more ads']]]
   ];
-  var list = document.getElementById('pbList'), $ = function (i) { return document.getElementById(i); }, us = function (n) { return n.toLocaleString('en-US'); }; if (!list) return;
+  var list = document.getElementById('pbList'), $ = function (i) { return document.getElementById(i); }; if (!list) return;
   list.innerHTML = P.map(function (p, i) {
-    return '<div class="pk' + (i ? '' : ' on') + '"><label><input type="checkbox" id="pk' + i + '"' + (i ? '' : ' checked disabled') + '><span class="pk-n">' + p[0] + (i ? '' : ' <small>in every plan</small>') + '</span><span class="pk-p"><b>$' + p[1] + '</b> / 30 days<br>$' + us(p[2]) + ' setup, once</span></label><p>' + p[3] + '</p><ul>' +
-      p[4].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
-      p[5].map(function (x) { return '<label class="pk-x"><input type="checkbox" data-of="' + i + '" data-p="' + x[2] + '" id="px-' + x[0] + '"><span>' + x[1] + '</span><b>+$' + x[2] + '</b></label>'; }).join('') + '</div>';
+    return '<div class="pk' + (i ? '' : ' on') + '"><label><input type="checkbox" id="pk' + i + '"' + (i ? '' : ' checked disabled') + '><span class="pk-n">' + p[0] + (i ? '' : ' <small>in every plan</small>') + '</span></label><p>' + p[1] + '</p><ul>' +
+      p[2].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
+      p[3].map(function (x) { return '<label class="pk-x"><input type="checkbox" data-of="' + i + '" id="px-' + x[0] + '"><span>' + x[1] + '</span></label>'; }).join('') + '</div>';
   }).join('');
   function sum() {
-    var t = 0, setup = 0;
-    P.forEach(function (p, i) { var on = $('pk' + i).checked; $('pk' + i).closest('.pk').classList.toggle('on', on); if (on) { t += p[1]; setup += p[2]; } });
-    list.querySelectorAll('.pk-x input:checked').forEach(function (c) { t += Number(c.getAttribute('data-p')); });
-    $('pbTotal').textContent = $('pbTotal2').textContent = us(t); $('pbSetup').textContent = $('pbSetup0').textContent = us(setup); $('pbFirst').textContent = us(t + setup);
-    document.querySelector('.pb-from').style.display = t === P[0][1] ? '' : 'none';
+    var got = [], ids = [];
+    P.forEach(function (p, i) { var on = $('pk' + i).checked; $('pk' + i).closest('.pk').classList.toggle('on', on); if (on) { got.push(p[0]); if (i) ids.push(KEYS[i]); } });
+    list.querySelectorAll('.pk-x input:checked').forEach(function (c) { ids.push(c.id.slice(3)); });
+    $('pbSum').innerHTML = '<b>Your package:</b> ' + got.join(', ') + '.';
+    $('pbGo').href = 'contact.html' + (ids.length ? '?add=' + ids.join(',') : ''); // the demo form fills in what they picked
   }
-  (new URLSearchParams(location.search).get('add') || '').split(',').forEach(function (n) { var i = ['receptionist', 'jobs', 'website', 'marketing', 'ads'].indexOf(n); if (i > 0) $('pk' + i).checked = true; }); // "See prices" on a service page ticks that package
+  var KEYS = ['receptionist', 'jobs', 'website', 'marketing', 'ads'];
+  (new URLSearchParams(location.search).get('add') || '').split(',').forEach(function (n) { var i = KEYS.indexOf(n); if (i > 0) $('pk' + i).checked = true; }); // "See prices" on a service page ticks that package
   list.addEventListener('change', function (e) { // an extra brings its package with it, and goes when the package goes
     var of = e.target.getAttribute('data-of');
     if (of !== null) { if (e.target.checked) $('pk' + of).checked = true; }

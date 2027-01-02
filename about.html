@@ -35,20 +35,16 @@
 <link rel="stylesheet" href="css/pages.css">
 <script src="js/sky.js" defer></script>
 <style>
-.ab{position:relative;overflow:hidden;background:radial-gradient(50% 70% at 76% 60%,rgba(240,199,94,.1),transparent 70%)}
-.ab .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:end;gap:clamp(20px,4vw,64px);padding-top:clamp(28px,5vh,64px)}.ab{padding-inline:max(5vw,20px)}
-.ab .tx{padding-bottom:clamp(48px,11vh,130px);position:relative;z-index:1}
+.ab{position:relative;overflow:hidden;background:radial-gradient(60% 80% at 50% 40%,rgba(240,199,94,.1),transparent 70%)}
+.ab .wrap{padding-block:clamp(40px,9vh,110px) clamp(28px,5vh,56px)}.ab{padding-inline:max(5vw,20px)}
+.ab .tx{max-width:900px;margin-inline:auto;text-align:center;position:relative;z-index:1}.ab .ph-sub{margin-inline:auto}
 .ab h1{font-size:clamp(42px,6.4vw,96px);line-height:.98;letter-spacing:-.015em;margin:0;text-wrap:balance}.ab h1 span{color:var(--lime)}
-.ab .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.ab figure{margin:0;position:relative}
-.ab figure img{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 74%,transparent 99%),linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(transparent,#000 9%,#000 74%,transparent 99%),linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-composite:intersect}
-.ab figcaption{position:absolute;left:0;right:0;bottom:26px;text-align:center;color:var(--soft);font-size:15px}.ab figcaption b{display:block;font:800 italic 26px/1.15 "Exo 2",Inter,sans-serif;color:#fff}
+.ab .ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:28px}
 .let{max-width:720px;margin-inline:auto}.let p{font-size:clamp(18px,1.6vw,21px);line-height:1.65;color:var(--ink);margin:0 0 20px}
 .pr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:36px}.pr>div{padding:26px;border-radius:24px;border:1px solid rgba(243,238,226,.11);background:linear-gradient(160deg,rgba(240,199,94,.07),rgba(255,255,255,.015) 55%)}
 .ph4{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:16px;margin-bottom:22px}
 .pr h3{margin:0 0 8px;font:800 italic 24px/1.15 "Exo 2",Inter,sans-serif;color:#fff}.pr p{margin:0;color:var(--soft);font-size:17px;line-height:1.55}.pr .ro{color:var(--lime);font-size:15px;font-weight:600;margin-bottom:12px}.pr a{font-weight:700}.pr a[href^=mailto]{font-size:clamp(13px,3.7vw,17px);white-space:nowrap}
-@media(min-width:821px){.ab figcaption{bottom:72px}}
-@media(max-width:820px){.ab .wrap{grid-template-columns:minmax(0,1fr);padding-top:36px;gap:8px}.ab .tx{padding-bottom:0}.ab figure{max-width:460px;margin-inline:auto}.pr{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.pr{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.ab .ctas .btn{width:100%}}
 </style>
 </head>
@@ -60,6 +56,7 @@
   <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Menu"><i></i></button>
   <a class="logo" href="/"><span class="sslogo" role="img" aria-label="Synchronicity Solutions"><span class="ssm" aria-hidden="true"><i></i><i class="sv"></i><i class="up"></i></span><span class="ssw" aria-hidden="true"><span>YNCHRONICITY</span><span>OLUTIONS</span></span></span><span class="beta" style="flex:none;font:700 11px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#f0c75e;border:1px solid #f0c75e;border-radius:99px;padding:4px 7px;margin-left:8px">Beta</span><span class="by">a Thaelor Group<br>brand</span></a>
   <div class="links" id="navLinks">
+   <a href="/">Home</a>
    <details class="svc"><summary>Services</summary>
     <div>
      <a href="receptionist.html">AI Receptionist<small>Answers your customers when you can't.</small></a>
@@ -86,7 +83,6 @@
    <p class="ph-sub">We're a small, new company in West Michigan. When you call on us, you get one of us, by name.</p>
    <div class="ctas"><a class="btn js-demo" href="contact.html">Book a free demo</a><a class="btn ghost" href="roadmap.html">Take the 90-second quiz</a></div>
   </div>
-  <figure><img src="img/marquan-helms.webp" width="920" height="1152" alt="Marquan Helms, founder of Synchronicity Solutions, in a black suit" fetchpriority="high"><figcaption><b>Marquan Helms</b>Founder</figcaption></figure>
  </div>
 </section>
 
@@ -110,7 +106,7 @@
 <section class="band cut"><div class="wrap">
  <h2>What you can hold us to</h2>
  <div class="pr">
-  <div><h3>You see the price first</h3><p>Every package and setup fee is on our <a href="pricing.html">pricing page</a>. You don't need a sales call to find out what it costs.</p></div>
+  <div><h3>You see the price first</h3><p>Plans start at $299 every 30 days, plus a one-time setup fee. Your price and setup fee depend on the services you choose, and you get both in writing before you pay anything.</p></div>
   <div><h3>Your customers stay yours</h3><p>Your leads live in your own Google account, not ours. If you cancel, they stay with you.</p></div>
   <div><h3>No made-up promises</h3><p>We won't guarantee you a number. When we show an example, we say it's an example.</p></div>
   <div><h3>Any kind of business</h3><p>A shop, a salon, an office or a crew on the road. If customers contact you, we can help.</p></div>
