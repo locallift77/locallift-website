@@ -1,11 +1,12 @@
 /* Fresh Start Giveaway welcome screen (home page only): fireworks whose sparks spell the new year, then the sign-up button.
-   Opens when they scroll to the giveaway part, once per visit (sessionStorage, gone when the tab closes; no cookies, nothing sent anywhere) and stops by itself
+   Opens when they scroll to the giveaway part, once per browser (a small note in localStorage; no cookies, nothing sent anywhere) and stops by itself
    when entries close at the end of January 31, 2027. People who ask their device for less motion get a still picture.
    To take it off early, delete the js/event.js line in index.html. */
 (function () {
   var ENDS = Date.parse('2027-02-01T00:00:00-05:00'), KEY = 'ss_event_seen';
   if (Date.now() >= ENDS || location.hash.length > 1 || /\/new-year/.test(document.referrer)) return;
-  try { if (sessionStorage.getItem(KEY)) return; } catch (e) { /* private mode: show it */ }
+  function had(k) { try { return !!window[k].getItem(KEY); } catch (e) { return false; } } // private mode: show it
+  if (had('localStorage') || had('sessionStorage')) return;
   if (!window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) return;
 
   var css = document.createElement('style');
@@ -136,10 +137,10 @@
   function go() { if (!still && !raf && d.open) { last = performance.now(); raf = requestAnimationFrame(frame); } }
   function stop() { cancelAnimationFrame(raf); raf = 0; }
   function resize() { size(); if (still) paintStill(); else dots.forEach(function (p) { if (p.x === undefined) { p.x = box.left + p.tx; p.y = box.top + p.ty; } }); }
-  function seen() { try { sessionStorage.setItem(KEY, '1'); } catch (e) { /* fine */ } }
+  function seen() { ['localStorage', 'sessionStorage'].forEach(function (k) { try { window[k].setItem(KEY, '1'); } catch (e) { /* fine */ } }); }
 
   function open() {
-    if (!document.body || d.isConnected) return;
+    if (!document.body || d.isConnected || had('localStorage') || had('sessionStorage')) return; // also seen in another tab meanwhile
     document.body.appendChild(d); overflow = document.documentElement.style.overflow; document.documentElement.style.overflow = 'hidden';
     d.showModal(); d.querySelector('#ev-h').focus({ preventScroll: true }); seen(); size();
     requestAnimationFrame(function () { d.classList.add('on'); });

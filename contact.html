@@ -101,6 +101,13 @@
 
 <button class="totop" id="toTop" type="button" tabindex="-1" aria-hidden="true">Back to top</button>
 <script src="js/site.js"></script>
+<script>
+(function () { // the package they picked on the pricing page
+  var N = { jobs: 'Jobs and Money', website: 'Website', marketing: 'Marketing', ads: 'Ads', min: 'more call minutes', loc: 'another location or form', daily: 'an ad a day', more: '10 more ads' }, m = document.getElementById('c-msg');
+  var got = (new URLSearchParams(location.search).get('add') || '').split(',').filter(function (k) { return Object.prototype.hasOwnProperty.call(N, k); }).map(function (k) { return N[k]; });
+  if (got.length && m && !m.value) m.value = "I'd like a price for: AI Receptionist, " + got.join(', ') + '.';
+})();
+</script>
 <script src="js/checkup.js" async></script>
 <script src="js/extras.js"></script>
 <script src="/js/traffic.js" defer></script>
